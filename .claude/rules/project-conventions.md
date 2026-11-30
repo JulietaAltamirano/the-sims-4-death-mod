@@ -1,0 +1,36 @@
+# Project conventions
+
+## Language
+- Write all project-authored content in English: code, comments, documentation, commit messages, and user-facing text.
+
+## Naming
+- `camelCase`: functions, methods, variables, parameters, properties.
+- `PascalCase`: classes, interfaces, types, enums, and components.
+- `UPPER_SNAKE_CASE`: constants.
+- Use `kebab-case` for file names, unless the framework requires another format.
+- Use descriptive names. Avoid abbreviations and single-letter names, except for short loop indices.
+
+## Code quality
+- Limit source-code lines to 140 characters; wrap longer lines without reducing readability.
+- Keep files under 300 lines. If one grows past that, split it by responsibility.
+- Keep functions under 40 lines and focused on a single task.
+- Prefer clear, readable code over clever code. Avoid unnecessary complexity and premature abstractions.
+- Follow the established best practices of the language and frameworks in use.
+- Comments explain why, not what.
+- Every class must have a comment beginning with `Class responsibility` that briefly describes its responsibility.
+- Leave one blank line at the end of every file.
+
+## Python compatibility requirements
+- The Sims 4 currently uses Python 3.7.
+- Write all in-game scripts using syntax compatible with Python 3.7.
+- Use Python 3.7.17 to compile scripts.
+- Do not use Python 3.8+ syntax or standard-library features.
+- Compile all source files into Python 3.7-compatible `.pyc` files and package them inside the `.ts4script` archive.
+- Do not rely on the game compiling raw `.py` files.
+- Verify the Python bytecode magic number before packaging.
+- The development IDE may use a newer Python version, but in-game scripts must remain compatible with Python 3.7.
+
+## Exceptions
+- Preserve names and formats required by a language, framework, or external API.
+- Preserve existing project interfaces even when their names or formats differ from these conventions.
+- When editing existing code, match the surrounding style instead of reformatting unrelated parts.
