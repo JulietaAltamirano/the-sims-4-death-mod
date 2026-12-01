@@ -17,8 +17,8 @@ Use this skill when the user asks to create or write a Git commit.
    instead of a Jira issue key.
 3. Treat the key as the initial uppercase project key and numeric issue ID
    (`^[A-Z][A-Z0-9]*-[0-9]+`), followed by `-` or the end of the branch name.
-   Branches follow `[key]-branchName`; for example, `SD-2-Rama` has the key
-   `SD-2`. Apply this rule only when the branch does not start with `POC-`.
+   Branches follow `[key]-kebab-case-description`; for example,
+   `SD-2-add-death-hook` has the key `SD-2`. Apply this rule only when the branch does not start with `POC-`.
 4. If the branch name does not start with `POC-` and has no valid Jira key in
    that position, do not guess. Ask the user for the Jira key before creating
    the commit.

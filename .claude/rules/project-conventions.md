@@ -8,6 +8,9 @@
 - `PascalCase`: classes, interfaces, types, enums, and components.
 - `UPPER_SNAKE_CASE`: constants.
 - Use `kebab-case` for file names, unless the framework requires another format.
+- Name branches `[key]-kebab-case-description`, with the Jira key in uppercase (for example, `TS4M-2-add-death-hook`).
+  Use `POC-` followed by a kebab-case description for branches without a ticket.
+  Keep branch names at 50 characters or fewer.
 - Use descriptive names. Avoid abbreviations and single-letter names, except for short loop indices.
 
 ## Code quality
