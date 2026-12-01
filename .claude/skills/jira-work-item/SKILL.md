@@ -50,20 +50,24 @@ Keep user-facing conversation in the user's language. Write technical analyses, 
 - Share the preliminary findings or proposed design in the conversation first, and invite the user to correct or discuss them.
 - Wait until the user has either corrected the findings/design or discussed with you whether they are correct. Do not write or save the Markdown report before one of these has happened.
 - After that discussion, record the validated findings, evidence, decisions, and unresolved questions in a concise English Markdown report.
-- Save the report in the repository's existing documentation location. In this repository, use `documents/` and a descriptive filename containing the Jira issue key.
+- Save the report in this repository's `notes/` folder with a descriptive filename containing the Jira issue key.
+  Investigation and design reports stay in this repository; never save them in the technical analysis repository.
 - Do not implement the resulting design unless the user separately approves that work.
 
 ### Subtask
 
 - Confirm its parent using Jira's parent relationship. This workflow applies to subtasks of Features.
-- Read the parent's technical analysis from `documents/<parent key>-technical-analysis.md` and the subtask's own description, acceptance criteria, and linked context.
+- Read the parent's technical analysis from `../technical-analysis/the-sims-4-death-mod/<parent key>-technical-analysis.md` and the subtask's own description, acceptance criteria, and linked context.
 - Present a focused action plan for the subtask and wait for the user's approval before implementation.
 - If the parent is not a Feature, or its technical analysis is unavailable, explain the issue and ask for the missing context instead of assuming.
 
 ## Technical analysis format
 
-Save every technical analysis as `documents/<Jira key>-technical-analysis.md`. The `documents/` folder is intentionally
-ignored by Git.
+Technical analyses are stored only in the separate technical analysis repository, expected at `../technical-analysis`.
+Save every one as `../technical-analysis/the-sims-4-death-mod/<Jira key>-technical-analysis.md`, creating the project
+folder if needed. Do not save technical analyses in this repository. If the technical analysis repository is not
+available, tell the user instead of saving the file elsewhere. The `technical-analysis` skill in that repository
+defines the full conventions.
 
 Use a brief Markdown structure, adapting headings to the issue:
 
