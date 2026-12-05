@@ -22,10 +22,10 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  SRC_DIR: script            # Mod source directory (see the Architecture section of the plan).
+  SRC_DIR: src               # Mod source directory (mod architecture: TS4M-6).
   TESTS_DIR: tests
   COVERAGE_MIN: "80"         # Lower this if it blocks progress during early stages.
-  PYTHONPATH: script         # Tests import modules as in-game code does: `import death_catalog`.
+  PYTHONPATH: src            # Tests import modules as in-game code does: `import death_menu.death_catalog`.
 
 jobs:
   test:
