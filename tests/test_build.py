@@ -13,26 +13,26 @@ build = importlib.util.module_from_spec(BUILD_SPEC)
 BUILD_SPEC.loader.exec_module(build)
 
 
-def writeSource(sourceDir, relativePath, contents):
-    sourcePath = sourceDir / relativePath
-    sourcePath.parent.mkdir(parents=True, exist_ok=True)
-    sourcePath.write_text(contents, encoding="utf-8")
-    return sourcePath
+def write_source(source_dir, relative_path, contents):
+    source_path = source_dir / relative_path
+    source_path.parent.mkdir(parents=True, exist_ok=True)
+    source_path.write_text(contents, encoding="utf-8")
+    return source_path
 
 
-def test_archiveContainsOnlyRelativePycFilesWithExpectedMagic(tmp_path):
-    sourceDir = tmp_path / "src"
-    buildDir = tmp_path / "build"
-    archivePath = tmp_path / "dist" / "DeathMenu.ts4script"
-    writeSource(sourceDir, "death_menu/__init__.py", 'MOD_VERSION = "0.1.0"\n')
-    writeSource(sourceDir, "death_menu/core/logic.py", "VALUE = 1\n")
+def test_archive_contains_only_relative_pyc_files_with_expected_magic(tmp_path):
+    source_dir = tmp_path / "src"
+    build_dir = tmp_path / "build"
+    archive_path = tmp_path / "dist" / "DeathMenu.ts4script"
+    write_source(source_dir, "death_menu/__init__.py", 'MOD_VERSION = "0.1.0"\n')
+    write_source(source_dir, "death_menu/core/logic.py", "VALUE = 1\n")
 
-    build.cleanBuild(buildDir)
-    build.compileSources(sourceDir, buildDir)
-    build.verifyBytecode(buildDir)
-    build.createArchive(buildDir, archivePath)
+    build.clean_build(build_dir)
+    build.compile_sources(source_dir, build_dir)
+    build.verify_bytecode(build_dir)
+    build.create_archive(build_dir, archive_path)
 
-    with zipfile.ZipFile(str(archivePath)) as archive:
+    with zipfile.ZipFile(str(archive_path)) as archive:
         names = sorted(archive.namelist())
         assert names == ["death_menu/__init__.pyc", "death_menu/core/logic.pyc"]
         for name in names:
@@ -42,45 +42,45 @@ def test_archiveContainsOnlyRelativePycFilesWithExpectedMagic(tmp_path):
         assert code.co_filename == "death_menu/core/logic.py"
 
 
-def test_mainRejectsOtherPythonVersionsAndRemovesOldArchive(tmp_path, monkeypatch):
-    archivePath = tmp_path / "dist" / build.ARCHIVE_NAME
-    archivePath.parent.mkdir()
-    archivePath.write_bytes(b"old archive")
+def test_main_rejects_other_python_versions_and_removes_old_archive(tmp_path, monkeypatch):
+    archive_path = tmp_path / "dist" / build.ARCHIVE_NAME
+    archive_path.parent.mkdir()
+    archive_path.write_bytes(b"old archive")
     monkeypatch.setattr(build.sys, "version_info", (3, 8, 0))
 
     with pytest.raises(SystemExit, match="Python 3.7.x is required"):
         build.main(tmp_path)
 
-    assert not archivePath.exists()
+    assert not archive_path.exists()
 
 
-def test_mainDoesNotLeaveArchiveWhenSourceFailsToCompile(tmp_path):
-    sourceDir = tmp_path / "src"
-    writeSource(sourceDir, "death_menu/broken.py", "def broken(\n")
-    archivePath = tmp_path / "dist" / build.ARCHIVE_NAME
+def test_main_does_not_leave_archive_when_source_fails_to_compile(tmp_path):
+    source_dir = tmp_path / "src"
+    write_source(source_dir, "death_menu/broken.py", "def broken(\n")
+    archive_path = tmp_path / "dist" / build.ARCHIVE_NAME
 
     with pytest.raises(py_compile.PyCompileError):
         build.main(tmp_path)
 
-    assert not archivePath.exists()
+    assert not archive_path.exists()
 
 
-def test_verifyBytecodeRejectsWrongMagicNumber(tmp_path):
-    buildDir = tmp_path / "build"
-    buildDir.mkdir()
-    (buildDir / "invalid.pyc").write_bytes(b"bad!" + b"\0" * 12)
+def test_verify_bytecode_rejects_wrong_magic_number(tmp_path):
+    build_dir = tmp_path / "build"
+    build_dir.mkdir()
+    (build_dir / "invalid.pyc").write_bytes(b"bad!" + b"\0" * 12)
 
     with pytest.raises(RuntimeError, match="Invalid Python bytecode magic number"):
-        build.verifyBytecode(buildDir)
+        build.verify_bytecode(build_dir)
 
 
-def test_mainDropsRemovedModulesFromNextArchive(tmp_path):
-    sourceDir = tmp_path / "src"
-    writeSource(sourceDir, "death_menu/__init__.py", 'MOD_VERSION = "0.1.0"\n')
-    removedSource = writeSource(sourceDir, "death_menu/removed.py", "VALUE = 1\n")
+def test_main_drops_removed_modules_from_next_archive(tmp_path):
+    source_dir = tmp_path / "src"
+    write_source(source_dir, "death_menu/__init__.py", 'MOD_VERSION = "0.1.0"\n')
+    removed_source = write_source(source_dir, "death_menu/removed.py", "VALUE = 1\n")
 
     build.main(tmp_path)
-    removedSource.unlink()
+    removed_source.unlink()
     build.main(tmp_path)
 
     with zipfile.ZipFile(str(tmp_path / "dist" / build.ARCHIVE_NAME)) as archive:

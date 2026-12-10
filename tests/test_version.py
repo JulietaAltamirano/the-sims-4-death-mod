@@ -1,5 +1,5 @@
 import death_menu
 
 
-def test_modVersionMatchesCurrentRelease():
+def test_mod_version_matches_current_release():
     assert death_menu.MOD_VERSION == "0.1.0"
