@@ -1,3 +1,5 @@
+"""Build DeathMenu.ts4script from the sources under src/."""
+
 import os
 import py_compile
 import shutil
@@ -13,6 +15,7 @@ GAME_BYTECODE_MAGIC = bytes.fromhex("420d0d0a")
 
 
 def check_python_version():
+    """Exit with an error unless running on Python 3.7."""
     if sys.version_info[:2] != (3, 7):
         raise SystemExit(
             "Python 3.7.x is required to build the mod; running {}.{}.{}.".format(
@@ -22,6 +25,7 @@ def check_python_version():
 
 
 def remove_archive(archive_path):
+    """Delete the archive, if any, so a failed build leaves no old one."""
     try:
         archive_path.unlink()
     except FileNotFoundError:
@@ -29,11 +33,13 @@ def remove_archive(archive_path):
 
 
 def clean_build(build_dir):
+    """Delete the build folder so removed modules are not packaged."""
     if build_dir.exists():
         shutil.rmtree(str(build_dir))
 
 
 def compile_sources(source_dir, build_dir):
+    """Compile the sources into build_dir, keeping their folder layout."""
     source_files = sorted(source_dir.rglob("*.py"))
     if not source_files:
         raise RuntimeError("No Python source files found under {}.".format(source_dir))
@@ -51,6 +57,7 @@ def compile_sources(source_dir, build_dir):
 
 
 def verify_bytecode(build_dir):
+    """Fail unless all compiled files have the game's magic number."""
     bytecode_files = sorted(build_dir.rglob("*.pyc"))
     if not bytecode_files:
         raise RuntimeError("No compiled Python bytecode found under {}.".format(build_dir))
@@ -63,6 +70,11 @@ def verify_bytecode(build_dir):
 
 
 def create_archive(build_dir, archive_path):
+    """Package the compiled files into the archive at archive_path.
+
+    It is written to a temporary file first, so an interrupted build
+    never leaves a partial archive.
+    """
     bytecode_files = sorted(build_dir.rglob("*.pyc"))
     archive_path.parent.mkdir(parents=True, exist_ok=True)
     temporary_file = tempfile.NamedTemporaryFile(
@@ -90,6 +102,7 @@ def create_archive(build_dir, archive_path):
 
 
 def main(project_root=None):
+    """Build the mod in project_root, by default this script's folder."""
     if project_root is None:
         project_root = Path(__file__).resolve().parent
     else:
