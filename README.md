@@ -5,9 +5,9 @@ It is in early development and does not change anything in the game yet.
 
 ## Build
 
-Building requires Python 3.7.x, because the game cannot load bytecode compiled with other versions.
+Building requires Python 3.7.x because the game cannot load bytecode compiled with other versions.
 
-The build script is not in the repository yet. Once it is added, this command will create `dist/DeathMenu.ts4script`:
+Run this command from the repository root to create `dist/DeathMenu.ts4script`:
 
 ```
 python build.py
