@@ -17,6 +17,8 @@ that instead.
 import importlib.abc
 import importlib.machinery
 import sys
+from types import ModuleType
+from typing import Optional, Sequence
 from unittest.mock import MagicMock
 
 GAME_PACKAGES = {
@@ -38,13 +40,13 @@ GAME_PACKAGES = {
 
 # Class responsibility: Create mock modules for imports from the game.
 class _GameStubLoader(importlib.abc.Loader):
-    def create_module(self, spec):
+    def create_module(self, spec: importlib.machinery.ModuleSpec) -> None:
         return None  # Use the default empty module.
 
-    def exec_module(self, module):
+    def exec_module(self, module: ModuleType) -> None:
         mocks = {}
 
-        def __getattr__(attr):
+        def __getattr__(attr: str) -> MagicMock:
             if attr.startswith("__"):
                 raise AttributeError(attr)
             if attr not in mocks:
@@ -56,7 +58,9 @@ class _GameStubLoader(importlib.abc.Loader):
 
 # Class responsibility: Intercept game package imports and load their mocks.
 class _GameStubFinder(importlib.abc.MetaPathFinder):
-    def find_spec(self, fullname, path=None, target=None):
+    def find_spec(
+        self, fullname: str, path: Optional[Sequence[str]] = None, target: Optional[ModuleType] = None
+    ) -> Optional[importlib.machinery.ModuleSpec]:
         if fullname.split(".")[0] not in GAME_PACKAGES:
             return None
         return importlib.machinery.ModuleSpec(fullname, _GameStubLoader(), is_package=True)

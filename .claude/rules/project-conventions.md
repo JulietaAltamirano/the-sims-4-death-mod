@@ -19,6 +19,7 @@
 - Keep functions under 40 lines and focused on a single task.
 - Prefer clear, readable code over clever code. Avoid unnecessary complexity and premature abstractions.
 - Follow the established best practices of the language and frameworks in use.
+- In Python, add type hints to all parameters and return values, using syntax compatible with Python 3.7.
 - Comments explain why, not what.
 - Every class must have a comment beginning with `Class responsibility` that briefly describes its responsibility.
 - Leave one blank line at the end of every file.

@@ -7,6 +7,7 @@ import sys
 import tempfile
 import zipfile
 from pathlib import Path
+from typing import Optional
 
 
 ARCHIVE_NAME = "DeathMenu.ts4script"
@@ -14,7 +15,7 @@ ARCHIVE_NAME = "DeathMenu.ts4script"
 GAME_BYTECODE_MAGIC = bytes.fromhex("420d0d0a")
 
 
-def check_python_version():
+def check_python_version() -> None:
     """Exit with an error unless running on Python 3.7."""
     if sys.version_info[:2] != (3, 7):
         raise SystemExit(
@@ -24,7 +25,7 @@ def check_python_version():
         )
 
 
-def remove_archive(archive_path):
+def remove_archive(archive_path: Path) -> None:
     """Delete the archive, if any, so a failed build leaves no old one."""
     try:
         archive_path.unlink()
@@ -32,13 +33,13 @@ def remove_archive(archive_path):
         pass
 
 
-def clean_build(build_dir):
+def clean_build(build_dir: Path) -> None:
     """Delete the build folder so removed modules are not packaged."""
     if build_dir.exists():
         shutil.rmtree(str(build_dir))
 
 
-def compile_sources(source_dir, build_dir):
+def compile_sources(source_dir: Path, build_dir: Path) -> None:
     """Compile the sources into build_dir, keeping their folder layout."""
     source_files = sorted(source_dir.rglob("*.py"))
     if not source_files:
@@ -56,7 +57,7 @@ def compile_sources(source_dir, build_dir):
         )
 
 
-def verify_bytecode(build_dir):
+def verify_bytecode(build_dir: Path) -> None:
     """Fail unless all compiled files have the game's magic number."""
     bytecode_files = sorted(build_dir.rglob("*.pyc"))
     if not bytecode_files:
@@ -69,7 +70,7 @@ def verify_bytecode(build_dir):
             raise RuntimeError("Invalid Python bytecode magic number in {}.".format(bytecode_file))
 
 
-def create_archive(build_dir, archive_path):
+def create_archive(build_dir: Path, archive_path: Path) -> None:
     """Package the compiled files into the archive at archive_path.
 
     It is written to a temporary file first, so an interrupted build
@@ -101,7 +102,7 @@ def create_archive(build_dir, archive_path):
             temporary_path.unlink()
 
 
-def main(project_root=None):
+def main(project_root: Optional[Path] = None) -> None:
     """Build the mod in project_root, by default this script's folder."""
     if project_root is None:
         project_root = Path(__file__).resolve().parent

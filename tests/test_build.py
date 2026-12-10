@@ -13,14 +13,14 @@ build = importlib.util.module_from_spec(BUILD_SPEC)
 BUILD_SPEC.loader.exec_module(build)
 
 
-def write_source(source_dir, relative_path, contents):
+def write_source(source_dir: Path, relative_path: str, contents: str) -> Path:
     source_path = source_dir / relative_path
     source_path.parent.mkdir(parents=True, exist_ok=True)
     source_path.write_text(contents, encoding="utf-8")
     return source_path
 
 
-def test_archive_contains_only_relative_pyc_files_with_expected_magic(tmp_path):
+def test_archive_contains_only_relative_pyc_files_with_expected_magic(tmp_path: Path) -> None:
     source_dir = tmp_path / "src"
     build_dir = tmp_path / "build"
     archive_path = tmp_path / "dist" / "DeathMenu.ts4script"
@@ -42,7 +42,7 @@ def test_archive_contains_only_relative_pyc_files_with_expected_magic(tmp_path):
         assert code.co_filename == "death_menu/core/logic.py"
 
 
-def test_main_rejects_other_python_versions_and_removes_old_archive(tmp_path, monkeypatch):
+def test_main_rejects_other_python_versions_and_removes_old_archive(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     archive_path = tmp_path / "dist" / build.ARCHIVE_NAME
     archive_path.parent.mkdir()
     archive_path.write_bytes(b"old archive")
@@ -54,7 +54,7 @@ def test_main_rejects_other_python_versions_and_removes_old_archive(tmp_path, mo
     assert not archive_path.exists()
 
 
-def test_main_does_not_leave_archive_when_source_fails_to_compile(tmp_path):
+def test_main_does_not_leave_archive_when_source_fails_to_compile(tmp_path: Path) -> None:
     source_dir = tmp_path / "src"
     write_source(source_dir, "death_menu/broken.py", "def broken(\n")
     archive_path = tmp_path / "dist" / build.ARCHIVE_NAME
@@ -65,7 +65,7 @@ def test_main_does_not_leave_archive_when_source_fails_to_compile(tmp_path):
     assert not archive_path.exists()
 
 
-def test_verify_bytecode_rejects_wrong_magic_number(tmp_path):
+def test_verify_bytecode_rejects_wrong_magic_number(tmp_path: Path) -> None:
     build_dir = tmp_path / "build"
     build_dir.mkdir()
     (build_dir / "invalid.pyc").write_bytes(b"bad!" + b"\0" * 12)
@@ -74,7 +74,7 @@ def test_verify_bytecode_rejects_wrong_magic_number(tmp_path):
         build.verify_bytecode(build_dir)
 
 
-def test_main_drops_removed_modules_from_next_archive(tmp_path):
+def test_main_drops_removed_modules_from_next_archive(tmp_path: Path) -> None:
     source_dir = tmp_path / "src"
     write_source(source_dir, "death_menu/__init__.py", 'MOD_VERSION = "0.1.0"\n')
     removed_source = write_source(source_dir, "death_menu/removed.py", "VALUE = 1\n")
