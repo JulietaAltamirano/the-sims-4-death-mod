@@ -4,10 +4,10 @@
 - Write all project-authored content in English: code, comments, documentation, commit messages, and user-facing text.
 
 ## Naming
-- `camelCase`: functions, methods, variables, parameters, properties.
+- `snake_case`: functions, methods, variables, parameters, properties (following PEP 8).
 - `PascalCase`: classes, interfaces, types, enums, and components.
 - `UPPER_SNAKE_CASE`: constants.
-- Use `kebab-case` for file names, unless the framework requires another format.
+- Use `kebab-case` for file names, except for Python files (`snake_case`, following PEP 8) or when a framework requires another format.
 - Name branches `[key]-kebab-case-description`, with the Jira key in uppercase (for example, `TS4M-2-add-death-hook`).
   Use `POC-` followed by a kebab-case description for branches without a ticket.
   Keep branch names at 50 characters or fewer.
@@ -19,6 +19,7 @@
 - Keep functions under 40 lines and focused on a single task.
 - Prefer clear, readable code over clever code. Avoid unnecessary complexity and premature abstractions.
 - Follow the established best practices of the language and frameworks in use.
+- In Python, add type hints to all parameters and return values, using syntax compatible with Python 3.7.
 - Comments explain why, not what.
 - Every class must have a comment beginning with `Class responsibility` that briefly describes its responsibility.
 - Leave one blank line at the end of every file.
