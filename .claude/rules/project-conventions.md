@@ -26,7 +26,7 @@
 ## Python compatibility requirements
 - The Sims 4 currently uses Python 3.7.
 - Write all in-game scripts using syntax compatible with Python 3.7.
-- Use Python 3.7.x to compile scripts. -- Commit only in TS4M-11
+- Use Python 3.7.x to compile scripts.
 - Do not use Python 3.8+ syntax or standard-library features.
 - Compile all source files into Python 3.7-compatible `.pyc` files and package them inside the `.ts4script` archive.
 - Do not rely on the game compiling raw `.py` files.
