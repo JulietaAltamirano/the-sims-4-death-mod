@@ -27,14 +27,16 @@ Use this skill when the user asks to create or write a Git commit.
 
 1. Inspect the worktree and staged changes. Review the diff to understand what
    the commit contains.
-2. Stage only changes that belong to this commit. Do not include unrelated or
+2. Keep the commit small, with a single responsibility. If the changes cover more
+   than one, propose how to split them and handle one commit at a time.
+3. Stage only changes that belong to this commit. Do not include unrelated or
    sensitive files, and do not discard the user's changes. If the staged files
    include unrelated changes, ask the user before committing.
-3. Write the title and description in English. Use a concise summary of the
+4. Write the title and description in English. Use a concise summary of the
    changes for the title, keeping the whole first line (key included) within 100
    characters, and a brief description that adds useful detail and
    contains no more than 25 words.
-4. Create the commit with this exact structure:
+5. Write the message with this exact structure:
 
    ```text
    <commit key> - <commit title>
@@ -50,8 +52,14 @@ Use this skill when the user asks to create or write a Git commit.
    Notify players when a Sim dies and include the cause of death in the message.
    ```
 
-5. Keep any required commit trailers after the description; trailers are not
+6. Keep any required commit trailers after the description; trailers are not
    part of the 25-word description limit.
-6. Do not amend or rewrite existing commits unless the user explicitly asks.
-7. After committing, verify the new commit and report its hash and message.
-8. Do not push unless the user explicitly asks.
+7. Before committing, show the user the files included, a short summary of the
+   changes, and the proposed message. Then stop and wait for them to review the
+   code. A request to commit starts this review; it does not replace the
+   authorization.
+8. Create the commit only after the user explicitly authorizes it. If the changes
+   are modified after that, ask again.
+9. Do not amend or rewrite existing commits unless the user explicitly asks.
+10. After committing, verify the new commit and report its hash and message.
+11. Do not push unless the user explicitly asks.

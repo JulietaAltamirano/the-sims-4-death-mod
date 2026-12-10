@@ -61,6 +61,13 @@ Keep user-facing conversation in the user's language. Write technical analyses, 
 - Present a focused action plan for the subtask and wait for the user's approval before implementation.
 - If the parent is not a Feature, or its technical analysis is unavailable, explain the issue and ask for the missing context instead of assuming.
 
+## Implementation plans
+
+Divide every plan that changes project files into small commits, following `.claude/rules/commit-conventions.md`.
+List them in order, each with its proposed commit title and the changes it includes. Approving the plan allows
+implementation, not committing: after each step, wait for the user's review and authorization before committing it
+and starting the next one.
+
 ## Technical analysis format
 
 Technical analyses are stored only in the separate technical analysis repository, expected at `../technical-analysis`.
