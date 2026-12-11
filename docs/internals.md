@@ -34,3 +34,13 @@ The decompiled code is EA's property: keep it outside this repository and do not
 - Of the 3,266 files, 3,054 produce syntactically valid Python 3.7. The other 212 are partial and have a `.pyasm` disassembly next to them.
 - Valid syntax does not prove that the output matches the original logic. Check a method against its bytecode before relying on it.
 
+## Console commands
+
+Verified on 2026-12-11 in build `1.130.60.1030`, from the bytecode of `core/sims4/commands.py`, which decompiles only partially.
+
+- `sims4.commands.Command(name, command_type=...)` returns the decorator that registers a function as a console command.
+- The game passes the session ID only to parameters named `_connection` or `_account`, as keyword arguments.
+- Arguments typed in the console are matched to the function's parameters in order and converted according to their type annotations.
+- `sims4.commands.CheatOutput(_connection)` creates a callable that prints a line to the cheat console of that session.
+- If a command raises an exception, the console shows `Error: <exception>`.
+
