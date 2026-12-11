@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import Any, IO
+from typing import Any, IO, List
 
 import pytest
 
@@ -79,10 +79,31 @@ def test_log_falls_back_to_home_when_archive_folder_is_unwritable(
     assert (home_path / "DeathMenu.log").read_text(encoding="utf-8") == "fallback\n"
 
 
-def test_log_does_not_raise_when_all_destinations_are_unwritable(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_log_does_not_raise_when_all_destinations_are_unwritable(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    archive_path = tmp_path / "Mods" / "DeathMenu.ts4script"
+    home_path = tmp_path / "home"
+    attempted_paths: List[Path] = []
+
     def fail_open(path: Path, mode: str = "r", *args: Any, **kwargs: Any) -> IO[Any]:
+        attempted_paths.append(path)
         raise OSError("not writable")
 
+    monkeypatch.setattr(log, "__file__", str(archive_path / "death_menu" / "log.py"))
+    monkeypatch.setattr(Path, "home", lambda: home_path)
     monkeypatch.setattr(Path, "open", fail_open)
+
+    log.log("cannot be saved")
+
+    assert attempted_paths == [archive_path.parent / "DeathMenu.log", home_path / "DeathMenu.log"]
+
+
+def test_log_does_not_raise_when_home_folder_cannot_be_found(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    def fail_home() -> Path:
+        raise KeyError("HOME")
+
+    monkeypatch.setattr(log, "__file__", str(tmp_path / "src" / "death_menu" / "log.py"))
+    monkeypatch.setattr(Path, "home", fail_home)
 
     log.log("cannot be saved")

@@ -27,7 +27,7 @@ def log(message: str) -> None:
             _active_log_path = _get_log_path()
         with _active_log_path.open(write_mode, encoding="utf-8") as log_file:
             log_file.write("{}\n".format(message))
-    except (OSError, RuntimeError):
+    except Exception:
         try:
             home_log_path = Path.home() / LOG_FILE_NAME
             if _active_log_path == home_log_path:
@@ -35,7 +35,7 @@ def log(message: str) -> None:
             with home_log_path.open(write_mode, encoding="utf-8") as log_file:
                 log_file.write("{}\n".format(message))
             _active_log_path = home_log_path
-        except (OSError, RuntimeError):
+        except Exception:
             return
 
     _log_started = True
