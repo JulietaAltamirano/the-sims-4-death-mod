@@ -1,7 +1,7 @@
 # Death Menu
 
 A mod for The Sims 4 that will add a "Death..." menu to Sims, to choose how they die.
-It is in early development and does not change anything in the game yet.
+It is in early development; currently it provides a version command and a startup log.
 
 ## Build
 
@@ -18,3 +18,9 @@ python build.py
 1. Copy `DeathMenu.ts4script` to `Documents/Electronic Arts/The Sims 4/Mods`, either directly or one folder deep.
 2. In the game, open **Game Options > Other** and enable **Enable Custom Content and Mods** and **Script Mods Allowed**.
 3. Restart the game.
+
+## Version and log
+
+Open the in-game console and run `deathmenu.version` to display the installed mod version.
+The mod writes `DeathMenu.log` beside `DeathMenu.ts4script`, even when the archive is one folder deep.
+If that folder cannot be written, it falls back to the user's home folder. The log starts fresh on each game launch.
