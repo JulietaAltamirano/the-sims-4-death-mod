@@ -15,7 +15,7 @@ class FakeManager:
     def __init__(self, manager_type: Any, tuning: Dict[int, Any]) -> None:
         """Store the manager type and the tuning it has loaded."""
         self.TYPE = manager_type
-        self.tuning = tuning
+        self.types = {(manager_type, instance_id): value for instance_id, value in tuning.items()}
         self.callbacks: List[Callable] = []
 
     def add_on_load_complete(self, callback: Callable) -> None:
@@ -23,8 +23,8 @@ class FakeManager:
         self.callbacks.append(callback)
 
     def get(self, instance_id: int) -> Any:
-        """Return the tuning with that id, or None."""
-        return self.tuning.get(instance_id)
+        """Fail as the object manager does: its get looks up catalog objects, not tuning."""
+        raise TypeError("argument 1 must be int, not None")
 
     def finish_loading(self) -> None:
         """Run the registered callbacks, as the game does after loading."""
@@ -45,6 +45,7 @@ def game(monkeypatch: pytest.MonkeyPatch) -> SimpleNamespace:
     messages: List[str] = []
 
     monkeypatch.setattr(services, "get_instance_manager", managers.__getitem__)
+    monkeypatch.setattr(sims4.resources, "get_resource_key", lambda instance_id, manager_type: (manager_type, instance_id))
     monkeypatch.setattr(log, "log", messages.append)
     monkeypatch.setattr(interaction_registry, "_loaded_manager_types", set())
     interaction_registry.register_load_callbacks()
@@ -90,7 +91,7 @@ def test_menu_is_not_added_twice(game: SimpleNamespace) -> None:
 )
 def test_missing_tuning_is_logged_and_nothing_is_added(game: SimpleNamespace, manager_name: str, description: str) -> None:
     """When the Sim tuning, the interaction or the category is missing, the log names it and nothing is added."""
-    getattr(game, manager_name).tuning.clear()
+    getattr(game, manager_name).types.clear()
 
     load_all(game)
 
@@ -101,7 +102,7 @@ def test_missing_tuning_is_logged_and_nothing_is_added(game: SimpleNamespace, ma
 
 def test_error_while_adding_the_menu_is_logged_and_not_raised(game: SimpleNamespace) -> None:
     """When reading the tuning raises, the error is logged and not raised, and nothing is added."""
-    game.categories.get = Mock(side_effect=RuntimeError("tuning is broken"))
+    game.categories.types = Mock(get=Mock(side_effect=RuntimeError("tuning is broken")))
 
     load_all(game)
 

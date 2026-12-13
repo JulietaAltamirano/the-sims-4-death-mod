@@ -53,7 +53,9 @@ def _add_menu_to_sims() -> None:
 
 def _find_tuning(manager_type: Any, instance_id: int, description: str) -> Any:
     """Return the loaded tuning, or log what is missing and return None."""
-    tuning = services.get_instance_manager(manager_type).get(instance_id)
+    loaded = services.get_instance_manager(manager_type).types
+    # Read from `types` because the object manager's `get` looks up catalog objects, not tuning.
+    tuning = loaded.get(sims4.resources.get_resource_key(instance_id, manager_type))
     if tuning is None:
         log.log("Death menu not added: {} ({}) is not loaded.".format(description, instance_id))
     return tuning
