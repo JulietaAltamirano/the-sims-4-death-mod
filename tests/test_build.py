@@ -14,6 +14,7 @@ BUILD_SPEC.loader.exec_module(build)
 
 
 def write_source(source_dir: Path, relative_path: str, contents: str) -> Path:
+    """Write a source file under source_dir and return its path."""
     source_path = source_dir / relative_path
     source_path.parent.mkdir(parents=True, exist_ok=True)
     source_path.write_text(contents, encoding="utf-8")
@@ -21,6 +22,7 @@ def write_source(source_dir: Path, relative_path: str, contents: str) -> Path:
 
 
 def test_archive_contains_only_relative_pyc_files_with_expected_magic(tmp_path: Path) -> None:
+    """When a package with a subfolder is built, the archive holds only compressed, relative .pyc files with the game's magic."""
     source_dir = tmp_path / "src"
     build_dir = tmp_path / "build"
     archive_path = tmp_path / "dist" / "DeathMenu.ts4script"
@@ -43,6 +45,7 @@ def test_archive_contains_only_relative_pyc_files_with_expected_magic(tmp_path: 
 
 
 def test_main_rejects_other_python_versions_and_removes_old_archive(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """When the build runs on Python 3.8 with an old archive present, it exits with an error and removes that archive."""
     archive_path = tmp_path / "dist" / build.ARCHIVE_NAME
     archive_path.parent.mkdir()
     archive_path.write_bytes(b"old archive")
@@ -55,6 +58,7 @@ def test_main_rejects_other_python_versions_and_removes_old_archive(tmp_path: Pa
 
 
 def test_main_does_not_leave_archive_when_source_fails_to_compile(tmp_path: Path) -> None:
+    """When a source has a syntax error, the build raises a compile error and leaves no archive."""
     source_dir = tmp_path / "src"
     write_source(source_dir, "death_menu/broken.py", "def broken(\n")
     archive_path = tmp_path / "dist" / build.ARCHIVE_NAME
@@ -66,6 +70,7 @@ def test_main_does_not_leave_archive_when_source_fails_to_compile(tmp_path: Path
 
 
 def test_verify_bytecode_rejects_wrong_magic_number(tmp_path: Path) -> None:
+    """When a .pyc file has another magic number, verification raises a RuntimeError."""
     build_dir = tmp_path / "build"
     build_dir.mkdir()
     (build_dir / "invalid.pyc").write_bytes(b"bad!" + b"\0" * 12)
@@ -75,6 +80,7 @@ def test_verify_bytecode_rejects_wrong_magic_number(tmp_path: Path) -> None:
 
 
 def test_main_drops_removed_modules_from_next_archive(tmp_path: Path) -> None:
+    """When a source is deleted and the mod is built again, the new archive no longer contains its module."""
     source_dir = tmp_path / "src"
     write_source(source_dir, "death_menu/__init__.py", 'MOD_VERSION = "0.1.0"\n')
     removed_source = write_source(source_dir, "death_menu/removed.py", "VALUE = 1\n")

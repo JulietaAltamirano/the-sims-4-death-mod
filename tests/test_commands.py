@@ -9,11 +9,14 @@ from death_menu import MOD_VERSION
 
 
 def test_version_command_is_registered_and_prints_current_version(monkeypatch: pytest.MonkeyPatch) -> None:
+    """When commands are registered, deathmenu.version is a Live command that prints the mod version to the session console."""
     registered: Dict[str, Callable] = {}
     expected_command_type = object()
 
     def command_factory(name: str, command_type: object) -> Callable:
+        """Stand in for the game's Command, returning a decorator that records the command."""
         def decorate(function: Callable) -> Callable:
+            """Record the function under the command name."""
             registered[name] = function
             return Mock()
 

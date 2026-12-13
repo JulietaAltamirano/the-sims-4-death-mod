@@ -17,15 +17,18 @@ PIE_MENU = "pie_menu"
 class FakeImmediateSuperInteraction:
     @classmethod
     def _test(cls, target: Any, context: Any, **kwargs: Any) -> str:
+        """Stand in for the game's tests, echoing the names of the extra arguments received."""
         return "base test result {}".format(sorted(kwargs))
 
     def _run_interaction_gen(self, timeline: Any) -> Generator[None, None, str]:
+        """Stand in for the game's run step, yielding once before it finishes."""
         yield
         return "base run result"
 
 
 @pytest.fixture
 def death_interaction(monkeypatch: pytest.MonkeyPatch) -> Iterator[ModuleType]:
+    """Import the module under test with a fake base class and a mock TestResult."""
     # Subclassing a mock yields a mock, so the base class must be real before the module is imported.
     base_module = importlib.import_module("interactions.base.immediate_interaction")
     monkeypatch.setattr(base_module, "ImmediateSuperInteraction", FakeImmediateSuperInteraction)
@@ -38,20 +41,24 @@ def death_interaction(monkeypatch: pytest.MonkeyPatch) -> Iterator[ModuleType]:
 
 @pytest.fixture
 def messages(monkeypatch: pytest.MonkeyPatch) -> List[str]:
+    """Capture the log messages instead of writing them to a file."""
     written: List[str] = []
     monkeypatch.setattr(log, "log", written.append)
     return written
 
 
 def make_sim(is_dead: bool = False, is_ghost: bool = False) -> SimpleNamespace:
+    """Build a fake Sim with the given life state."""
     return SimpleNamespace(sim_info=SimpleNamespace(is_dead=is_dead, is_ghost=is_ghost))
 
 
 def make_context(sim: SimpleNamespace, source: str = PIE_MENU) -> SimpleNamespace:
+    """Build a fake interaction context for the acting Sim."""
     return SimpleNamespace(sim=sim, source=source, SOURCE_PIE_MENU=PIE_MENU)
 
 
 def run_to_end(generator: Generator[Any, Any, Any]) -> Any:
+    """Exhaust a generator and return its result."""
     try:
         while True:
             next(generator)
@@ -60,6 +67,7 @@ def run_to_end(generator: Generator[Any, Any, Any]) -> Any:
 
 
 def test_offered_option_also_runs_the_base_tests(death_interaction: ModuleType) -> None:
+    """When a living Sim targets itself from the pie menu, the game's own tests run and their result is returned."""
     sim = make_sim()
 
     result = death_interaction.DeathMenuInteraction._test(sim, make_context(sim), skip_safe_tests=False)
@@ -80,6 +88,7 @@ def test_offered_option_also_runs_the_base_tests(death_interaction: ModuleType) 
 def test_hidden_option_fails_without_tooltip(
     death_interaction: ModuleType, sim: SimpleNamespace, source: str, targets_itself: bool
 ) -> None:
+    """When the target is another Sim, the request is autonomous, or the Sim is dead or a ghost, it fails without a tooltip."""
     target = sim if targets_itself else make_sim()
 
     result = death_interaction.DeathMenuInteraction._test(target, make_context(sim, source))
@@ -91,6 +100,7 @@ def test_hidden_option_fails_without_tooltip(
 
 
 def test_unreadable_sim_hides_the_option_and_is_logged(death_interaction: ModuleType, messages: List[str]) -> None:
+    """When the Sim has no sim_info, the option is hidden and the error is logged."""
     sim_without_info = SimpleNamespace()
 
     result = death_interaction.DeathMenuInteraction._test(sim_without_info, make_context(sim_without_info))
@@ -100,6 +110,7 @@ def test_unreadable_sim_hides_the_option_and_is_logged(death_interaction: Module
 
 
 def test_picked_option_is_logged_with_the_sim(death_interaction: ModuleType, messages: List[str]) -> None:
+    """When the option is picked, the log names it and the Sim, and the game's run step still runs."""
     interaction = death_interaction.DeathMenuInteraction()
     interaction.target = make_sim()
 
@@ -110,6 +121,7 @@ def test_picked_option_is_logged_with_the_sim(death_interaction: ModuleType, mes
 
 
 def test_logging_failure_does_not_stop_the_interaction(death_interaction: ModuleType, messages: List[str]) -> None:
+    """When the Sim cannot be read while running, the error is logged and the game's run step still runs."""
     interaction = death_interaction.DeathMenuInteraction()
     interaction.target = None
 

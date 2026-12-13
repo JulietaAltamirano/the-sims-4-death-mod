@@ -22,6 +22,8 @@
 - In Python, add type hints to all parameters and return values, using syntax compatible with Python 3.7.
 - Comments explain why, not what.
 - Every class must have a comment beginning with `Class responsibility` that briefly describes its responsibility.
+- Every function and method must have a docstring that briefly describes what it does. Test functions follow the next rule instead.
+- Every test function must have a docstring written as a test case: the scenario being tested and the expected result.
 - Leave one blank line at the end of every file.
 
 ## Python compatibility requirements

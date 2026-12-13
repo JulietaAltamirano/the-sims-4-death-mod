@@ -9,6 +9,7 @@ from death_menu import MOD_VERSION
 
 
 def test_main_logs_version_and_registers_commands(monkeypatch: pytest.MonkeyPatch) -> None:
+    """When the mod is imported, it logs its version and then registers the commands."""
     messages: List[str] = []
     monkeypatch.setattr(log, "log", messages.append)
     monkeypatch.setattr(commands, "register_commands", lambda: messages.append("registered"))
@@ -20,9 +21,11 @@ def test_main_logs_version_and_registers_commands(monkeypatch: pytest.MonkeyPatc
 
 
 def test_main_logs_registration_traceback_without_raising(monkeypatch: pytest.MonkeyPatch) -> None:
+    """When command registration fails, the traceback is logged and the import does not raise."""
     messages: List[str] = []
 
     def fail_registration() -> None:
+        """Fail as a broken command registration would."""
         raise ValueError("registration failed")
 
     monkeypatch.setattr(log, "log", messages.append)
