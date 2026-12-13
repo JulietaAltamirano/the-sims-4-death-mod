@@ -17,9 +17,13 @@ that instead.
 import importlib.abc
 import importlib.machinery
 import sys
+from pathlib import Path
 from types import ModuleType
 from typing import Optional, Sequence
 from unittest.mock import MagicMock
+
+# CI does not put the repository root on the path, where the build-time package lives.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 GAME_PACKAGES = {
     "sims4",

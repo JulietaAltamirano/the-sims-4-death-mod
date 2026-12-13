@@ -24,6 +24,7 @@ concurrency:
 env:
   SRC_DIR: src               # Mod source directory (mod architecture: TS4M-6).
   TESTS_DIR: tests
+  BUILDER_DIR: package_builder  # Build-time code that writes DeathMenu.package.
   COVERAGE_MIN: "80"         # Lower this if it blocks progress during early stages.
   PYTHONPATH: src            # Tests import modules as in-game code does: `import death_menu.death_catalog`.
 
@@ -59,13 +60,13 @@ jobs:
       run: |
         # Fail the build on syntax errors or undefined names.
         # Unlike the reference workflow, F821 is not ignored; the mocks make that unnecessary.
-        flake8 "$SRC_DIR" "$TESTS_DIR" --count --select=E9,F63,F7,F82 --show-source --statistics
+        flake8 "$SRC_DIR" "$TESTS_DIR" "$BUILDER_DIR" --count --select=E9,F63,F7,F82 --show-source --statistics
         # Show all other findings as warnings without failing the build.
-        flake8 "$SRC_DIR" "$TESTS_DIR" --count --exit-zero --max-complexity=10 --max-line-length=140 --statistics --ignore=E302,E305
+        flake8 "$SRC_DIR" "$TESTS_DIR" "$BUILDER_DIR" --count --exit-zero --max-complexity=10 --max-line-length=140 --statistics --ignore=E302,E305
 
     - name: Run pytest tests
       if: hashFiles('tests/**/test_*.py') != ''
-      run: pytest "$TESTS_DIR" --cov="$SRC_DIR" --cov-report=term-missing --cov-report=xml
+      run: pytest "$TESTS_DIR" --cov="$SRC_DIR" --cov="$BUILDER_DIR" --cov-report=term-missing --cov-report=xml
 
     - name: Coverage report
       if: hashFiles('tests/**/test_*.py') != ''
