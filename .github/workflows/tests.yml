@@ -72,16 +72,18 @@ jobs:
       if: hashFiles('tests/**/test_*.py') != ''
       run: coverage report --fail-under="$COVERAGE_MIN" --skip-empty
 
-    - name: Build DeathMenu.ts4script
+    - name: Build the mod
       # Run only when build.py exists
       if: hashFiles('build.py') != ''
       run: python build.py
 
-    - name: Upload .ts4script artifact
+    - name: Upload the mod artifact
       if: hashFiles('build.py') != ''
       uses: actions/upload-artifact@v4
       with:
-        name: DeathMenu-ts4script
-        path: "**/*.ts4script"
+        name: DeathMenu
+        path: |
+          dist/DeathMenu.ts4script
+          dist/DeathMenu.package
         if-no-files-found: warn
         retention-days: 14

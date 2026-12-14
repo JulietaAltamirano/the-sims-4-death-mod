@@ -1,5 +1,6 @@
-"""Build DeathMenu.ts4script from the sources under src/."""
+"""Build DeathMenu.ts4script from src/ and DeathMenu.package from package/."""
 
+import contextlib
 import os
 import py_compile
 import shutil
@@ -7,10 +8,14 @@ import sys
 import tempfile
 import zipfile
 from pathlib import Path
-from typing import Optional
+from typing import Generator, Optional, Sequence
+
+from package_builder import menu_package
+from package_builder import package_writer
 
 
 ARCHIVE_NAME = "DeathMenu.ts4script"
+PACKAGE_NAME = "DeathMenu.package"
 # Fixed to what the game loads (docs/internals.md), not taken from the interpreter running the build.
 GAME_BYTECODE_MAGIC = bytes.fromhex("420d0d0a")
 
@@ -25,10 +30,10 @@ def check_python_version() -> None:
         )
 
 
-def remove_archive(archive_path: Path) -> None:
-    """Delete the archive, if any, so a failed build leaves no old one."""
+def remove_output(output_path: Path) -> None:
+    """Delete a built file, if any, so a failed build leaves no old one."""
     try:
-        archive_path.unlink()
+        output_path.unlink()
     except FileNotFoundError:
         pass
 
@@ -70,24 +75,34 @@ def verify_bytecode(build_dir: Path) -> None:
             raise RuntimeError("Invalid Python bytecode magic number in {}.".format(bytecode_file))
 
 
-def create_archive(build_dir: Path, archive_path: Path) -> None:
-    """Package the compiled files into the archive at archive_path.
+@contextlib.contextmanager
+def replacing_file(output_path: Path) -> Generator[Path, None, None]:
+    """Yield a temporary path that replaces output_path only if writing it succeeds.
 
-    It is written to a temporary file first, so an interrupted build
-    never leaves a partial archive.
+    An interrupted build therefore never leaves a partial file.
     """
-    bytecode_files = sorted(build_dir.rglob("*.pyc"))
-    archive_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
     temporary_file = tempfile.NamedTemporaryFile(
-        prefix="{}.".format(archive_path.name),
+        prefix="{}.".format(output_path.name),
         suffix=".tmp",
-        dir=str(archive_path.parent),
+        dir=str(output_path.parent),
         delete=False,
     )
     temporary_path = Path(temporary_file.name)
     temporary_file.close()
 
     try:
+        yield temporary_path
+        os.replace(str(temporary_path), str(output_path))
+    finally:
+        if temporary_path.exists():
+            temporary_path.unlink()
+
+
+def create_archive(build_dir: Path, archive_path: Path) -> None:
+    """Package the compiled files into the archive at archive_path."""
+    bytecode_files = sorted(build_dir.rglob("*.pyc"))
+    with replacing_file(archive_path) as temporary_path:
         with zipfile.ZipFile(
             str(temporary_path), "w", compression=zipfile.ZIP_DEFLATED
         ) as archive:
@@ -96,10 +111,12 @@ def create_archive(build_dir: Path, archive_path: Path) -> None:
                     str(bytecode_file),
                     arcname=bytecode_file.relative_to(build_dir).as_posix(),
                 )
-        os.replace(str(temporary_path), str(archive_path))
-    finally:
-        if temporary_path.exists():
-            temporary_path.unlink()
+
+
+def create_package(resources: Sequence[package_writer.Resource], package_path: Path) -> None:
+    """Write the resources to the package at package_path."""
+    with replacing_file(package_path) as temporary_path:
+        package_writer.write_package(temporary_path, resources)
 
 
 def main(project_root: Optional[Path] = None) -> None:
@@ -110,15 +127,20 @@ def main(project_root: Optional[Path] = None) -> None:
         project_root = Path(project_root)
 
     archive_path = project_root / "dist" / ARCHIVE_NAME
-    remove_archive(archive_path)
+    package_path = project_root / "dist" / PACKAGE_NAME
+    remove_output(archive_path)
+    remove_output(package_path)
     check_python_version()
 
     build_dir = project_root / "build"
     clean_build(build_dir)
     compile_sources(project_root / "src", build_dir)
     verify_bytecode(build_dir)
+    # Read before writing anything, so a mistake in the package sources leaves neither file.
+    resources = menu_package.build_menu_resources(project_root / "package")
     create_archive(build_dir, archive_path)
-    print("Built dist/{}.".format(ARCHIVE_NAME))
+    create_package(resources, package_path)
+    print("Built dist/{} and dist/{}.".format(ARCHIVE_NAME, PACKAGE_NAME))
 
 
 if __name__ == "__main__":
