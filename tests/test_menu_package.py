@@ -81,6 +81,14 @@ def test_every_name_used_by_the_tuning_has_an_english_text() -> None:
     assert all(text.strip() for text in texts.values())
 
 
+def test_category_names_leave_the_ellipsis_to_the_game() -> None:
+    """When the category's English name is read, it has no ellipsis, because the game's menu already adds one."""
+    texts = json.loads((SOURCES / "strings" / "en-us.json").read_text(encoding="utf-8"))
+    name_key = int(read_values(read_tuning("death-menu-category.xml"))["_display_name"], 0)
+
+    assert {int(key, 0): text for key, text in texts.items()}[name_key] == "Death"
+
+
 def test_omitted_category_tunables_take_the_game_defaults(tmp_path: Path) -> None:
     """When a category only has a name, its SimData is collapsible, with priority 1 and no parent."""
     write_sources(tmp_path, '<T n="_display_name">0x00000001<!--Test--></T>')
