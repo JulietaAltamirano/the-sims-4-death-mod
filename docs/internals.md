@@ -58,3 +58,42 @@ The first three points were confirmed in-game on 2026-12-12 in build `1.130.84.1
 - Modules are imported with `builtins.__import__`, so a module that is already loaded is not executed again.
 - An exception raised during an import is caught and sent to the game's logger, and the remaining modules are still imported.
 
+## Tuning and instance managers
+
+Confirmed in-game on 2026-12-13 and 2026-12-14 in build `1.130.84.1020`, except where a point says it was read from the code.
+
+- Human Sims use the object tuning `object_sim` (instance `14965`). Appending an interaction to its `_super_affordances` once the
+  `OBJECT` and `INTERACTION` instance managers have loaded adds it to their menu.
+- Loaded tuning is in `manager.types`, keyed by `sims4.resources.get_resource_key(instance_id, resource_type)`. The `get` method
+  of the `OBJECT` manager looks up catalog object definitions instead, and raises `TypeError` for `object_sim`.
+- Read from the code: load-complete callbacks run again when a pack is hot-loaded (`core/sims4/tuning/instance_manager.py`,
+  `simulation/services/tuning_managers.py`).
+- Read from the code: the game replaces the standard `enum` module with its own (`core/enum.py`).
+
+## Package files
+
+Checked on 2026-12-14 against the files of build `1.130.84.1020`. A `.package` uses the DBPF 2.1 format, and the game loads
+resources compressed with zlib.
+
+| Resource | Type | Group in a mod package | Instance |
+| --- | --- | --- | --- |
+| Interaction tuning | `0xE882D22F` | `0` | Tuning id |
+| Pie menu category tuning | `0x03E9D964` | `0` | Tuning id |
+| Pie menu category SimData | `0x545AC67A` | `0x00E9D967` | Id of its category tuning |
+| String table (STBL version 5) | `0x220557DA` | `0x80000000` | Language in the top byte |
+
+- The language byte of Spanish (Spain) is `0x13`. English is `0x00` by modding convention; it was not tried with the game in English.
+- The game's own string tables use group `0`.
+- Category names, parents and order are exported to the client (`ExportModes.All` in
+  `simulation/interactions/pie_menu_category.py`), so a category needs a SimData next to its tuning.
+- SimData column hashes are the FNV-1 32-bit hash of the column name in lowercase.
+- The SimData and string table layouts were checked by rebuilding, byte for byte, a Spanish string table of the game and the 274
+  pie menu categories that have no icons or other extras.
+
+## Pie menu and strings
+
+Confirmed in-game on 2026-12-14 in build `1.130.84.1020`.
+
+- The pie menu adds "..." after a category name, so the name must not include it.
+- A string with no entry in the table of the game's language shows blank: with the game in `es_ES`, an English table is not used
+  as a fallback.
