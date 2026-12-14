@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 - Unreleased
+
+### Added
+
+- "Death..." menu on the controlled living Sim, opened with Shift+Click while `testingcheats` is on.
+- Temporary test option in that menu, which writes a line to `DeathMenu.log`.
+- `DeathMenu.package`, created by `build.py`, with the menu and its English texts.
+
 ## 0.1.0 - 2026-12-13
 
 ### Added

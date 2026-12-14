@@ -17,9 +17,13 @@ that instead.
 import importlib.abc
 import importlib.machinery
 import sys
+from pathlib import Path
 from types import ModuleType
 from typing import Optional, Sequence
 from unittest.mock import MagicMock
+
+# CI does not put the repository root on the path, where the build-time package lives.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 GAME_PACKAGES = {
     "sims4",
@@ -41,12 +45,15 @@ GAME_PACKAGES = {
 # Class responsibility: Create mock modules for imports from the game.
 class _GameStubLoader(importlib.abc.Loader):
     def create_module(self, spec: importlib.machinery.ModuleSpec) -> None:
+        """Let the import system create the default empty module."""
         return None  # Use the default empty module.
 
     def exec_module(self, module: ModuleType) -> None:
+        """Give the module a mock for each attribute read from it."""
         mocks = {}
 
         def __getattr__(attr: str) -> MagicMock:
+            """Return the mock for an attribute, creating it the first time."""
             if attr.startswith("__"):
                 raise AttributeError(attr)
             if attr not in mocks:
@@ -61,6 +68,7 @@ class _GameStubFinder(importlib.abc.MetaPathFinder):
     def find_spec(
         self, fullname: str, path: Optional[Sequence[str]] = None, target: Optional[ModuleType] = None
     ) -> Optional[importlib.machinery.ModuleSpec]:
+        """Return a stub spec for game packages and None for any other import."""
         if fullname.split(".")[0] not in GAME_PACKAGES:
             return None
         return importlib.machinery.ModuleSpec(fullname, _GameStubLoader(), is_package=True)

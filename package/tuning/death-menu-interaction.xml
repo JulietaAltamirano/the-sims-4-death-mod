@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<I c="DeathMenuInteraction" i="interaction" m="death_menu.death_interaction" n="ts4m_DeathMenu_Interaction" s="15878845801118333768">
+  <T n="category">9926076951712815032<!--ts4m_DeathMenu_Category--></T>
+  <T n="cheat">True</T>
+  <T n="display_name">0x79F04507<!--Test option--></T>
+</I>

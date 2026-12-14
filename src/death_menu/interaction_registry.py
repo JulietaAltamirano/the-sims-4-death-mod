@@ -1,0 +1,61 @@
+"""Add the "Death..." menu to Sims once the game has loaded its tuning."""
+
+import traceback
+from typing import Any, Set
+
+import services
+import sims4.resources
+
+from death_menu import log
+
+
+# `object_sim`, the human Sims: pets and horses have their own tuning.
+SIM_TUNING_ID = 14965
+# FNV-1 64 of the tuning name with the high bit set, as Sims 4 Studio generates ids, to stay clear of EA's.
+INTERACTION_ID = 0xDC5CFE205ADC7B48  # ts4m_DeathMenu_Interaction
+ROOT_CATEGORY_ID = 0x89C08265A008D7B8  # ts4m_DeathMenu_Category
+
+_REQUIRED_MANAGER_COUNT = 2
+_loaded_manager_types: Set[Any] = set()
+
+
+def register_load_callbacks() -> None:
+    """Ask the game to report when the Sim tuning and the interactions have loaded."""
+    for manager_type in (sims4.resources.Types.OBJECT, sims4.resources.Types.INTERACTION):
+        services.get_instance_manager(manager_type).add_on_load_complete(_on_manager_loaded)
+
+
+def _on_manager_loaded(manager: Any) -> None:
+    """Add the menu once both managers have reported."""
+    # The game does not catch errors here, so one would stop the callbacks of other mods.
+    try:
+        _loaded_manager_types.add(manager.TYPE)
+        if len(_loaded_manager_types) == _REQUIRED_MANAGER_COUNT:
+            _add_menu_to_sims()
+    except Exception:
+        log.log(traceback.format_exc())
+
+
+def _add_menu_to_sims() -> None:
+    """Add the interaction to the Sim tuning, unless something it needs is missing."""
+    types = sims4.resources.Types
+    sim_tuning = _find_tuning(types.OBJECT, SIM_TUNING_ID, "the Sim tuning")
+    interaction = _find_tuning(types.INTERACTION, INTERACTION_ID, "the interaction of DeathMenu.package")
+    category = _find_tuning(types.PIE_MENU_CATEGORY, ROOT_CATEGORY_ID, "the menu category of DeathMenu.package")
+    if sim_tuning is None or interaction is None or category is None:
+        return
+
+    # The game runs the load callbacks again when a pack is hot-loaded.
+    if interaction not in sim_tuning._super_affordances:
+        sim_tuning._super_affordances = tuple(sim_tuning._super_affordances) + (interaction,)
+        log.log("Death menu added to Sims.")
+
+
+def _find_tuning(manager_type: Any, instance_id: int, description: str) -> Any:
+    """Return the loaded tuning, or log what is missing and return None."""
+    loaded = services.get_instance_manager(manager_type).types
+    # Read from `types` because the object manager's `get` looks up catalog objects, not tuning.
+    tuning = loaded.get(sims4.resources.get_resource_key(instance_id, manager_type))
+    if tuning is None:
+        log.log("Death menu not added: {} ({}) is not loaded.".format(description, instance_id))
+    return tuning
