@@ -8,6 +8,7 @@ import sims4.resources
 
 from death_menu import interaction_registry
 from death_menu import log
+from death_menu import menu_categories
 
 
 # Class responsibility: Stand in for one of the game's tuning managers.
@@ -40,7 +41,7 @@ def game(monkeypatch: pytest.MonkeyPatch) -> SimpleNamespace:
     interaction = object()
     objects = FakeManager(types.OBJECT, {interaction_registry.SIM_TUNING_ID: sim_tuning})
     interactions = FakeManager(types.INTERACTION, {interaction_registry.INTERACTION_ID: interaction})
-    categories = FakeManager(types.PIE_MENU_CATEGORY, {interaction_registry.ROOT_CATEGORY_ID: object()})
+    categories = FakeManager(types.PIE_MENU_CATEGORY, {category_id: object() for category_id in menu_categories.CATEGORY_IDS.values()})
     managers = {manager.TYPE: manager for manager in (objects, interactions, categories)}
     messages: List[str] = []
 
@@ -86,7 +87,6 @@ def test_menu_is_not_added_twice(game: SimpleNamespace) -> None:
     [
         ("objects", "the Sim tuning"),
         ("interactions", "the interaction of DeathMenu.package"),
-        ("categories", "the menu category of DeathMenu.package"),
     ],
 )
 def test_missing_tuning_is_logged_and_nothing_is_added(game: SimpleNamespace, manager_name: str, description: str) -> None:
@@ -98,6 +98,28 @@ def test_missing_tuning_is_logged_and_nothing_is_added(game: SimpleNamespace, ma
     assert game.sim_tuning._super_affordances == ("existing",)
     assert len(game.messages) == 1
     assert description in game.messages[0]
+
+
+@pytest.mark.parametrize("category", sorted(menu_categories.CATEGORY_IDS))
+def test_any_missing_category_is_logged_and_nothing_is_added(game: SimpleNamespace, category: str) -> None:
+    """When any one category is missing, the log names it and the menu is not added."""
+    del game.categories.types[(game.categories.TYPE, menu_categories.CATEGORY_IDS[category])]
+
+    load_all(game)
+
+    assert game.sim_tuning._super_affordances == ("existing",)
+    assert len(game.messages) == 1
+    assert "the {} menu category of DeathMenu.package".format(category) in game.messages[0]
+
+
+def test_every_missing_category_is_logged(game: SimpleNamespace) -> None:
+    """When no category is loaded, the log names each of them, not only the first one."""
+    game.categories.types.clear()
+
+    load_all(game)
+
+    assert len(game.messages) == len(menu_categories.CATEGORY_IDS)
+    assert game.sim_tuning._super_affordances == ("existing",)
 
 
 def test_error_while_adding_the_menu_is_logged_and_not_raised(game: SimpleNamespace) -> None:

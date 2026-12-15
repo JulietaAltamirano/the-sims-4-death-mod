@@ -1,20 +1,41 @@
+import functools
 import importlib
 import sys
 from types import ModuleType, SimpleNamespace
-from typing import Any, Generator, Iterator, List
+from typing import Any, Callable, Generator, Iterator, List
 from unittest.mock import Mock
 
 import pytest
+import services
+import sims4.resources
+import sims4.utils
 
+from death_menu import localization
 from death_menu import log
+from death_menu import menu_categories
+from death_menu import menu_options
 
 
 MODULE_NAME = "death_menu.death_interaction"
 PIE_MENU = "pie_menu"
 
 
+# Class responsibility: Stand in for the game's flexmethod, which passes the class and the instance, or None, to a method.
+class FakeFlexMethod:
+    def __init__(self, function: Callable) -> None:
+        """Keep the method to bind."""
+        self.function = function
+
+    def __get__(self, instance: Any, owner: type) -> Callable:
+        """Bind the method to the class and to the instance, which is None when read from the class."""
+        return functools.partial(self.function, owner, instance)
+
+
 # Class responsibility: Stand in for the game's ImmediateSuperInteraction, which tests cannot import.
 class FakeImmediateSuperInteraction:
+    def __init__(self, aop: Any, context: Any, **kwargs: Any) -> None:
+        """Accept the arguments the game passes when it creates an interaction."""
+
     @classmethod
     def _test(cls, target: Any, context: Any, **kwargs: Any) -> str:
         """Stand in for the game's tests, echoing the names of the extra arguments received."""
@@ -28,13 +49,15 @@ class FakeImmediateSuperInteraction:
 
 @pytest.fixture
 def death_interaction(monkeypatch: pytest.MonkeyPatch) -> Iterator[ModuleType]:
-    """Import the module under test with a fake base class and a mock TestResult."""
-    # Subclassing a mock yields a mock, so the base class must be real before the module is imported.
+    """Import the module under test with a fake base class and flexmethod, and mocks for TestResult and the pairs."""
+    # Subclassing a mock yields a mock, and so does decorating with one, so both must be real before the import.
     base_module = importlib.import_module("interactions.base.immediate_interaction")
     monkeypatch.setattr(base_module, "ImmediateSuperInteraction", FakeImmediateSuperInteraction)
+    monkeypatch.setattr(sims4.utils, "flexmethod", FakeFlexMethod)
     sys.modules.pop(MODULE_NAME, None)
     module = importlib.import_module(MODULE_NAME)
     monkeypatch.setattr(module, "TestResult", Mock(name="TestResult"))
+    monkeypatch.setattr(module, "AffordanceObjectPair", Mock(name="AffordanceObjectPair"))
     yield module
     sys.modules.pop(MODULE_NAME, None)
 
@@ -109,23 +132,71 @@ def test_unreadable_sim_hides_the_option_and_is_logged(death_interaction: Module
     assert "AttributeError" in messages[0]
 
 
-def test_picked_option_is_logged_with_the_sim(death_interaction: ModuleType, messages: List[str]) -> None:
-    """When the option is picked, the log names it and the Sim, and the game's run step still runs."""
-    interaction = death_interaction.DeathMenuInteraction()
+def make_interaction(death_interaction: ModuleType, option: menu_options.MenuOption) -> Any:
+    """Create the interaction for an option, acting on a fake Sim."""
+    interaction = death_interaction.DeathMenuInteraction(None, None, option=option)
     interaction.target = make_sim()
+    return interaction
+
+
+def test_picked_option_is_logged_with_the_sim(death_interaction: ModuleType, messages: List[str]) -> None:
+    """When an option is picked, the log names it and the Sim, and the game's run step still runs."""
+    option = menu_options.MENU_OPTIONS[1]
+    interaction = make_interaction(death_interaction, option)
 
     result = run_to_end(interaction._run_interaction_gen(None))
 
     assert result == "base run result"
-    assert messages == ["Menu option test picked by {!r}".format(interaction.target.sim_info)]
+    assert messages == ["Menu option {} picked by {!r}".format(option.option_id, interaction.target.sim_info)]
 
 
 def test_logging_failure_does_not_stop_the_interaction(death_interaction: ModuleType, messages: List[str]) -> None:
     """When the Sim cannot be read while running, the error is logged and the game's run step still runs."""
-    interaction = death_interaction.DeathMenuInteraction()
+    interaction = make_interaction(death_interaction, menu_options.MENU_OPTIONS[0])
     interaction.target = None
 
     result = run_to_end(interaction._run_interaction_gen(None))
 
     assert result == "base run result"
     assert "AttributeError" in messages[0]
+
+
+def test_one_menu_item_is_offered_per_option(death_interaction: ModuleType) -> None:
+    """When the potential interactions are requested, there is one pair per option, each carrying its option."""
+    interaction_class = death_interaction.DeathMenuInteraction
+
+    pairs = list(interaction_class.potential_interactions("sim", "context", extra="value"))
+
+    assert pairs == [death_interaction.AffordanceObjectPair.return_value] * len(menu_options.MENU_OPTIONS)
+    calls = death_interaction.AffordanceObjectPair.call_args_list
+    assert [call[1]["option"] for call in calls] == list(menu_options.MENU_OPTIONS)
+    assert all(call[0] == (interaction_class, "sim", interaction_class, None) for call in calls)
+    assert all(call[1]["extra"] == "value" for call in calls)
+
+
+def test_name_is_the_localized_text_of_the_option(death_interaction: ModuleType, monkeypatch: pytest.MonkeyPatch) -> None:
+    """When the name is requested from the class or from an item, it is the localized string of the option's name key."""
+    option = menu_options.MENU_OPTIONS[2]
+    monkeypatch.setattr(localization, "localized_string", lambda key: "localized {:#x}".format(key))
+    interaction = make_interaction(death_interaction, option)
+
+    from_parameters = death_interaction.DeathMenuInteraction._get_name(option=option)
+
+    assert from_parameters == interaction._get_name() == "localized {:#x}".format(option.name_key_id)
+
+
+def test_category_is_the_loaded_tuning_of_the_option_category(
+    death_interaction: ModuleType, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """When the category is requested from the class or from an item, it is the loaded tuning of the option's category."""
+    option = menu_options.MENU_OPTIONS[3]
+    category_tuning = object()
+    category_id = menu_categories.CATEGORY_IDS[option.category]
+    manager = SimpleNamespace(types={("category", category_id): category_tuning, ("category", 1): object()})
+    monkeypatch.setattr(services, "get_instance_manager", lambda manager_type: manager)
+    monkeypatch.setattr(sims4.resources, "get_resource_key", lambda instance_id, manager_type: ("category", instance_id))
+    interaction = make_interaction(death_interaction, option)
+
+    from_parameters = death_interaction.DeathMenuInteraction.get_pie_menu_category(option=option)
+
+    assert from_parameters is interaction.get_pie_menu_category() is category_tuning

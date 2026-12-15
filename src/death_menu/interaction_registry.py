@@ -7,13 +7,13 @@ import services
 import sims4.resources
 
 from death_menu import log
+from death_menu import menu_categories
 
 
 # `object_sim`, the human Sims: pets and horses have their own tuning.
 SIM_TUNING_ID = 14965
 # FNV-1 64 of the tuning name with the high bit set, as Sims 4 Studio generates ids, to stay clear of EA's.
 INTERACTION_ID = 0xDC5CFE205ADC7B48  # ts4m_DeathMenu_Interaction
-ROOT_CATEGORY_ID = 0x89C08265A008D7B8  # ts4m_DeathMenu_Category
 
 _REQUIRED_MANAGER_COUNT = 2
 _loaded_manager_types: Set[Any] = set()
@@ -41,8 +41,12 @@ def _add_menu_to_sims() -> None:
     types = sims4.resources.Types
     sim_tuning = _find_tuning(types.OBJECT, SIM_TUNING_ID, "the Sim tuning")
     interaction = _find_tuning(types.INTERACTION, INTERACTION_ID, "the interaction of DeathMenu.package")
-    category = _find_tuning(types.PIE_MENU_CATEGORY, ROOT_CATEGORY_ID, "the menu category of DeathMenu.package")
-    if sim_tuning is None or interaction is None or category is None:
+    # Every category is looked up, so that the log names all the missing ones and not only the first.
+    categories = [
+        _find_tuning(types.PIE_MENU_CATEGORY, category_id, "the {} menu category of DeathMenu.package".format(name))
+        for name, category_id in menu_categories.CATEGORY_IDS.items()
+    ]
+    if sim_tuning is None or interaction is None or None in categories:
         return
 
     # The game runs the load callbacks again when a pack is hot-loaded.
