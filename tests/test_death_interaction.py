@@ -102,19 +102,41 @@ def test_offered_option_also_runs_the_base_tests(death_interaction: ModuleType) 
     "sim, source, targets_itself",
     [
         (make_sim(), PIE_MENU, False),
-        (make_sim(), "autonomy", True),
         (make_sim(is_dead=True), PIE_MENU, True),
         (make_sim(is_ghost=True), PIE_MENU, True),
     ],
-    ids=["another_sim", "autonomy", "dead", "ghost"],
+    ids=["another_sim", "dead", "ghost"],
 )
 def test_hidden_option_fails_without_tooltip(
     death_interaction: ModuleType, sim: SimpleNamespace, source: str, targets_itself: bool
 ) -> None:
-    """When the target is another Sim, the request is autonomous, or the Sim is dead or a ghost, it fails without a tooltip."""
+    """When the target is another Sim, or the Sim is dead or a ghost, it fails without a tooltip."""
     target = sim if targets_itself else make_sim()
 
     result = death_interaction.DeathMenuInteraction._test(target, make_context(sim, source))
+
+    assert result is death_interaction.TestResult.return_value
+    arguments, keyword_arguments = death_interaction.TestResult.call_args
+    assert arguments[0] is False
+    assert "tooltip" not in keyword_arguments
+
+
+def test_interaction_inherits_the_game_lock_on_autonomous_use(death_interaction: ModuleType) -> None:
+    """When the interaction class is inspected, it extends the game's immediate super interaction, which forbids autonomy."""
+    base_module = importlib.import_module("interactions.base.immediate_interaction")
+
+    assert issubclass(death_interaction.DeathMenuInteraction, base_module.ImmediateSuperInteraction)
+
+
+@pytest.mark.parametrize(
+    "source",
+    ["autonomy", "script", "script_with_user_intent", "reaction", "social_adjustment"],
+)
+def test_request_that_does_not_come_from_the_pie_menu_is_hidden(death_interaction: ModuleType, source: str) -> None:
+    """When a living Sim targets itself from any source other than the pie menu, the option fails without a tooltip."""
+    sim = make_sim()
+
+    result = death_interaction.DeathMenuInteraction._test(sim, make_context(sim, source))
 
     assert result is death_interaction.TestResult.return_value
     arguments, keyword_arguments = death_interaction.TestResult.call_args
