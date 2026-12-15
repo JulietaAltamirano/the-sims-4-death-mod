@@ -1,8 +1,9 @@
-"""The pie menu categories under "Death...", identified by the tuning ids of DeathMenu.package."""
+"""The pie menu categories of "Death...", identified by the tuning ids of DeathMenu.package."""
 
 from typing import Dict
 
 # Plain strings instead of an enum, because the game's own `enum` module differs from the one the tests use.
+ROOT = "root"
 ACCIDENTS = "accidents"
 EMOTIONAL = "emotional"
 NATURAL = "natural"
@@ -13,6 +14,7 @@ TEST_PACK = "test_pack"
 
 # FNV-1 64 of the lowercase tuning name with the high bit set, as for the other ids of the mod.
 CATEGORY_IDS: Dict[str, int] = {
+    ROOT: 0x89C08265A008D7B8,  # ts4m_DeathMenu_Category
     ACCIDENTS: 0x9665080DAA6D0397,  # ts4m_DeathMenu_Category_Accidents
     EMOTIONAL: 0x889FFF9BBCCF2165,  # ts4m_DeathMenu_Category_Emotional
     NATURAL: 0xC95FF0817EEED182,  # ts4m_DeathMenu_Category_Natural

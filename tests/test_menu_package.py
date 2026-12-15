@@ -19,12 +19,14 @@ SIMDATA_TYPE = 0x545AC67A
 STRING_TABLE_TYPE = 0x220557DA
 
 # The tuning file, parent and menu position of each submenu category, which TS4M-7 defines.
+ROOT_CATEGORY_ID = menu_categories.CATEGORY_IDS[menu_categories.ROOT]
+
 SUBMENU_CATEGORIES = {
-    menu_categories.ACCIDENTS: ("death-menu-category-accidents.xml", interaction_registry.ROOT_CATEGORY_ID),
-    menu_categories.EMOTIONAL: ("death-menu-category-emotional.xml", interaction_registry.ROOT_CATEGORY_ID),
-    menu_categories.NATURAL: ("death-menu-category-natural.xml", interaction_registry.ROOT_CATEGORY_ID),
-    menu_categories.SUPERNATURAL: ("death-menu-category-supernatural.xml", interaction_registry.ROOT_CATEGORY_ID),
-    menu_categories.PACK_SPECIFIC: ("death-menu-category-pack-specific.xml", interaction_registry.ROOT_CATEGORY_ID),
+    menu_categories.ACCIDENTS: ("death-menu-category-accidents.xml", ROOT_CATEGORY_ID),
+    menu_categories.EMOTIONAL: ("death-menu-category-emotional.xml", ROOT_CATEGORY_ID),
+    menu_categories.NATURAL: ("death-menu-category-natural.xml", ROOT_CATEGORY_ID),
+    menu_categories.SUPERNATURAL: ("death-menu-category-supernatural.xml", ROOT_CATEGORY_ID),
+    menu_categories.PACK_SPECIFIC: ("death-menu-category-pack-specific.xml", ROOT_CATEGORY_ID),
     menu_categories.TEST_PACK: ("death-menu-category-test-pack.xml", menu_categories.CATEGORY_IDS[menu_categories.PACK_SPECIFIC]),
 }
 
@@ -54,7 +56,7 @@ def test_sources_give_every_resource_the_game_needs() -> None:
     resources = menu_package.build_menu_resources(SOURCES)
 
     keys = {(resource.type_id, resource.instance_id) for resource in resources if resource.type_id != STRING_TABLE_TYPE}
-    category_ids = [interaction_registry.ROOT_CATEGORY_ID] + list(menu_categories.CATEGORY_IDS.values())
+    category_ids = menu_categories.CATEGORY_IDS.values()
     assert keys == {(0xE882D22F, interaction_registry.INTERACTION_ID)} | {
         (resource_type, category_id) for category_id in category_ids for resource_type in (CATEGORY_TYPE, SIMDATA_TYPE)
     }
@@ -70,14 +72,14 @@ def test_interaction_tuning_uses_the_script_class_as_a_cheat() -> None:
     assert root.get("c") in [node.name for node in module.body if isinstance(node, ast.ClassDef)]
     assert int(root.get("s")) == interaction_registry.INTERACTION_ID
     assert read_values(root)["cheat"] == "True"
-    assert int(read_values(root)["category"]) == interaction_registry.ROOT_CATEGORY_ID
+    assert int(read_values(root)["category"]) == ROOT_CATEGORY_ID
 
 
 def test_root_category_is_not_collapsible_and_has_no_parent() -> None:
     """When the root category tuning is read, it has the id the script looks up, no parent and is not collapsible."""
     root = read_tuning("death-menu-category.xml")
 
-    assert int(root.get("s")) == interaction_registry.ROOT_CATEGORY_ID
+    assert int(root.get("s")) == ROOT_CATEGORY_ID
     assert read_values(root)["_collapsible"] == "False"
     assert "_parent" not in read_values(root)
 
@@ -98,7 +100,7 @@ def test_menu_has_a_tuning_for_each_category_and_no_other() -> None:
     expected.update(file_name for file_name, _ in SUBMENU_CATEGORIES.values())
 
     assert {path.name for path in (SOURCES / "tuning").glob("*.xml")} == expected
-    assert set(SUBMENU_CATEGORIES) == set(menu_categories.CATEGORY_IDS)
+    assert set(SUBMENU_CATEGORIES) | {menu_categories.ROOT} == set(menu_categories.CATEGORY_IDS)
 
 
 def test_main_categories_are_ordered_as_designed_in_ts4m_7() -> None:
