@@ -6,5 +6,9 @@
     "0x5B164AC0": "Natural",
     "0xF18053DF": "Supernatural",
     "0xAEB307C2": "Pack-specific",
-    "0x53A5404A": "Test pack"
+    "0x53A5404A": "Test pack",
+    "0x188931FD": "Test accident 1",
+    "0xFE0BB4B8": "Test accident 2",
+    "0x5D3FB3B5": "Test natural death",
+    "0xCD589751": "Test pack death"
 }
