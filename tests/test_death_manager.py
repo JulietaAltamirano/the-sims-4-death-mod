@@ -1,9 +1,16 @@
 from types import SimpleNamespace
+from typing import List
 from unittest.mock import Mock
 
 import pytest
+import services
+import sims4.resources
 
 from death_menu import death_manager
+from death_menu import log
+
+
+DEATH_ID = 123
 
 
 def test_living_sim_is_not_rejected() -> None:
@@ -41,3 +48,105 @@ def test_dying_state_follows_the_game_death_marker(
 
     assert death_manager.is_dying(sim) is expected
     get_death_interaction.assert_called_once_with(sim)
+
+
+@pytest.fixture
+def messages(monkeypatch: pytest.MonkeyPatch) -> List[str]:
+    """Capture the log messages instead of writing them to a file."""
+    written: List[str] = []
+    monkeypatch.setattr(log, "log", written.append)
+    return written
+
+
+@pytest.fixture
+def native_death(monkeypatch: pytest.MonkeyPatch) -> object:
+    """Load a fake death interaction, and mock the context, the priority and the dying marker."""
+    interaction = object()
+    manager = SimpleNamespace(types={("interaction", DEATH_ID): interaction})
+    monkeypatch.setattr(services, "get_instance_manager", lambda manager_type: manager)
+    monkeypatch.setattr(sims4.resources, "get_resource_key", lambda instance_id, manager_type: ("interaction", instance_id))
+    monkeypatch.setattr(death_manager, "InteractionContext", Mock(name="InteractionContext"))
+    monkeypatch.setattr(death_manager, "Priority", Mock(name="Priority"))
+    # The default mock would report a death interaction, so every Sim would look like it is dying.
+    monkeypatch.setattr(death_manager, "get_death_interaction", Mock(return_value=None))
+    return interaction
+
+
+def make_sim(is_dead: bool = False, is_ghost: bool = False, push_result: object = True) -> SimpleNamespace:
+    """Build a fake Sim with the given life state, whose push returns the given result."""
+    return SimpleNamespace(
+        sim_info=SimpleNamespace(is_dead=is_dead, is_ghost=is_ghost),
+        push_super_affordance=Mock(return_value=push_result),
+    )
+
+
+def test_accepted_death_is_pushed_like_the_debug_death(native_death: object, messages: List[str]) -> None:
+    """When a living Sim is given a loaded death, it is pushed with no target, from the pie menu, as critical, and logged."""
+    sim = make_sim()
+
+    assert death_manager.request_death(sim, DEATH_ID) is True
+
+    context_class = death_manager.InteractionContext
+    context_class.assert_called_once_with(sim, context_class.SOURCE_PIE_MENU, death_manager.Priority.Critical)
+    sim.push_super_affordance.assert_called_once_with(native_death, None, context_class.return_value)
+    assert messages == ["Death {} pushed on {!r}".format(DEATH_ID, sim.sim_info)]
+
+
+@pytest.mark.parametrize(
+    "is_dead, is_ghost, is_dying, reason",
+    [
+        (True, False, False, "already dead"),
+        (False, True, False, "a ghost"),
+        (False, False, True, "already dying"),
+    ],
+    ids=["dead", "ghost", "dying"],
+)
+def test_rejected_death_is_not_pushed(
+    native_death: object,
+    messages: List[str],
+    monkeypatch: pytest.MonkeyPatch,
+    is_dead: bool,
+    is_ghost: bool,
+    is_dying: bool,
+    reason: str,
+) -> None:
+    """When the Sim is dead, a ghost or dying, nothing is pushed, the reason is logged and False is returned."""
+    sim = make_sim(is_dead=is_dead, is_ghost=is_ghost)
+    monkeypatch.setattr(death_manager, "is_dying", Mock(return_value=is_dying))
+
+    assert death_manager.request_death(sim, DEATH_ID) is False
+
+    sim.push_super_affordance.assert_not_called()
+    assert reason in messages[0]
+
+
+def test_death_that_is_not_loaded_is_not_pushed(native_death: object, messages: List[str]) -> None:
+    """When the game has no interaction with the given id, nothing is pushed, it is logged and False is returned."""
+    sim = make_sim()
+
+    assert death_manager.request_death(sim, DEATH_ID + 1) is False
+
+    sim.push_super_affordance.assert_not_called()
+    assert messages == ["Death {} not pushed: the interaction is not loaded.".format(DEATH_ID + 1)]
+
+
+def test_refused_push_logs_the_reason_of_the_game(native_death: object, messages: List[str]) -> None:
+    """When the game refuses the push, the reason of its test result is logged and False is returned."""
+    refusal = Mock(name="EnqueueResult")
+    refusal.__bool__ = Mock(return_value=False)
+    refusal.test_result.reason = "Death is disabled."
+    sim = make_sim(push_result=refusal)
+
+    assert death_manager.request_death(sim, DEATH_ID) is False
+
+    assert messages == ["Death {} not pushed: Death is disabled.".format(DEATH_ID)]
+
+
+def test_error_while_pushing_is_logged_and_not_raised(native_death: object, messages: List[str]) -> None:
+    """When the push raises an error, the traceback is logged and False is returned."""
+    sim = make_sim()
+    sim.push_super_affordance.side_effect = RuntimeError("push failed")
+
+    assert death_manager.request_death(sim, DEATH_ID) is False
+
+    assert "RuntimeError: push failed" in messages[0]
