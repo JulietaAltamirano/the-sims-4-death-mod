@@ -115,10 +115,17 @@ Confirmed in-game on 2026-12-15 in build `1.130.84.1020`, in the menu opened wit
 
 Read on 2026-12-16 from the code of build `1.130.60.1030`; not confirmed in-game.
 
+- The game's `DebugDeathInteraction` gives a death from a pie menu option: it creates
+  `InteractionContext(sim, InteractionContext.SOURCE_PIE_MENU, Priority.Critical)` and calls
+  `sim.push_super_affordance(death_interaction, None, context)`. A failed push is falsy, and `result.test_result.reason` carries
+  the reason when the test refused it (`simulation/interactions/utils/death_interactions.py`).
+- `DeathSuperInteraction.__init__` sets the priority to `Priority.Critical`, whatever the context asks for.
 - A Sim is dying while `get_death_interaction(sim)` (`simulation/interactions/utils/death.py`) is not `None`.
 - `DeathSuperInteraction` sets that marker on the Sim in `on_added_to_queue`, which `InteractionQueue.append` calls, and removes it in
   `_exited_pipeline` (`simulation/interactions/utils/death_interactions.py`, `simulation/interactions/interaction_queue.py`). A Sim
   therefore counts as dying as soon as the death is queued.
+- Saving is locked while a death is queued or running: `on_added_to_queue` calls `lock_save` of the persistence service, and
+  `_exited_pipeline` calls `unlock_save` however the interaction ends.
 - `DeathSuperInteraction.test` fails when the Sim already has another death interaction. For an interaction with `death_info`, it also
   fails when death is disabled globally or a trait forbids the Sim to die. The decompiled source nests these checks wrongly; their
   order was read from the bytecode.
