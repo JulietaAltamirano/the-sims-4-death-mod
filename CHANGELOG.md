@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 - Unreleased
+
+### Changed
+
+- The "Death..." menu is not offered on a Sim that is dying.
+
 ## 0.2.0 - 2026-12-16
 
 ### Added

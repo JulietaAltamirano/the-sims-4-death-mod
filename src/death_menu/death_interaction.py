@@ -11,6 +11,7 @@ from interactions.base.immediate_interaction import ImmediateSuperInteraction
 from sims4.utils import flexmethod
 from singletons import DEFAULT
 
+from death_menu import death_manager
 from death_menu import localization
 from death_menu import log
 from death_menu import menu_categories
@@ -73,6 +74,7 @@ def _is_offered(target: Any, context: Any) -> bool:
             is_from_pie_menu=context.source == context.SOURCE_PIE_MENU,
             is_dead=sim_info.is_dead,
             is_ghost=sim_info.is_ghost,
+            is_dying=death_manager.is_dying(context.sim),
         )
     except Exception:
         # The game would catch this too, but only reports it to a logger the player cannot read.

@@ -110,3 +110,17 @@ Confirmed in-game on 2026-12-15 in build `1.130.84.1020`, in the menu opened wit
 - Read from the code: one interaction class can offer several menu items. `potential_interactions` yields one `AffordanceObjectPair`
   per item, and its extra arguments reach `__init__`, `_get_name` and `get_pie_menu_category`
   (`simulation/interactions/base/cheat_interaction.py`).
+
+## Death interactions
+
+Read on 2026-12-16 from the code of build `1.130.60.1030`; not confirmed in-game.
+
+- A Sim is dying while `get_death_interaction(sim)` (`simulation/interactions/utils/death.py`) is not `None`.
+- `DeathSuperInteraction` sets that marker on the Sim in `on_added_to_queue`, which `InteractionQueue.append` calls, and removes it in
+  `_exited_pipeline` (`simulation/interactions/utils/death_interactions.py`, `simulation/interactions/interaction_queue.py`). A Sim
+  therefore counts as dying as soon as the death is queued.
+- `DeathSuperInteraction.test` fails when the Sim already has another death interaction. For an interaction with `death_info`, it also
+  fails when death is disabled globally or a trait forbids the Sim to die. The decompiled source nests these checks wrongly; their
+  order was read from the bytecode.
+- `sim_info.is_dead` is true when the Sim cannot be instantiated, or its death type is set and is not `NONE`
+  (`simulation/sims/sim_info.py`). `sim_info.is_ghost` reads the ghost traits instead (`simulation/interactions/utils/death.py`).
