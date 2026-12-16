@@ -10,6 +10,7 @@ import services
 import sims4.resources
 import sims4.utils
 
+from death_menu import death_manager
 from death_menu import localization
 from death_menu import log
 from death_menu import menu_categories
@@ -58,6 +59,8 @@ def death_interaction(monkeypatch: pytest.MonkeyPatch) -> Iterator[ModuleType]:
     module = importlib.import_module(MODULE_NAME)
     monkeypatch.setattr(module, "TestResult", Mock(name="TestResult"))
     monkeypatch.setattr(module, "AffordanceObjectPair", Mock(name="AffordanceObjectPair"))
+    # The default mock would report a death interaction, so every Sim would look like it is dying.
+    monkeypatch.setattr(death_manager, "get_death_interaction", Mock(return_value=None))
     yield module
     sys.modules.pop(MODULE_NAME, None)
 
@@ -119,6 +122,21 @@ def test_hidden_option_fails_without_tooltip(
     arguments, keyword_arguments = death_interaction.TestResult.call_args
     assert arguments[0] is False
     assert "tooltip" not in keyword_arguments
+
+
+def test_option_on_a_dying_sim_is_hidden(death_interaction: ModuleType, monkeypatch: pytest.MonkeyPatch) -> None:
+    """When the Sim targeting itself already has a death interaction, the option fails without a tooltip."""
+    sim = make_sim()
+    is_dying = Mock(return_value=True)
+    monkeypatch.setattr(death_manager, "is_dying", is_dying)
+
+    result = death_interaction.DeathMenuInteraction._test(sim, make_context(sim))
+
+    assert result is death_interaction.TestResult.return_value
+    arguments, keyword_arguments = death_interaction.TestResult.call_args
+    assert arguments[0] is False
+    assert "tooltip" not in keyword_arguments
+    is_dying.assert_called_once_with(sim)
 
 
 def test_interaction_inherits_the_game_lock_on_autonomous_use(death_interaction: ModuleType) -> None:
