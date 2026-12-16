@@ -1,7 +1,8 @@
 # Death Menu
 
 A mod for The Sims 4 that adds a "Death..." menu to Sims, to choose how they die.
-It is in early development: the menu has test options that only write a line to the log.
+It is in early development: **Accidents > Fire** is a real death, and the other options are tests that only write a line
+to the log.
 
 ## Build
 
@@ -26,6 +27,8 @@ python build.py
 2. Shift+Click the living Sim you are controlling and choose **Death...**, then a category and an option.
 
 The categories are Accidents, Emotional, Natural, Supernatural and Pack-specific. A category with no options is not shown.
+
+**Accidents > Fire** kills the Sim without asking for confirmation. Save before using it if you want to keep the Sim.
 
 The menu needs both files. If `DeathMenu.package` is missing, the log says so.
 Its texts are in English only for now, so with the game in another language the entries show without a name.

@@ -212,7 +212,7 @@ def test_option_with_a_native_death_requests_it_for_the_sim(
 
 def test_logging_failure_does_not_stop_the_interaction(death_interaction: ModuleType, messages: List[str]) -> None:
     """When the Sim cannot be read while running, the error is logged and the game's run step still runs."""
-    interaction = make_interaction(death_interaction, menu_options.MENU_OPTIONS[0])
+    interaction = make_interaction(death_interaction, menu_options.MENU_OPTIONS[1])
     interaction.target = None
 
     result = run_to_end(interaction._run_interaction_gen(None))
@@ -249,7 +249,7 @@ def test_category_is_the_loaded_tuning_of_the_option_category(
     death_interaction: ModuleType, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """When the category is requested from the class or from an item, it is the loaded tuning of the option's category."""
-    option = menu_options.MENU_OPTIONS[3]
+    option = menu_options.MENU_OPTIONS[2]
     category_tuning = object()
     category_id = menu_categories.CATEGORY_IDS[option.category]
     manager = SimpleNamespace(types={("category", category_id): category_tuning, ("category", 1): object()})
