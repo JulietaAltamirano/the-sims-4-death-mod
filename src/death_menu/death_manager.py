@@ -9,7 +9,7 @@ def rejection_reason(*, is_dead: bool, is_ghost: bool, is_dying: bool) -> Option
     """Return None when the Sim can die, otherwise a short reason for the log."""
     if is_dead:
         return "The Sim is already dead."
-    # A playable ghost does not count as dead for the game, so both states are needed.
+    # Ghost status comes from traits, which is_dead does not read, so both are checked.
     if is_ghost:
         return "The Sim is a ghost."
     # Checked so that a second request cannot start while the first death is still running.
