@@ -179,8 +179,12 @@ def make_interaction(death_interaction: ModuleType, option: menu_options.MenuOpt
     return interaction
 
 
-def test_picked_option_is_logged_with_the_sim(death_interaction: ModuleType, messages: List[str]) -> None:
-    """When an option is picked, the log names it and the Sim, and the game's run step still runs."""
+def test_picked_option_is_logged_with_the_sim(
+    death_interaction: ModuleType, messages: List[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """When an option without a native death is picked, the log names it and the Sim, and no death is requested."""
+    request_death = Mock()
+    monkeypatch.setattr(death_manager, "request_death", request_death)
     option = menu_options.MENU_OPTIONS[1]
     interaction = make_interaction(death_interaction, option)
 
@@ -188,11 +192,27 @@ def test_picked_option_is_logged_with_the_sim(death_interaction: ModuleType, mes
 
     assert result == "base run result"
     assert messages == ["Menu option {} picked by {!r}".format(option.option_id, interaction.target.sim_info)]
+    request_death.assert_not_called()
+
+
+def test_option_with_a_native_death_requests_it_for_the_sim(
+    death_interaction: ModuleType, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """When an option with a native death is picked, it is requested for the targeted Sim and the run step still runs."""
+    request_death = Mock(return_value=True)
+    monkeypatch.setattr(death_manager, "request_death", request_death)
+    option = menu_options.MenuOption("native", 0x1, menu_categories.ACCIDENTS, native_interaction_id=123)
+    interaction = make_interaction(death_interaction, option)
+
+    result = run_to_end(interaction._run_interaction_gen(None))
+
+    assert result == "base run result"
+    request_death.assert_called_once_with(interaction.target, 123)
 
 
 def test_logging_failure_does_not_stop_the_interaction(death_interaction: ModuleType, messages: List[str]) -> None:
     """When the Sim cannot be read while running, the error is logged and the game's run step still runs."""
-    interaction = make_interaction(death_interaction, menu_options.MENU_OPTIONS[0])
+    interaction = make_interaction(death_interaction, menu_options.MENU_OPTIONS[1])
     interaction.target = None
 
     result = run_to_end(interaction._run_interaction_gen(None))
@@ -229,7 +249,7 @@ def test_category_is_the_loaded_tuning_of_the_option_category(
     death_interaction: ModuleType, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """When the category is requested from the class or from an item, it is the loaded tuning of the option's category."""
-    option = menu_options.MENU_OPTIONS[3]
+    option = menu_options.MENU_OPTIONS[2]
     category_tuning = object()
     category_id = menu_categories.CATEGORY_IDS[option.category]
     manager = SimpleNamespace(types={("category", category_id): category_tuning, ("category", 1): object()})

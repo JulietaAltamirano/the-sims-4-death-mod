@@ -2,9 +2,17 @@
 
 ## 0.3.0 - Unreleased
 
+### Added
+
+- "Fire" option in the Accidents submenu, the first real death: it runs the game's own death by fire on the controlled Sim.
+
 ### Changed
 
 - The "Death..." menu is not offered on a Sim that is dying.
+
+### Removed
+
+- The two temporary test options of Accidents.
 
 ## 0.2.0 - 2026-12-16
 

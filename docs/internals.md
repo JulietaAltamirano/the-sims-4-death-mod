@@ -113,14 +113,30 @@ Confirmed in-game on 2026-12-15 in build `1.130.84.1020`, in the menu opened wit
 
 ## Death interactions
 
-Read on 2026-12-16 from the code of build `1.130.60.1030`; not confirmed in-game.
+Read on 2026-12-16 from the code of build `1.130.60.1030`:
 
+- The game's `DebugDeathInteraction` gives a death from a pie menu option: it creates
+  `InteractionContext(sim, InteractionContext.SOURCE_PIE_MENU, Priority.Critical)` and calls
+  `sim.push_super_affordance(death_interaction, None, context)`. A failed push is falsy, and `result.test_result.reason` carries
+  the reason when the test refused it (`simulation/interactions/utils/death_interactions.py`).
+- `DeathSuperInteraction.__init__` sets the priority to `Priority.Critical`, whatever the context asks for.
 - A Sim is dying while `get_death_interaction(sim)` (`simulation/interactions/utils/death.py`) is not `None`.
 - `DeathSuperInteraction` sets that marker on the Sim in `on_added_to_queue`, which `InteractionQueue.append` calls, and removes it in
   `_exited_pipeline` (`simulation/interactions/utils/death_interactions.py`, `simulation/interactions/interaction_queue.py`). A Sim
   therefore counts as dying as soon as the death is queued.
+- Saving is locked while a death is queued or running: `on_added_to_queue` calls `lock_save` of the persistence service, and
+  `_exited_pipeline` calls `unlock_save` however the interaction ends.
 - `DeathSuperInteraction.test` fails when the Sim already has another death interaction. For an interaction with `death_info`, it also
   fails when death is disabled globally or a trait forbids the Sim to die. The decompiled source nests these checks wrongly; their
   order was read from the bytecode.
 - `sim_info.is_dead` is true when the Sim cannot be instantiated, or its death type is set and is not `NONE`
   (`simulation/sims/sim_info.py`). `sim_info.is_ghost` reads the ghost traits instead (`simulation/interactions/utils/death.py`).
+
+Confirmed in-game on 2026-12-17 in build `1.130.87.1020`:
+
+- `death_Fire` (`77372`), pushed that way on a Sim that is not burning, runs the whole death: the Sim coughs and dies with no
+  flames, the Grim Reaper arrives, the game asks whether to keep the Sim as a playable ghost, and an urnstone is created.
+- The family tree shows the death by fire at once. After saving and reloading, it still does, and the urnstone and the ghost
+  trait are kept.
+- The push also succeeds on a child, who dies. Whether the game ever kills a child by fire on its own was not checked.
+- With death disabled (`death.toggle`), the push fails and `result.test_result.reason` is `Death is disabled.`

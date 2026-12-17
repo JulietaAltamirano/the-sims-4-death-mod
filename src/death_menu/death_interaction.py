@@ -56,9 +56,13 @@ class DeathMenuInteraction(ImmediateSuperInteraction):
         return super()._test(target, context, **kwargs)
 
     def _run_interaction_gen(self, timeline: Any) -> Generator[Any, Any, Any]:
-        """Log the picked option; for now it has no effect on the Sim."""
+        """Run the native death of the picked option; an option without one is only logged."""
         try:
-            log.log("Menu option {} picked by {!r}".format(self.option.option_id, self.target.sim_info))
+            native_interaction_id = self.option.native_interaction_id
+            if native_interaction_id is None:
+                log.log("Menu option {} picked by {!r}".format(self.option.option_id, self.target.sim_info))
+            else:
+                death_manager.request_death(self.target, native_interaction_id)
         except Exception:
             log.log(traceback.format_exc())
         result = yield from super()._run_interaction_gen(timeline)
