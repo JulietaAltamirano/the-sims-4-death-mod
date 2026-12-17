@@ -22,6 +22,12 @@ def messages(monkeypatch: pytest.MonkeyPatch) -> List[str]:
     return collected
 
 
+@pytest.fixture(autouse=True)
+def empty_catalog(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Start every test with no catalog loaded, and restore the module state afterwards."""
+    monkeypatch.setattr(death_catalog, "_active_catalog", ())
+
+
 def test_optional_fields_default_to_no_restrictions() -> None:
     """When an entry sets only the required fields, it needs no pack, excludes no occult and has no condition."""
     entry = make_entry()
@@ -84,4 +90,31 @@ def test_condition_is_accepted_once_registered(monkeypatch: pytest.MonkeyPatch, 
     entry = make_entry(conditions=("on_active_lot",))
 
     assert death_catalog.build_catalog([entry]) == (entry,)
+    assert messages == []
+
+
+def test_catalog_is_empty_before_the_first_load() -> None:
+    """When the catalog is read before anything is loaded, it has no entries."""
+    assert death_catalog.active_entries() == ()
+
+
+def test_load_keeps_only_the_valid_entries(messages: List[str]) -> None:
+    """When entries are loaded, the active catalog holds the valid ones and the invalid one is logged."""
+    valid = make_entry()
+    invalid = make_entry(death_id="bad", name_key_id=0x2, ages=frozenset())
+
+    death_catalog.load([valid, invalid])
+
+    assert death_catalog.active_entries() == (valid,)
+    assert len(messages) == 1
+
+
+def test_loading_again_replaces_the_catalog(messages: List[str]) -> None:
+    """When the same entries are loaded twice, as on a pack hot-load, the catalog has each entry once."""
+    entries = [make_entry(), make_entry(death_id="drown", name_key_id=0x2)]
+
+    death_catalog.load(entries)
+    death_catalog.load(entries)
+
+    assert death_catalog.active_entries() == tuple(entries)
     assert messages == []

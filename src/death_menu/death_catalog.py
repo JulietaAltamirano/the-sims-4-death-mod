@@ -16,6 +16,9 @@ AGE_NAMES: FrozenSet[str] = frozenset(
 # so they are added with the code that runs them.
 KNOWN_CONDITIONS: FrozenSet[str] = frozenset()
 
+# Set when the load-complete callback runs, so that the menu reads one catalog instead of rebuilding it for every Sim.
+_active_catalog: Tuple["DeathEntry", ...] = ()
+
 
 # Class responsibility: Describe one death: how the menu shows it, how the game runs it and who can have it.
 @dataclass(frozen=True)
@@ -69,3 +72,15 @@ def _invalid_reason(entry: DeathEntry, used_ids: Set[str], used_name_keys: Set[i
     if unknown_conditions:
         return "unknown conditions: {}".format(", ".join(unknown_conditions))
     return None
+
+
+def load(entries: Iterable[DeathEntry]) -> None:
+    """Build the catalog from the entries and keep it as the one the menu offers."""
+    global _active_catalog
+    # Replaced as a whole, so that running the load again, as the game does when a pack is hot-loaded, never duplicates entries.
+    _active_catalog = build_catalog(entries)
+
+
+def active_entries() -> Tuple[DeathEntry, ...]:
+    """Return the loaded catalog, which is empty until the first load."""
+    return _active_catalog
