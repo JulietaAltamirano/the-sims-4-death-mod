@@ -1,13 +1,20 @@
 """The deaths the mod can offer, described as data that does not depend on the game."""
 
 from dataclasses import dataclass
-from typing import FrozenSet, Tuple
+from typing import FrozenSet, Iterable, List, Optional, Set, Tuple
+
+from death_menu import log
+from death_menu import menu_categories
 
 
 # The member names of the game's `Age` enum, copied so that the catalog never imports the game.
 AGE_NAMES: FrozenSet[str] = frozenset(
     ("BABY", "INFANT", "TODDLER", "CHILD", "TEEN", "YOUNGADULT", "ADULT", "ELDER")
 )
+
+# Ids of the extra checks that an entry may name. Empty until the first death needs one; the checks themselves read the game,
+# so they are added with the code that runs them.
+KNOWN_CONDITIONS: FrozenSet[str] = frozenset()
 
 
 # Class responsibility: Describe one death: how the menu shows it, how the game runs it and who can have it.
@@ -24,3 +31,41 @@ class DeathEntry:
     # An exclusion list, so that an occult added by a patch is not blocked by mistake.
     excluded_occults: FrozenSet[str] = frozenset()
     conditions: Tuple[str, ...] = ()
+
+
+def build_catalog(entries: Iterable[DeathEntry]) -> Tuple[DeathEntry, ...]:
+    """Keep the valid entries in their order, logging each one that is dropped and why."""
+    catalog: List[DeathEntry] = []
+    used_ids: Set[str] = set()
+    used_name_keys: Set[int] = set()
+    for entry in entries:
+        reason = _invalid_reason(entry, used_ids, used_name_keys)
+        if reason is not None:
+            # A bad entry must not take the whole menu down, and the player cannot read the game's own errors.
+            log.log("Death {!r} dropped from the catalog: {}".format(entry.death_id, reason))
+            continue
+        used_ids.add(entry.death_id)
+        used_name_keys.add(entry.name_key_id)
+        catalog.append(entry)
+    return tuple(catalog)
+
+
+def _invalid_reason(entry: DeathEntry, used_ids: Set[str], used_name_keys: Set[int]) -> Optional[str]:
+    """Return why an entry cannot be in the catalog, or None when it can."""
+    if entry.death_id in used_ids:
+        return "its id is already used"
+    if entry.name_key_id in used_name_keys:
+        return "its name key {:#x} is already used".format(entry.name_key_id)
+    if entry.category == menu_categories.ROOT or entry.category not in menu_categories.CATEGORY_IDS:
+        return "its category {!r} is not one that holds deaths".format(entry.category)
+    if not entry.ages:
+        return "it has no ages"
+    if not entry.ages <= AGE_NAMES:
+        return "unknown ages: {}".format(", ".join(sorted(entry.ages - AGE_NAMES)))
+    # HUMAN means no occult, so excluding it would exclude every Sim that has none.
+    if "HUMAN" in entry.excluded_occults:
+        return "it excludes HUMAN"
+    unknown_conditions = [condition for condition in entry.conditions if condition not in KNOWN_CONDITIONS]
+    if unknown_conditions:
+        return "unknown conditions: {}".format(", ".join(unknown_conditions))
+    return None

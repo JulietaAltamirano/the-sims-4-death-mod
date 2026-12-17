@@ -1,13 +1,25 @@
 import dataclasses
+from typing import Any, List
 
 import pytest
 
 from death_menu import death_catalog
+from death_menu import log
+from death_menu import menu_categories
 
 
-def make_entry() -> death_catalog.DeathEntry:
-    """Create a valid entry that only sets the required fields."""
-    return death_catalog.DeathEntry("fire", 0x1, "accidents", 77372, frozenset({"ADULT"}))
+def make_entry(**changes: Any) -> death_catalog.DeathEntry:
+    """Create a valid entry that only sets the required fields, except for the given changes."""
+    entry = death_catalog.DeathEntry("fire", 0x1, menu_categories.ACCIDENTS, 77372, frozenset({"ADULT"}))
+    return dataclasses.replace(entry, **changes)
+
+
+@pytest.fixture
+def messages(monkeypatch: pytest.MonkeyPatch) -> List[str]:
+    """Collect the messages written to the log instead of writing them to a file."""
+    collected: List[str] = []
+    monkeypatch.setattr(log, "log", collected.append)
+    return collected
 
 
 def test_optional_fields_default_to_no_restrictions() -> None:
@@ -30,3 +42,46 @@ def test_entries_cannot_be_changed() -> None:
 def test_age_names_are_the_eight_ages_of_the_game() -> None:
     """When the age names are read, they are the eight ages of the game."""
     assert death_catalog.AGE_NAMES == {"BABY", "INFANT", "TODDLER", "CHILD", "TEEN", "YOUNGADULT", "ADULT", "ELDER"}
+
+
+def test_valid_entries_are_kept_in_their_order(messages: List[str]) -> None:
+    """When every entry is valid, the catalog has all of them in the given order and nothing is logged."""
+    entries = [make_entry(), make_entry(death_id="drown", name_key_id=0x2), make_entry(death_id="cold", name_key_id=0x3)]
+
+    assert death_catalog.build_catalog(entries) == tuple(entries)
+    assert messages == []
+
+
+@pytest.mark.parametrize(
+    "changes, reason",
+    [
+        ({"death_id": "first"}, "its id is already used"),
+        ({"name_key_id": 0x1}, "its name key 0x1 is already used"),
+        ({"category": "missing"}, "is not one that holds deaths"),
+        ({"category": menu_categories.ROOT}, "is not one that holds deaths"),
+        ({"ages": frozenset()}, "it has no ages"),
+        ({"ages": frozenset({"ADULT", "GIANT"})}, "unknown ages: GIANT"),
+        ({"excluded_occults": frozenset({"VAMPIRE", "HUMAN"})}, "it excludes HUMAN"),
+        ({"conditions": ("unregistered",)}, "unknown conditions: unregistered"),
+    ],
+    ids=["same_id", "same_name_key", "unknown_category", "root_category", "no_ages", "unknown_age", "excludes_human", "unknown_condition"],
+)
+def test_invalid_entry_is_dropped_and_logged(messages: List[str], changes: Any, reason: str) -> None:
+    """When an entry repeats an id or key, or has a bad category, age, occult or condition, only it is dropped, with its reason logged."""
+    first = make_entry(death_id="first", name_key_id=0x1)
+    invalid = make_entry(**dict({"death_id": "bad", "name_key_id": 0x2}, **changes))
+    last = make_entry(death_id="last", name_key_id=0x3)
+
+    catalog = death_catalog.build_catalog([first, invalid, last])
+
+    assert catalog == (first, last)
+    assert len(messages) == 1 and reason in messages[0] and repr(invalid.death_id) in messages[0]
+
+
+def test_condition_is_accepted_once_registered(monkeypatch: pytest.MonkeyPatch, messages: List[str]) -> None:
+    """When a condition id is registered, an entry that names it is kept."""
+    monkeypatch.setattr(death_catalog, "KNOWN_CONDITIONS", frozenset({"on_active_lot"}))
+    entry = make_entry(conditions=("on_active_lot",))
+
+    assert death_catalog.build_catalog([entry]) == (entry,)
+    assert messages == []
