@@ -11,58 +11,54 @@ from interactions.base.immediate_interaction import ImmediateSuperInteraction
 from sims4.utils import flexmethod
 from singletons import DEFAULT
 
+from death_menu import death_catalog
 from death_menu import death_manager
 from death_menu import localization
 from death_menu import log
 from death_menu import menu_categories
-from death_menu import menu_options
 from death_menu import menu_rules
 
 
-# Class responsibility: Offer the menu option to the controlled Sim and act when it is picked.
+# Class responsibility: Offer the catalog deaths to the controlled Sim and run the one that is picked.
 class DeathMenuInteraction(ImmediateSuperInteraction):
-    def __init__(self, aop: Any, context: Any, option: Optional[menu_options.MenuOption] = None, **kwargs: Any) -> None:
-        """Keep the menu option that this item stands for."""
+    def __init__(self, aop: Any, context: Any, entry: Optional[death_catalog.DeathEntry] = None, **kwargs: Any) -> None:
+        """Keep the catalog entry that this item stands for."""
         super().__init__(aop, context, **kwargs)
-        self.option = option
+        self.entry = entry
 
     @classmethod
     def potential_interactions(cls, target: Any, context: Any, **kwargs: Any) -> Generator[Any, None, None]:
-        """Offer one menu item per option; the visibility test then runs on each of them."""
-        for option in menu_options.MENU_OPTIONS:
-            yield AffordanceObjectPair(cls, target, cls, None, option=option, **kwargs)
+        """Offer one menu item per catalog entry; the visibility test then runs on each of them."""
+        for entry in death_catalog.active_entries():
+            yield AffordanceObjectPair(cls, target, cls, None, entry=entry, **kwargs)
 
     @flexmethod
-    def _get_name(cls, inst: Any, target: Any = DEFAULT, context: Any = DEFAULT, option: Any = None, **interaction_parameters: Any) -> Any:
-        """Return the localized name of the option, read from the item or from its parameters."""
-        option = inst.option if inst is not None else option
-        return localization.localized_string(option.name_key_id)
+    def _get_name(cls, inst: Any, target: Any = DEFAULT, context: Any = DEFAULT, entry: Any = None, **interaction_parameters: Any) -> Any:
+        """Return the localized name of the death, read from the item or from its parameters."""
+        entry = inst.entry if inst is not None else entry
+        return localization.localized_string(entry.name_key_id)
 
     @flexmethod
-    def get_pie_menu_category(cls, inst: Any, option: Any = None, **interaction_parameters: Any) -> Any:
-        """Return the loaded tuning of the category that shows the option."""
-        option = inst.option if inst is not None else option
+    def get_pie_menu_category(cls, inst: Any, entry: Any = None, **interaction_parameters: Any) -> Any:
+        """Return the loaded tuning of the category that shows the death."""
+        entry = inst.entry if inst is not None else entry
         manager_type = sims4.resources.Types.PIE_MENU_CATEGORY
-        category_key = sims4.resources.get_resource_key(menu_categories.CATEGORY_IDS[option.category], manager_type)
+        category_key = sims4.resources.get_resource_key(menu_categories.CATEGORY_IDS[entry.category], manager_type)
         # The registry only adds the menu when every category is loaded, so a missing one is a bug worth an error.
         return services.get_instance_manager(manager_type).types[category_key]
 
     @classmethod
     def _test(cls, target: Any, context: Any, **kwargs: Any) -> TestResult:
-        """Hide the option unless the menu is offered, then run the game's own tests."""
+        """Hide the death unless the menu is offered, then run the game's own tests."""
         if not _is_offered(target, context):
             # A failure without a tooltip hides the option instead of showing it disabled.
             return TestResult(False, "The Death menu is not offered here.")
         return super()._test(target, context, **kwargs)
 
     def _run_interaction_gen(self, timeline: Any) -> Generator[Any, Any, Any]:
-        """Run the native death of the picked option; an option without one is only logged."""
+        """Run the native death of the picked entry."""
         try:
-            native_interaction_id = self.option.native_interaction_id
-            if native_interaction_id is None:
-                log.log("Menu option {} picked by {!r}".format(self.option.option_id, self.target.sim_info))
-            else:
-                death_manager.request_death(self.target, native_interaction_id)
+            death_manager.request_death(self.target, self.entry.native_interaction_id)
         except Exception:
             log.log(traceback.format_exc())
         result = yield from super()._run_interaction_gen(timeline)
