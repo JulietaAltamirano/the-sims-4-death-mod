@@ -6,8 +6,10 @@ from typing import Any, Set
 import services
 import sims4.resources
 
+from death_menu import death_catalog
 from death_menu import log
 from death_menu import menu_categories
+from death_menu import pack_modules
 
 
 # `object_sim`, the human Sims: pets and horses have their own tuning.
@@ -26,11 +28,13 @@ def register_load_callbacks() -> None:
 
 
 def _on_manager_loaded(manager: Any) -> None:
-    """Add the menu once both managers have reported."""
+    """Load the catalog and add the menu once both managers have reported."""
     # The game does not catch errors here, so one would stop the callbacks of other mods.
     try:
         _loaded_manager_types.add(manager.TYPE)
         if len(_loaded_manager_types) == _REQUIRED_MANAGER_COUNT:
+            # Here and not at import, because pack detection will filter the entries once the game has loaded its tuning.
+            death_catalog.load(pack_modules.ENTRIES)
             _add_menu_to_sims()
     except Exception:
         log.log(traceback.format_exc())

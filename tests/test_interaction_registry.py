@@ -6,9 +6,11 @@ import pytest
 import services
 import sims4.resources
 
+from death_menu import death_catalog
 from death_menu import interaction_registry
 from death_menu import log
 from death_menu import menu_categories
+from death_menu import pack_modules
 
 
 # Class responsibility: Stand in for one of the game's tuning managers.
@@ -130,3 +132,24 @@ def test_error_while_adding_the_menu_is_logged_and_not_raised(game: SimpleNamesp
 
     assert "RuntimeError: tuning is broken" in game.messages[-1]
     assert game.sim_tuning._super_affordances == ("existing",)
+
+
+def test_catalog_is_loaded_before_the_menu_is_added(game: SimpleNamespace, monkeypatch: pytest.MonkeyPatch) -> None:
+    """When both managers finish loading, the catalog holds the pack module entries by the time the menu is added."""
+    monkeypatch.setattr(death_catalog, "_active_catalog", ())
+    seen: List[Any] = []
+    monkeypatch.setattr(interaction_registry, "_add_menu_to_sims", lambda: seen.append(death_catalog.active_entries()))
+
+    load_all(game)
+
+    assert seen == [pack_modules.ENTRIES]
+
+
+def test_second_load_round_keeps_one_copy_of_each_death(game: SimpleNamespace, monkeypatch: pytest.MonkeyPatch) -> None:
+    """When the managers finish loading twice, the catalog still holds each entry once."""
+    monkeypatch.setattr(death_catalog, "_active_catalog", ())
+
+    load_all(game)
+    load_all(game)
+
+    assert death_catalog.active_entries() == pack_modules.ENTRIES
