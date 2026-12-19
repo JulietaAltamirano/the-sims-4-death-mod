@@ -1,8 +1,7 @@
 # Death Menu
 
 A mod for The Sims 4 that adds a "Death..." menu to Sims, to choose how they die.
-It is in early development: **Accidents > Fire** is a real death, and the other options are tests that only write a line
-to the log.
+It is in early development: **Accidents > Fire** is the only death so far.
 
 ## Build
 

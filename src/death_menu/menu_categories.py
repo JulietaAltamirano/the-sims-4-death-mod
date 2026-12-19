@@ -9,8 +9,6 @@ EMOTIONAL = "emotional"
 NATURAL = "natural"
 SUPERNATURAL = "supernatural"
 PACK_SPECIFIC = "pack_specific"
-# Temporary: stands for the category that each pack will get, to check that three menu levels render.
-TEST_PACK = "test_pack"
 
 # FNV-1 64 of the lowercase tuning name with the high bit set, as for the other ids of the mod.
 CATEGORY_IDS: Dict[str, int] = {
@@ -20,5 +18,4 @@ CATEGORY_IDS: Dict[str, int] = {
     NATURAL: 0xC95FF0817EEED182,  # ts4m_DeathMenu_Category_Natural
     SUPERNATURAL: 0xCD5BBE5F5F90C5E7,  # ts4m_DeathMenu_Category_Supernatural
     PACK_SPECIFIC: 0x91C0C950F5CE5AC8,  # ts4m_DeathMenu_Category_PackSpecific
-    TEST_PACK: 0xD65CB30F95117170,  # ts4m_DeathMenu_Category_TestPack
 }

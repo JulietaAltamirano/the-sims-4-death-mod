@@ -27,7 +27,6 @@ SUBMENU_CATEGORIES = {
     menu_categories.NATURAL: ("death-menu-category-natural.xml", ROOT_CATEGORY_ID),
     menu_categories.SUPERNATURAL: ("death-menu-category-supernatural.xml", ROOT_CATEGORY_ID),
     menu_categories.PACK_SPECIFIC: ("death-menu-category-pack-specific.xml", ROOT_CATEGORY_ID),
-    menu_categories.TEST_PACK: ("death-menu-category-test-pack.xml", menu_categories.CATEGORY_IDS[menu_categories.PACK_SPECIFIC]),
 }
 
 
@@ -135,9 +134,7 @@ def test_category_names_leave_the_ellipsis_to_the_game() -> None:
     category_files = ["death-menu-category.xml"] + [file_name for file_name, _ in SUBMENU_CATEGORIES.values()]
     names = [texts[int(read_values(read_tuning(file_name))["_display_name"], 0)] for file_name in category_files]
 
-    assert names == [
-        "Death", "Accidents", "Emotional", "Natural", "Supernatural", "Pack-specific", "Test pack",
-    ]
+    assert names == ["Death", "Accidents", "Emotional", "Natural", "Supernatural", "Pack-specific"]
 
 
 def test_omitted_category_tunables_take_the_game_defaults(tmp_path: Path) -> None:
