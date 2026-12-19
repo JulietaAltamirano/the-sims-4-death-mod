@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0 - Unreleased
+
+### Changed
+
+- The menu is built from a death catalog instead of a hand-written list. Fire is the first entry of the catalog.
+
+### Removed
+
+- The two temporary test options, in Natural and in Pack-specific, and the temporary test pack category.
+
 ## 0.3.0 - 2026-12-17
 
 ### Added
