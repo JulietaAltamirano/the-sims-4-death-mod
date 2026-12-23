@@ -3,7 +3,8 @@ name: open-pull-request
 description: >-
   Use when invoked as `/open-pull-request` or when the user asks to open, create or make a pull
   request ("abrí una PR", "crea la PR"). Opens it against master with a title and description,
-  assigns it to the user, and adds the `release` label when it publishes a release.
+  assigns it to the user, and adds the `release` label when it publishes a release and the
+  `ai configuration` label when it adds or changes Claude skills or rules.
 ---
 
 # Open Pull Request
@@ -44,7 +45,9 @@ Use this skill when the user asks to open a pull request for the current branch.
    🤖 Generated with [Claude Code](https://claude.com/claude-code)
    ```
 
-## Release detection
+## Labels
+
+### Release
 
 Treat the PR as a release when at least one of these is true:
 
@@ -53,6 +56,11 @@ Treat the PR as a release when at least one of these is true:
 
 If it is ambiguous, ask the user. When it is a release, add the `release` label (it already exists
 in the repository).
+
+### AI configuration
+
+When the diff adds or modifies files under `.claude/skills/` or `.claude/rules/`, add the
+`ai configuration` label (it already exists in the repository). A PR can carry both labels.
 
 ## Open it
 
@@ -65,7 +73,7 @@ in the repository).
 
    ```bash
    gh pr create --base master --head <branch> --title "<title>" --body-file <file> \
-     --assignee @me [--label release]
+     --assignee @me [--label release] [--label "ai configuration"]
    ```
 
    Write the body file in the scratchpad directory, not in the repository. `--assignee @me` assigns
