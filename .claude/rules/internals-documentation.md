@@ -1,6 +1,6 @@
 # Internals documentation
 
-## What goes in `docs/internals.md`
+## What goes in `docs/internals.md` and `docs/internals/`
 - Write only verified facts about the game: its code, formats and behavior.
 - Do not write anything about this mod there: not its names, menus, categories, options, ids, files, decisions or test results.
 - Phrase each fact in general terms, so it would be true for any mod. For example, write "a category with no menu item is not shown",
