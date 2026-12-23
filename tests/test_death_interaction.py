@@ -73,9 +73,10 @@ def messages(monkeypatch: pytest.MonkeyPatch) -> List[str]:
     return written
 
 
-def make_sim(is_dead: bool = False, is_ghost: bool = False) -> SimpleNamespace:
-    """Build a fake Sim with the given life state."""
-    return SimpleNamespace(sim_info=SimpleNamespace(is_dead=is_dead, is_ghost=is_ghost))
+def make_sim(is_dead: bool = False, is_ghost: bool = False, age_name: str = "ADULT") -> SimpleNamespace:
+    """Build a fake Sim with the given life state and the name of its age."""
+    age = SimpleNamespace(name=age_name)
+    return SimpleNamespace(sim_info=SimpleNamespace(is_dead=is_dead, is_ghost=is_ghost, age=age))
 
 
 def make_context(sim: SimpleNamespace, source: str = PIE_MENU) -> SimpleNamespace:
@@ -172,10 +173,10 @@ def test_unreadable_sim_hides_the_option_and_is_logged(death_interaction: Module
     assert "AttributeError" in messages[0]
 
 
-def make_entry(death_id: str = "fire", native_interaction_id: int = 123) -> death_catalog.DeathEntry:
-    """Build a catalog entry for an Accidents death."""
+def make_entry(death_id: str = "fire", native_interaction_id: int = 123, ages: Any = ("ADULT",)) -> death_catalog.DeathEntry:
+    """Build a catalog entry for an Accidents death that allows the given ages."""
     return death_catalog.DeathEntry(
-        death_id, 0x1, menu_categories.ACCIDENTS, native_interaction_id, frozenset({"ADULT"})
+        death_id, 0x1, menu_categories.ACCIDENTS, native_interaction_id, frozenset(ages)
     )
 
 
@@ -211,26 +212,48 @@ def test_logging_failure_does_not_stop_the_interaction(death_interaction: Module
     assert "AttributeError" in messages[0]
 
 
-def test_one_menu_item_is_offered_per_catalog_entry(death_interaction: ModuleType, monkeypatch: pytest.MonkeyPatch) -> None:
-    """When the potential interactions are requested, there is one pair per catalog entry, each carrying its entry."""
-    entries = (make_entry("fire"), make_entry("drowning", 456))
-    monkeypatch.setattr(death_catalog, "_active_catalog", entries)
+def test_one_menu_item_is_offered_per_entry_the_age_allows(
+    death_interaction: ModuleType, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """When an adult's potential interactions are requested, there is one pair per adult entry, each carrying its entry."""
+    adult_entries = (make_entry("fire"), make_entry("drowning", 456, ("CHILD", "ADULT")))
+    child_entry = make_entry("child_only", 789, ("CHILD",))
+    monkeypatch.setattr(death_catalog, "_active_catalog", (adult_entries[0], child_entry, adult_entries[1]))
     interaction_class = death_interaction.DeathMenuInteraction
+    sim = make_sim(age_name="ADULT")
 
-    pairs = list(interaction_class.potential_interactions("sim", "context", extra="value"))
+    pairs = list(interaction_class.potential_interactions(sim, "context", extra="value"))
 
     assert pairs == [death_interaction.AffordanceObjectPair.return_value] * 2
     calls = death_interaction.AffordanceObjectPair.call_args_list
-    assert [call[1]["entry"] for call in calls] == list(entries)
-    assert all(call[0] == (interaction_class, "sim", interaction_class, None) for call in calls)
+    assert [call[1]["entry"] for call in calls] == list(adult_entries)
+    assert all(call[0] == (interaction_class, sim, interaction_class, None) for call in calls)
     assert all(call[1]["extra"] == "value" for call in calls)
+
+
+def test_no_menu_item_is_offered_to_a_toddler(death_interaction: ModuleType, monkeypatch: pytest.MonkeyPatch) -> None:
+    """When no entry allows the toddler age, a toddler is offered no menu item, so "Death..." is not shown."""
+    monkeypatch.setattr(death_catalog, "_active_catalog", (make_entry(ages=("CHILD", "ADULT")),))
+
+    assert list(death_interaction.DeathMenuInteraction.potential_interactions(make_sim(age_name="TODDLER"), "context")) == []
+
+
+def test_unreadable_age_offers_no_menu_item_and_is_logged(
+    death_interaction: ModuleType, monkeypatch: pytest.MonkeyPatch, messages: List[str]
+) -> None:
+    """When the target's age cannot be read, no menu item is offered and the error is logged."""
+    monkeypatch.setattr(death_catalog, "_active_catalog", (make_entry(),))
+    sim_without_age = SimpleNamespace(sim_info=SimpleNamespace())
+
+    assert list(death_interaction.DeathMenuInteraction.potential_interactions(sim_without_age, "context")) == []
+    assert "AttributeError" in messages[0]
 
 
 def test_no_menu_item_is_offered_before_the_catalog_is_loaded(death_interaction: ModuleType, monkeypatch: pytest.MonkeyPatch) -> None:
     """When the catalog has not been loaded, no menu item is offered."""
     monkeypatch.setattr(death_catalog, "_active_catalog", ())
 
-    assert list(death_interaction.DeathMenuInteraction.potential_interactions("sim", "context")) == []
+    assert list(death_interaction.DeathMenuInteraction.potential_interactions(make_sim(), "context")) == []
 
 
 def test_name_is_the_localized_text_of_the_entry(death_interaction: ModuleType, monkeypatch: pytest.MonkeyPatch) -> None:
