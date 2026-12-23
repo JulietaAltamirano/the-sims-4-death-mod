@@ -1,0 +1,33 @@
+# Sim ages and tuning tests
+
+Verified facts about the game's internal code. See [the index](../internals.md).
+
+## Sim ages
+
+Read on 2026-12-17 from the code of build `1.130.87.1020`.
+
+- `sim_info.age` returns a member of `Age` (`simulation/sims/sim_info_base_wrapper.py`).
+- `Age` has `BABY = 1`, `TODDLER = 2`, `CHILD = 4`, `TEEN = 8`, `YOUNGADULT = 16`, `ADULT = 32`, `ELDER = 64` and
+  `INFANT = 128` (`simulation/sims/sim_info_types.py`).
+- Every member has a `name`, the text of its member name (`EnumBase.name`, `core/enum.py`).
+
+## Tuning tests
+
+Read on 2026-12-23 from the code of build `1.130.60.1030`. Each file cited has the same bytecode in build `1.130.87.1020`.
+
+- In a `sim_info` test, `ages` set to `specified` with no list takes its `default_enum_list`: `TEEN`, `YOUNGADULT`, `ADULT` and
+  `ELDER`. `species` set to `specified` with an empty entry takes its `enum_default`, `HUMAN`. The test applies to `Actor` unless
+  `who` names another participant (`simulation/sims/sim_info_tests.py`).
+- A `buff` test applies to `Actor` by default. It fails when the subject has a buff of its `blacklist`, and a `whitelist` requires
+  at least one of its buffs (`simulation/sims/sim_info_tests.py`).
+- A `state` test applies to `Object` by default. Read from the bytecode, because the file does not decompile
+  (`simulation/event_testing/state_tests.py`).
+- A `swim_location` test applies to `Actor` and defaults to `swim_in_pool`, which passes only while the Sim is in a pool
+  (`simulation/sims/swim_location_test.py`).
+- In a `location` test, `is_outside` enabled with no value is `True`: the subject must have no roof over them.
+  `is_on_active_lot` enabled with no value is also `True` (`simulation/world/world_tests.py`).
+- When a Sim's commodity reaches its `commodity_failure` threshold, the game tries its `failure_interactions` in order. It pushes each
+  with `sim.push_super_affordance(affordance, None, context)`, `SOURCE_SCRIPT` and `Priority.Critical`, and stops at the first
+  that succeeds (`simulation/statistics/commodity.py`).
+- When an elder ages up, `_age_up_elder` pushes the `old_age_interaction` of the species' `AGING_DATA` the same way. For an NPC
+  with no instance, it sets that interaction's death type as an off-lot death instead (`simulation/sims/aging/aging_mixin.py`).
