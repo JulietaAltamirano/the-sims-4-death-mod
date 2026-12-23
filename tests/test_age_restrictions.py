@@ -1,0 +1,52 @@
+import pytest
+
+from death_menu import age_restrictions
+from death_menu import death_catalog
+from death_menu import menu_categories
+from death_menu import pack_modules
+
+
+FIRE = {entry.death_id: entry for entry in pack_modules.ENTRIES}["fire"]
+FIRE_AGES = ("CHILD", "TEEN", "YOUNGADULT", "ADULT", "ELDER")
+NO_FIRE_AGES = ("BABY", "INFANT", "TODDLER")
+
+
+def make_entry(death_id: str, *ages: str) -> death_catalog.DeathEntry:
+    """Build an Accidents entry that allows the given ages."""
+    return death_catalog.DeathEntry(death_id, hash(death_id), menu_categories.ACCIDENTS, 1, frozenset(ages))
+
+
+@pytest.mark.parametrize("age_name", FIRE_AGES)
+def test_fire_is_kept_for_the_ages_its_tuning_allows(age_name: str) -> None:
+    """When the catalog is filtered for a child, teen, young adult, adult or elder, the fire entry is kept."""
+    assert age_restrictions.entries_for_age((FIRE,), age_name) == (FIRE,)
+
+
+@pytest.mark.parametrize("age_name", NO_FIRE_AGES)
+def test_fire_is_dropped_for_the_youngest_ages(age_name: str) -> None:
+    """When the catalog is filtered for a baby, an infant or a toddler, the fire entry is dropped."""
+    assert age_restrictions.entries_for_age((FIRE,), age_name) == ()
+
+
+def test_every_age_is_covered_by_the_cases() -> None:
+    """When the ages of the cases above are joined, they are exactly the ages the catalog knows."""
+    assert set(FIRE_AGES + NO_FIRE_AGES) == death_catalog.AGE_NAMES
+
+
+def test_unknown_age_matches_nothing() -> None:
+    """When the catalog is filtered for an age it does not know, no entry is kept."""
+    assert age_restrictions.entries_for_age((FIRE,), "NEWAGE") == ()
+
+
+def test_empty_catalog_gives_nothing() -> None:
+    """When the catalog is empty, no entry is returned for any age."""
+    assert age_restrictions.entries_for_age((), "ADULT") == ()
+
+
+def test_kept_entries_stay_in_catalog_order() -> None:
+    """When several entries allow the age, they are returned in catalog order and the others are left out."""
+    first = make_entry("first", "ADULT", "ELDER")
+    child_only = make_entry("child_only", "CHILD")
+    last = make_entry("last", "ADULT")
+
+    assert age_restrictions.entries_for_age([first, child_only, last], "ADULT") == (first, last)

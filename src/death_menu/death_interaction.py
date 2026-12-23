@@ -11,6 +11,7 @@ from interactions.base.immediate_interaction import ImmediateSuperInteraction
 from sims4.utils import flexmethod
 from singletons import DEFAULT
 
+from death_menu import age_restrictions
 from death_menu import death_catalog
 from death_menu import death_manager
 from death_menu import localization
@@ -28,8 +29,12 @@ class DeathMenuInteraction(ImmediateSuperInteraction):
 
     @classmethod
     def potential_interactions(cls, target: Any, context: Any, **kwargs: Any) -> Generator[Any, None, None]:
-        """Offer one menu item per catalog entry; the visibility test then runs on each of them."""
-        for entry in death_catalog.active_entries():
+        """Offer one menu item per catalog entry the target's age allows; the visibility test then runs on each of them."""
+        age_name = _age_name(target)
+        if age_name is None:
+            return
+        # Leaving an entry out, instead of failing it in _test, needs no parameters there and hides "Death..." when none is left.
+        for entry in age_restrictions.entries_for_age(death_catalog.active_entries(), age_name):
             yield AffordanceObjectPair(cls, target, cls, None, entry=entry, **kwargs)
 
     @flexmethod
@@ -63,6 +68,16 @@ class DeathMenuInteraction(ImmediateSuperInteraction):
             log.log(traceback.format_exc())
         result = yield from super()._run_interaction_gen(timeline)
         return result
+
+
+def _age_name(target: Any) -> Optional[str]:
+    """Return the name of the target's age, or None when it cannot be read."""
+    try:
+        return target.sim_info.age.name
+    except Exception:
+        # Without the age no death can be checked against it, so the menu offers none.
+        log.log(traceback.format_exc())
+        return None
 
 
 def _is_offered(target: Any, context: Any) -> bool:
