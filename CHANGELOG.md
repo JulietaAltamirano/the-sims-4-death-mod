@@ -5,6 +5,7 @@
 ### Changed
 
 - The menu is built from a death catalog instead of a hand-written list. Fire is the first entry of the catalog.
+- The menu only offers the deaths the Sim's age allows, so babies, infants and toddlers no longer see it.
 
 ### Removed
 

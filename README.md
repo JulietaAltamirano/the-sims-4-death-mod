@@ -27,6 +27,9 @@ python build.py
 
 The categories are Accidents, Emotional, Natural, Supernatural and Pack-specific. A category with no options is not shown.
 
+The menu only offers the deaths the Sim's age allows, as the game's own tuning for each death sets them. Fire is offered to
+children, teens, young adults, adults and elders, so babies, infants and toddlers do not see **Death...** at all.
+
 **Accidents > Fire** kills the Sim without asking for confirmation. Save before using it if you want to keep the Sim.
 
 The menu needs both files. If `DeathMenu.package` is missing, the log says so.

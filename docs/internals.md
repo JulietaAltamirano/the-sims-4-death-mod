@@ -70,6 +70,15 @@ Confirmed in-game on 2026-12-13 and 2026-12-14 in build `1.130.84.1020`, except 
   `simulation/services/tuning_managers.py`).
 - Read from the code: the game replaces the standard `enum` module with its own (`core/enum.py`).
 
+## Combined tuning
+
+Read on 2026-12-17 from the files of build `1.130.87.1020`.
+
+- The game ships its tuning as a combined tuning resource, type `0x62E94D38`.
+- In `Data/Simulation/SimulationFullBuild0.package` it is plain XML. In `Data/Simulation/SimulationDeltaBuild0.package` it is a
+  binary `PackedXmlDocument` (DATA format), and that is the one that applies.
+- Both give the same values for the tuning compared: the age test of `death_Fire`.
+
 ## Package files
 
 Checked on 2026-12-14 against the files of build `1.130.84.1020`. A `.package` uses the DBPF 2.1 format, and the game loads
@@ -110,6 +119,19 @@ Confirmed in-game on 2026-12-15 in build `1.130.84.1020`, in the menu opened wit
 - Read from the code: one interaction class can offer several menu items. `potential_interactions` yields one `AffordanceObjectPair`
   per item, and its extra arguments reach `__init__`, `_get_name` and `get_pie_menu_category`
   (`simulation/interactions/base/cheat_interaction.py`).
+- Read from the code of build `1.130.87.1020`: each time a pie menu is built, the game calls `potential_interactions(context)` on
+  the target, which calls each affordance's `potential_interactions(target, context, ...)`
+  (`simulation/server_commands/interaction_commands.py`, `simulation/objects/script_object.py`). Items are therefore computed
+  again every time the menu opens, from the target's current state.
+
+## Sim ages
+
+Read on 2026-12-17 from the code of build `1.130.87.1020`.
+
+- `sim_info.age` returns a member of `Age` (`simulation/sims/sim_info_base_wrapper.py`).
+- `Age` has `BABY = 1`, `TODDLER = 2`, `CHILD = 4`, `TEEN = 8`, `YOUNGADULT = 16`, `ADULT = 32`, `ELDER = 64` and
+  `INFANT = 128` (`simulation/sims/sim_info_types.py`).
+- Every member has a `name`, the text of its member name (`EnumBase.name`, `core/enum.py`).
 
 ## Death interactions
 
@@ -140,3 +162,11 @@ Confirmed in-game on 2026-12-17 in build `1.130.87.1020`:
   trait are kept.
 - The push also succeeds on a child, who dies. Whether the game ever kills a child by fire on its own was not checked.
 - With death disabled (`death.toggle`), the push fails and `result.test_result.reason` is `Death is disabled.`
+
+Read on 2026-12-17 from the combined tuning of build `1.130.87.1020`:
+
+- `death_Fire` (`77372`) has a `sim_info` test in its `test_globals`, on `Actor`, that allows `CHILD`, `TEEN`, `YOUNGADULT`,
+  `ADULT` and `ELDER`. `BABY`, `INFANT` and `TODDLER` cannot die by fire.
+- Its other global tests do not involve age: `testSet_SelfOrNone` (`39374`), a buff blacklist, `testSet_PregnantDisallow`
+  (`25731`), and two pack test sets that each blacklist one trait, `testSet_NoRobots` (`228130`) and
+  `testSetInstance_EP20_IF_Disallow` (`464033`).
