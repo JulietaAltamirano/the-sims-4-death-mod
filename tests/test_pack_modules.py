@@ -100,3 +100,8 @@ def test_elder_exhaustion_entry_is_offered_to_elders_only() -> None:
     assert elder_exhaustion.category == menu_categories.NATURAL
     assert elder_exhaustion.native_interaction_id == 9316
     assert elder_exhaustion.ages == {"ELDER"}
+
+
+def test_every_base_game_death_is_blocked_by_pregnancy() -> None:
+    """When the entries are read, pregnancy blocks every base game death."""
+    assert all(entry.blocked_by_pregnancy for entry in pack_modules.ENTRIES)
