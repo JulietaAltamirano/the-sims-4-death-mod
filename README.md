@@ -1,7 +1,7 @@
 # Death Menu
 
 A mod for The Sims 4 that adds a "Death..." menu to Sims, to choose how they die.
-It is in early development: **Accidents > Fire** is the only death so far.
+It is in early development: it offers some of the base game deaths.
 
 ## Build
 
@@ -27,13 +27,33 @@ python build.py
 
 The categories are Accidents, Emotional, Natural, Supernatural and Pack-specific. A category with no options is not shown.
 
-The menu only offers the deaths the Sim's age allows, as the game's own tuning for each death sets them. Fire is offered to
-children, teens, young adults, adults and elders, so babies, infants and toddlers do not see **Death...** at all.
-
-**Accidents > Fire** kills the Sim without asking for confirmation. Save before using it if you want to keep the Sim.
-
 The menu needs both files. If `DeathMenu.package` is missing, the log says so.
 Its texts are in English only for now, so with the game in another language the entries show without a name.
+
+## Deaths
+
+| Category | Death | Ages |
+| --- | --- | --- |
+| Accidents | Fire | Child to elder |
+| Accidents | Electrocution | Teen to elder |
+| Emotional | Laughter | Young adult to elder |
+| Emotional | Anger | Young adult to elder |
+| Emotional | Embarrassment | Young adult to elder |
+| Natural | Hunger | Teen to elder |
+| Natural | Old age | Elder |
+| Natural | Elder exhaustion | Elder |
+
+Picking a death kills the Sim without asking for confirmation. Save before using it if you want to keep the Sim.
+
+The menu only offers the deaths the Sim's age allows, as the game's own tuning for each death sets them. Old age and elder
+exhaustion are the exception: the tuning allows them from teen on, but the mod offers them to elders only. Babies, infants and
+toddlers do not see **Death...** at all.
+
+A Sim whose pregnancy is showing does not see **Death...** either, because the game refuses these deaths from the first trimester
+on. Before the pregnancy shows, the menu works as usual.
+
+The cowplant death is not included. The game only runs it with a hungry cowplant as the target and on a Sim drained by it, and the
+menu cannot provide either one.
 
 ## Version and log
 
