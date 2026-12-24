@@ -5,6 +5,8 @@
 ### Added
 
 - "Electrocution" option in Accidents, for teens and older.
+- "Hunger" option in Natural, for teens and older.
+- "Old age" and "Elder exhaustion" options in Natural, for elders only.
 
 ## 0.4.0 - 2026-12-23
 

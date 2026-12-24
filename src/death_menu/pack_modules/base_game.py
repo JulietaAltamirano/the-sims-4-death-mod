@@ -24,4 +24,28 @@ ENTRIES: Tuple[DeathEntry, ...] = (
         # From the `sim_info` test in the test_globals of death_Electrocution, in the tuning of build 1.130.87.1020.
         ages=frozenset(("TEEN", "YOUNGADULT", "ADULT", "ELDER")),
     ),
+    DeathEntry(
+        death_id="hunger",
+        name_key_id=0x550F8E53,  # DeathMenu_Death_Hunger: "Hunger"
+        category=menu_categories.NATURAL,
+        native_interaction_id=13299,  # death_Hunger
+        # From the `sim_info` test in the test_globals of death_Hunger, in the tuning of build 1.130.87.1020.
+        ages=frozenset(("TEEN", "YOUNGADULT", "ADULT", "ELDER")),
+    ),
+    DeathEntry(
+        death_id="old_age",
+        name_key_id=0x23E184A2,  # DeathMenu_Death_OldAge: "Old age"
+        category=menu_categories.NATURAL,
+        native_interaction_id=13300,  # death_OldAge
+        # Narrower than the tuning, which allows teens and older: the game only pushes this death on elders.
+        ages=frozenset(("ELDER",)),
+    ),
+    DeathEntry(
+        death_id="elder_exhaustion",
+        name_key_id=0x9EB7C44A,  # DeathMenu_Death_ElderExhaustion: "Elder exhaustion"
+        category=menu_categories.NATURAL,
+        native_interaction_id=9316,  # death_ElderExhaustion
+        # Narrower than the tuning, which allows teens and older: the game names this death for elders.
+        ages=frozenset(("ELDER",)),
+    ),
 )

@@ -40,3 +40,33 @@ def test_electrocution_entry_matches_the_game_tuning() -> None:
     assert electrocution.category == menu_categories.ACCIDENTS
     assert electrocution.native_interaction_id == 8650
     assert electrocution.ages == {"TEEN", "YOUNGADULT", "ADULT", "ELDER"}
+
+
+def test_hunger_entry_matches_the_game_tuning() -> None:
+    """When the entries are read, hunger is a Natural death running death_Hunger for teens and older."""
+    hunger = {entry.death_id: entry for entry in pack_modules.ENTRIES}["hunger"]
+
+    assert hunger.name_key_id == 0x550F8E53
+    assert hunger.category == menu_categories.NATURAL
+    assert hunger.native_interaction_id == 13299
+    assert hunger.ages == {"TEEN", "YOUNGADULT", "ADULT", "ELDER"}
+
+
+def test_old_age_entry_is_offered_to_elders_only() -> None:
+    """When the entries are read, old age is a Natural death running death_OldAge for elders only."""
+    old_age = {entry.death_id: entry for entry in pack_modules.ENTRIES}["old_age"]
+
+    assert old_age.name_key_id == 0x23E184A2
+    assert old_age.category == menu_categories.NATURAL
+    assert old_age.native_interaction_id == 13300
+    assert old_age.ages == {"ELDER"}
+
+
+def test_elder_exhaustion_entry_is_offered_to_elders_only() -> None:
+    """When the entries are read, elder exhaustion is a Natural death running death_ElderExhaustion for elders only."""
+    elder_exhaustion = {entry.death_id: entry for entry in pack_modules.ENTRIES}["elder_exhaustion"]
+
+    assert elder_exhaustion.name_key_id == 0x9EB7C44A
+    assert elder_exhaustion.category == menu_categories.NATURAL
+    assert elder_exhaustion.native_interaction_id == 9316
+    assert elder_exhaustion.ages == {"ELDER"}
