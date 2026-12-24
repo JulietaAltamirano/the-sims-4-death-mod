@@ -146,3 +146,26 @@ Also in the base game tuning:
 - The animation state machines of the 16 deaths are in `Data/Client/ClientDeltaBuild0.package`.
 - `debugDeathInteraction` (`276046`, class `DebugDeathInteraction`) lists 38 death interactions in `death_options`, including the
   16. It is tuned with `debug` set to `True`.
+
+## Deaths and pregnancy
+
+Read on 2026-12-23 from the code of build `1.130.60.1030` and the combined tuning of build `1.130.87.1020`, not checked in-game.
+How test sets and `state` tests behave is in [Tuning tests](tuning-tests.md).
+
+- `testSet_PregnantDisallow` (`25731`, `TestSetInstance`) has four groups of one `state` test each, on `Actor`, `LESS_OR_EQUAL`:
+  `Pregnant_NotShowing` (`15300`) and three ids that are not in the base game tuning (`169217`, `169224`, `323120`).
+- The `Pregnant` state (`15297`) has these values, each the middle of its range unless a default is tuned
+  (`CommodityBasedObjectStateValue`, `simulation/objects/components/state.py`):
+
+| Value | Id | Range of the commodity |
+| --- | --- | --- |
+| `Pregnant_NotPregnant` | `15299` | up to 0.00005 |
+| `Pregnant_NotShowing` | `15300` | 0.00005 to 25 |
+| `Pregnant_FirstTrimester` | `15298` | 25 to 49, default 25 |
+| `Pregnant_SecondTrimester` | `15301` | 49 to 73 |
+| `Pregnant_ThirdTrimester` | `15302` | 73 to 97 |
+| `Pregnant_InLabor` | `75273` | 97 to 100 |
+
+- So in the base game the test set passes for a human who is not pregnant or whose pregnancy is not showing yet, and fails from
+  the first trimester on. A death that has it in `test_globals` cannot be pushed on a Sim from the first trimester on.
+- `sim_info.is_pregnant` is true for the whole pregnancy, including while it is not showing, so it does not stand for this rule.

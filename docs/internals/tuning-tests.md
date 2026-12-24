@@ -31,3 +31,14 @@ Read on 2026-12-23 from the code of build `1.130.60.1030`. Each file cited has t
   that succeeds (`simulation/statistics/commodity.py`).
 - When an elder ages up, `_age_up_elder` pushes the `old_age_interaction` of the species' `AGING_DATA` the same way. For an NPC
   with no instance, it sets that interaction's death type as an off-lot death instead (`simulation/sims/aging/aging_mixin.py`).
+
+## Test sets and state tests
+
+Read on 2026-12-23 from the code of build `1.130.60.1030`, not checked in-game.
+
+- A test set passes when every test of at least one of its groups passes (`_TunableTestSetBase` and `CompoundTestList.run_tests`,
+  `simulation/event_testing/tests.py`).
+- Calling a `TestSetInstance` with a resolver runs it and returns its `TestResult` (`TestSetInstance.__new__`, same file).
+- A `state` test fails when the subject does not have the state, unless `fallback_behavior` says otherwise; its default is
+  `ALWAYS_FAIL`. Otherwise it compares the value of the subject's current state with the value of the tuned one. Read from the
+  bytecode (`simulation/event_testing/state_tests.pyc`).
