@@ -9,6 +9,10 @@
 - "Hunger" option in Natural, for teens and older.
 - "Old age" and "Elder exhaustion" options in Natural, for elders only.
 
+### Changed
+
+- The "Death..." menu is not offered on a Sim whose pregnancy is showing.
+
 ## 0.4.0 - 2026-12-23
 
 ### Changed
