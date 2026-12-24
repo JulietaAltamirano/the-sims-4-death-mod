@@ -10,6 +10,16 @@ FIRE = {entry.death_id: entry for entry in pack_modules.ENTRIES}["fire"]
 FIRE_AGES = ("CHILD", "TEEN", "YOUNGADULT", "ADULT", "ELDER")
 NO_FIRE_AGES = ("BABY", "INFANT", "TODDLER")
 
+TEEN_DEATHS = ("fire", "electrocution", "hunger")
+ADULT_DEATHS = ("fire", "electrocution", "laughter", "anger", "embarrassment", "hunger")
+BASE_GAME_DEATHS_BY_AGE = (
+    ("CHILD", ("fire",)),
+    ("TEEN", TEEN_DEATHS),
+    ("YOUNGADULT", ADULT_DEATHS),
+    ("ADULT", ADULT_DEATHS),
+    ("ELDER", ADULT_DEATHS + ("old_age", "elder_exhaustion")),
+)
+
 
 def make_entry(death_id: str, *ages: str) -> death_catalog.DeathEntry:
     """Build an Accidents entry that allows the given ages."""
@@ -26,6 +36,14 @@ def test_fire_is_kept_for_the_ages_its_tuning_allows(age_name: str) -> None:
 def test_fire_is_dropped_for_the_youngest_ages(age_name: str) -> None:
     """When the catalog is filtered for a baby, an infant or a toddler, the fire entry is dropped."""
     assert age_restrictions.entries_for_age((FIRE,), age_name) == ()
+
+
+@pytest.mark.parametrize("age_name, death_ids", BASE_GAME_DEATHS_BY_AGE)
+def test_each_age_keeps_its_base_game_deaths(age_name: str, death_ids: tuple) -> None:
+    """When the base game entries are filtered for an age, only the deaths that age can have are kept, in catalog order."""
+    kept = age_restrictions.entries_for_age(pack_modules.ENTRIES, age_name)
+
+    assert tuple(entry.death_id for entry in kept) == death_ids
 
 
 def test_every_age_is_covered_by_the_cases() -> None:

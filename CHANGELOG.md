@@ -5,6 +5,7 @@
 ### Added
 
 - "Electrocution" option in Accidents, for teens and older.
+- "Laughter", "Anger" and "Embarrassment" options in Emotional, for young adults and older.
 - "Hunger" option in Natural, for teens and older.
 - "Old age" and "Elder exhaustion" options in Natural, for elders only.
 

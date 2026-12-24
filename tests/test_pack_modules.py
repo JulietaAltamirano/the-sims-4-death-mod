@@ -42,6 +42,36 @@ def test_electrocution_entry_matches_the_game_tuning() -> None:
     assert electrocution.ages == {"TEEN", "YOUNGADULT", "ADULT", "ELDER"}
 
 
+def test_laughter_entry_matches_the_game_tuning() -> None:
+    """When the entries are read, laughter is an Emotional death running death_Laughter for young adults and older."""
+    laughter = {entry.death_id: entry for entry in pack_modules.ENTRIES}["laughter"]
+
+    assert laughter.name_key_id == 0x7E661E9A
+    assert laughter.category == menu_categories.EMOTIONAL
+    assert laughter.native_interaction_id == 9297
+    assert laughter.ages == {"YOUNGADULT", "ADULT", "ELDER"}
+
+
+def test_anger_entry_matches_the_game_tuning() -> None:
+    """When the entries are read, anger is an Emotional death running death_Anger for young adults and older."""
+    anger = {entry.death_id: entry for entry in pack_modules.ENTRIES}["anger"]
+
+    assert anger.name_key_id == 0x49D8DE5B
+    assert anger.category == menu_categories.EMOTIONAL
+    assert anger.native_interaction_id == 9252
+    assert anger.ages == {"YOUNGADULT", "ADULT", "ELDER"}
+
+
+def test_embarrassment_entry_matches_the_game_tuning() -> None:
+    """When the entries are read, embarrassment is an Emotional death running death_Embarrassment for young adults and older."""
+    embarrassment = {entry.death_id: entry for entry in pack_modules.ENTRIES}["embarrassment"]
+
+    assert embarrassment.name_key_id == 0x3C717486
+    assert embarrassment.category == menu_categories.EMOTIONAL
+    assert embarrassment.native_interaction_id == 32314
+    assert embarrassment.ages == {"YOUNGADULT", "ADULT", "ELDER"}
+
+
 def test_hunger_entry_matches_the_game_tuning() -> None:
     """When the entries are read, hunger is a Natural death running death_Hunger for teens and older."""
     hunger = {entry.death_id: entry for entry in pack_modules.ENTRIES}["hunger"]

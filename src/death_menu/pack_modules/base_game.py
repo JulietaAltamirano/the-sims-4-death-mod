@@ -25,6 +25,30 @@ ENTRIES: Tuple[DeathEntry, ...] = (
         ages=frozenset(("TEEN", "YOUNGADULT", "ADULT", "ELDER")),
     ),
     DeathEntry(
+        death_id="laughter",
+        name_key_id=0x7E661E9A,  # DeathMenu_Death_Laughter: "Laughter"
+        category=menu_categories.EMOTIONAL,
+        native_interaction_id=9297,  # death_Laughter
+        # From the `sim_info` test in the test_globals of death_Laughter, in the tuning of build 1.130.87.1020.
+        ages=frozenset(("YOUNGADULT", "ADULT", "ELDER")),
+    ),
+    DeathEntry(
+        death_id="anger",
+        name_key_id=0x49D8DE5B,  # DeathMenu_Death_Anger: "Anger"
+        category=menu_categories.EMOTIONAL,
+        native_interaction_id=9252,  # death_Anger
+        # From the `sim_info` test in the test_globals of death_Anger, in the tuning of build 1.130.87.1020.
+        ages=frozenset(("YOUNGADULT", "ADULT", "ELDER")),
+    ),
+    DeathEntry(
+        death_id="embarrassment",
+        name_key_id=0x3C717486,  # DeathMenu_Death_Embarrassment: "Embarrassment"
+        category=menu_categories.EMOTIONAL,
+        native_interaction_id=32314,  # death_Embarrassment
+        # From the `sim_info` test in the test_globals of death_Embarrassment, in the tuning of build 1.130.87.1020.
+        ages=frozenset(("YOUNGADULT", "ADULT", "ELDER")),
+    ),
+    DeathEntry(
         death_id="hunger",
         name_key_id=0x550F8E53,  # DeathMenu_Death_Hunger: "Hunger"
         category=menu_categories.NATURAL,
