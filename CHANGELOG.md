@@ -2,6 +2,10 @@
 
 ## 0.5.0 - Unreleased
 
+### Added
+
+- "Electrocution" option in Accidents, for teens and older.
+
 ## 0.4.0 - 2026-12-23
 
 ### Changed

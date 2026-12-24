@@ -30,3 +30,13 @@ def test_fire_entry_matches_the_game_tuning() -> None:
     assert fire.category == menu_categories.ACCIDENTS
     assert fire.native_interaction_id == 77372
     assert fire.ages == {"CHILD", "TEEN", "YOUNGADULT", "ADULT", "ELDER"}
+
+
+def test_electrocution_entry_matches_the_game_tuning() -> None:
+    """When the entries are read, electrocution is an Accidents death running death_Electrocution for teens and older."""
+    electrocution = {entry.death_id: entry for entry in pack_modules.ENTRIES}["electrocution"]
+
+    assert electrocution.name_key_id == 0x4568B340
+    assert electrocution.category == menu_categories.ACCIDENTS
+    assert electrocution.native_interaction_id == 8650
+    assert electrocution.ages == {"TEEN", "YOUNGADULT", "ADULT", "ELDER"}
