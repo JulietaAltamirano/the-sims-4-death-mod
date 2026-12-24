@@ -105,3 +105,13 @@ def test_elder_exhaustion_entry_is_offered_to_elders_only() -> None:
 def test_every_base_game_death_is_blocked_by_pregnancy() -> None:
     """When the entries are read, pregnancy blocks every base game death."""
     assert all(entry.blocked_by_pregnancy for entry in pack_modules.ENTRIES)
+
+
+def test_cowplant_is_not_in_the_catalog() -> None:
+    """When the entries are read, none runs death_Cowplant, which the menu cannot give its target."""
+    assert 13298 not in {entry.native_interaction_id for entry in pack_modules.ENTRIES}
+
+
+def test_no_base_game_death_is_supernatural() -> None:
+    """When the entries are read, none is in Supernatural, so the menu does not show that category."""
+    assert menu_categories.SUPERNATURAL not in {entry.category for entry in pack_modules.ENTRIES}
