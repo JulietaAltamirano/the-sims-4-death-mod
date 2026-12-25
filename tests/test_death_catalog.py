@@ -94,6 +94,15 @@ def test_condition_is_accepted_once_registered(monkeypatch: pytest.MonkeyPatch, 
     assert messages == []
 
 
+@pytest.mark.parametrize("condition_id", [death_catalog.SWIMMING_IN_POOL, death_catalog.OUTDOORS])
+def test_entry_with_a_known_condition_is_kept(condition_id: str, messages: List[str]) -> None:
+    """When an entry names one of the catalog's conditions, it is kept and nothing is logged."""
+    entry = make_entry(conditions=(condition_id,))
+
+    assert death_catalog.build_catalog([entry]) == (entry,)
+    assert messages == []
+
+
 def test_catalog_is_empty_before_the_first_load() -> None:
     """When the catalog is read before anything is loaded, it has no entries."""
     assert death_catalog.active_entries() == ()

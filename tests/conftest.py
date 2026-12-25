@@ -35,6 +35,7 @@ GAME_PACKAGES = {
     "sims4",
     "services",
     "interactions",
+    "routing",
     "sims",
     "objects",
     "event_testing",

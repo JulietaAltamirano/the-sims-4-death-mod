@@ -1,0 +1,50 @@
+"""The extra conditions a death may need, the only place that reads the game for them."""
+
+import traceback
+from dataclasses import dataclass
+from typing import Any, Callable, Dict, Iterable, Optional
+
+from routing import SurfaceType
+
+from death_menu import death_catalog
+from death_menu import log
+
+
+# Class responsibility: Describe one condition: how to check it on a Sim and which text tells the player that it is missing.
+@dataclass(frozen=True)
+class Condition:
+    is_met: Callable[[Any], bool]
+    tooltip_key_id: int
+
+
+def _is_swimming_in_pool(sim: Any) -> bool:
+    """Check what the game's own swim_in_pool test checks."""
+    # The surface alone is not enough: the ocean uses the same surface type.
+    return sim.routing_surface.type == SurfaceType.SURFACETYPE_POOL and bool(sim.in_pool)
+
+
+def _is_outdoors(sim: Any) -> bool:
+    """Check what the game's own is_outside location test checks."""
+    # is_outside is None when the game cannot read the location, which counts as indoors.
+    return not sim.is_hidden() and bool(sim.is_outside)
+
+
+CONDITIONS: Dict[str, Condition] = {
+    death_catalog.SWIMMING_IN_POOL: Condition(_is_swimming_in_pool, 0xCB1AA763),  # DeathMenu_Tooltip_SwimmingInPool
+    death_catalog.OUTDOORS: Condition(_is_outdoors, 0x90139E20),  # DeathMenu_Tooltip_Outdoors
+}
+
+
+def unmet_tooltip_key(sim: Any, condition_ids: Iterable[str]) -> Optional[int]:
+    """Return the tooltip key of the first condition that does not hold for the Sim, or None when all of them hold."""
+    for condition_id in condition_ids:
+        condition = CONDITIONS[condition_id]
+        try:
+            is_met = condition.is_met(sim)
+        except Exception:
+            # The option shows disabled, which is safer than offering a death the game may not be able to run.
+            log.log(traceback.format_exc())
+            is_met = False
+        if not is_met:
+            return condition.tooltip_key_id
+    return None
