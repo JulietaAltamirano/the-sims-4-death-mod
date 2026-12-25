@@ -2,5 +2,5 @@ import death_menu
 
 
 def test_mod_version_matches_current_release() -> None:
-    """When the mod version is read, it matches the current release, 0.5.0."""
-    assert death_menu.MOD_VERSION == "0.5.0"
+    """When the mod version is read, it matches the current release, 0.6.0."""
+    assert death_menu.MOD_VERSION == "0.6.0"
