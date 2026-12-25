@@ -21,3 +21,4 @@ The user data folder name is localized (for example, `Los Sims 4` on a Spanish i
 - [Pie menu](internals/pie-menu.md): The pie menu, its categories and its strings.
 - [Sim ages and tuning tests](internals/tuning-tests.md): The `Age` enum and how tuning tests behave.
 - [Deaths](internals/deaths.md): How death interactions work and the deaths of the base game.
+- [Packs](internals/packs.md): How to tell which packs are available, and which packs deaths need.
