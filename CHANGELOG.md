@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.5.0 - Unreleased
+
+### Added
+
+- "Electrocution" option in Accidents, for teens and older.
+- "Laughter", "Anger" and "Embarrassment" options in Emotional, for young adults and older.
+- "Hunger" option in Natural, for teens and older.
+- "Old age" and "Elder exhaustion" options in Natural, for elders only.
+
+### Changed
+
+- The "Death..." menu is not offered on a Sim whose pregnancy is showing.
+
 ## 0.4.0 - 2026-12-23
 
 ### Changed

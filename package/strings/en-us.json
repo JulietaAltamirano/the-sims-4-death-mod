@@ -6,5 +6,12 @@
     "0x5B164AC0": "Natural",
     "0xF18053DF": "Supernatural",
     "0xAEB307C2": "Pack-specific",
-    "0xA089CDF2": "Fire"
+    "0xA089CDF2": "Fire",
+    "0x4568B340": "Electrocution",
+    "0x7E661E9A": "Laughter",
+    "0x49D8DE5B": "Anger",
+    "0x3C717486": "Embarrassment",
+    "0x550F8E53": "Hunger",
+    "0x23E184A2": "Old age",
+    "0x9EB7C44A": "Elder exhaustion"
 }

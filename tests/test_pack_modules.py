@@ -30,3 +30,88 @@ def test_fire_entry_matches_the_game_tuning() -> None:
     assert fire.category == menu_categories.ACCIDENTS
     assert fire.native_interaction_id == 77372
     assert fire.ages == {"CHILD", "TEEN", "YOUNGADULT", "ADULT", "ELDER"}
+
+
+def test_electrocution_entry_matches_the_game_tuning() -> None:
+    """When the entries are read, electrocution is an Accidents death running death_Electrocution for teens and older."""
+    electrocution = {entry.death_id: entry for entry in pack_modules.ENTRIES}["electrocution"]
+
+    assert electrocution.name_key_id == 0x4568B340
+    assert electrocution.category == menu_categories.ACCIDENTS
+    assert electrocution.native_interaction_id == 8650
+    assert electrocution.ages == {"TEEN", "YOUNGADULT", "ADULT", "ELDER"}
+
+
+def test_laughter_entry_matches_the_game_tuning() -> None:
+    """When the entries are read, laughter is an Emotional death running death_Laughter for young adults and older."""
+    laughter = {entry.death_id: entry for entry in pack_modules.ENTRIES}["laughter"]
+
+    assert laughter.name_key_id == 0x7E661E9A
+    assert laughter.category == menu_categories.EMOTIONAL
+    assert laughter.native_interaction_id == 9297
+    assert laughter.ages == {"YOUNGADULT", "ADULT", "ELDER"}
+
+
+def test_anger_entry_matches_the_game_tuning() -> None:
+    """When the entries are read, anger is an Emotional death running death_Anger for young adults and older."""
+    anger = {entry.death_id: entry for entry in pack_modules.ENTRIES}["anger"]
+
+    assert anger.name_key_id == 0x49D8DE5B
+    assert anger.category == menu_categories.EMOTIONAL
+    assert anger.native_interaction_id == 9252
+    assert anger.ages == {"YOUNGADULT", "ADULT", "ELDER"}
+
+
+def test_embarrassment_entry_matches_the_game_tuning() -> None:
+    """When the entries are read, embarrassment is an Emotional death running death_Embarrassment for young adults and older."""
+    embarrassment = {entry.death_id: entry for entry in pack_modules.ENTRIES}["embarrassment"]
+
+    assert embarrassment.name_key_id == 0x3C717486
+    assert embarrassment.category == menu_categories.EMOTIONAL
+    assert embarrassment.native_interaction_id == 32314
+    assert embarrassment.ages == {"YOUNGADULT", "ADULT", "ELDER"}
+
+
+def test_hunger_entry_matches_the_game_tuning() -> None:
+    """When the entries are read, hunger is a Natural death running death_Hunger for teens and older."""
+    hunger = {entry.death_id: entry for entry in pack_modules.ENTRIES}["hunger"]
+
+    assert hunger.name_key_id == 0x550F8E53
+    assert hunger.category == menu_categories.NATURAL
+    assert hunger.native_interaction_id == 13299
+    assert hunger.ages == {"TEEN", "YOUNGADULT", "ADULT", "ELDER"}
+
+
+def test_old_age_entry_is_offered_to_elders_only() -> None:
+    """When the entries are read, old age is a Natural death running death_OldAge for elders only."""
+    old_age = {entry.death_id: entry for entry in pack_modules.ENTRIES}["old_age"]
+
+    assert old_age.name_key_id == 0x23E184A2
+    assert old_age.category == menu_categories.NATURAL
+    assert old_age.native_interaction_id == 13300
+    assert old_age.ages == {"ELDER"}
+
+
+def test_elder_exhaustion_entry_is_offered_to_elders_only() -> None:
+    """When the entries are read, elder exhaustion is a Natural death running death_ElderExhaustion for elders only."""
+    elder_exhaustion = {entry.death_id: entry for entry in pack_modules.ENTRIES}["elder_exhaustion"]
+
+    assert elder_exhaustion.name_key_id == 0x9EB7C44A
+    assert elder_exhaustion.category == menu_categories.NATURAL
+    assert elder_exhaustion.native_interaction_id == 9316
+    assert elder_exhaustion.ages == {"ELDER"}
+
+
+def test_every_base_game_death_is_blocked_by_pregnancy() -> None:
+    """When the entries are read, pregnancy blocks every base game death."""
+    assert all(entry.blocked_by_pregnancy for entry in pack_modules.ENTRIES)
+
+
+def test_cowplant_is_not_in_the_catalog() -> None:
+    """When the entries are read, none runs death_Cowplant, which the menu cannot give its target."""
+    assert 13298 not in {entry.native_interaction_id for entry in pack_modules.ENTRIES}
+
+
+def test_no_base_game_death_is_supernatural() -> None:
+    """When the entries are read, none is in Supernatural, so the menu does not show that category."""
+    assert menu_categories.SUPERNATURAL not in {entry.category for entry in pack_modules.ENTRIES}

@@ -18,6 +18,7 @@ from death_menu import localization
 from death_menu import log
 from death_menu import menu_categories
 from death_menu import menu_rules
+from death_menu import pregnancy_restrictions
 
 
 # Class responsibility: Offer the catalog deaths to the controlled Sim and run the one that is picked.
@@ -29,12 +30,14 @@ class DeathMenuInteraction(ImmediateSuperInteraction):
 
     @classmethod
     def potential_interactions(cls, target: Any, context: Any, **kwargs: Any) -> Generator[Any, None, None]:
-        """Offer one menu item per catalog entry the target's age allows; the visibility test then runs on each of them."""
+        """Offer one menu item per catalog entry the target's age and pregnancy allow; the visibility test runs on each."""
         age_name = _age_name(target)
         if age_name is None:
             return
         # Leaving an entry out, instead of failing it in _test, needs no parameters there and hides "Death..." when none is left.
-        for entry in age_restrictions.entries_for_age(death_catalog.active_entries(), age_name):
+        entries = age_restrictions.entries_for_age(death_catalog.active_entries(), age_name)
+        pregnancy_blocks = pregnancy_restrictions.pregnancy_blocks_death(target.sim_info)
+        for entry in pregnancy_restrictions.entries_for_pregnancy(entries, pregnancy_blocks):
             yield AffordanceObjectPair(cls, target, cls, None, entry=entry, **kwargs)
 
     @flexmethod

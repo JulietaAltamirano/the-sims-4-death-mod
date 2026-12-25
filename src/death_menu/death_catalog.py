@@ -34,6 +34,8 @@ class DeathEntry:
     # An exclusion list, so that an occult added by a patch is not blocked by mistake.
     excluded_occults: FrozenSet[str] = frozenset()
     conditions: Tuple[str, ...] = ()
+    # Whether the death's tuning has testSet_PregnantDisallow, which refuses it from the first trimester on.
+    blocked_by_pregnancy: bool = True
 
 
 def build_catalog(entries: Iterable[DeathEntry]) -> Tuple[DeathEntry, ...]:

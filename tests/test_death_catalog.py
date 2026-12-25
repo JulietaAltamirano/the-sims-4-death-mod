@@ -29,12 +29,13 @@ def empty_catalog(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_optional_fields_default_to_no_restrictions() -> None:
-    """When an entry sets only the required fields, it needs no pack, excludes no occult and has no condition."""
+    """When an entry sets only the required fields, it has no pack, occult or condition limits and pregnancy blocks it."""
     entry = make_entry()
 
     assert entry.required_packs == ()
     assert entry.excluded_occults == frozenset()
     assert entry.conditions == ()
+    assert entry.blocked_by_pregnancy is True
 
 
 def test_entries_cannot_be_changed() -> None:

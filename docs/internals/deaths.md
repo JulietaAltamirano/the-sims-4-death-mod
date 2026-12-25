@@ -118,8 +118,14 @@ Other tests and triggers of the first 11:
   maximum. The `small_Telescope_Mixers_*` mixers run it, inside the interactions of `object_Telescope_Small` (`286639`). The
   object definitions of `object_Telescope_Small` are in `Data/Client/ClientDeltaBuild0.package`.
 
-Pushing them on a Sim, read from the same tuning. Of the first 11, only `death_Fire` was tried in-game
-(see the Death interactions section above):
+Confirmed in-game on 2026-12-25 in build `1.130.87.1020`:
+
+- `death_Electrocution`, `death_Hunger`, `death_OldAge`, `death_Laughter`, `death_Anger`, `death_Embarrassment` and
+  `death_ElderExhaustion`, pushed on a Sim from a pie menu option without their natural trigger, each run the whole death: the
+  Grim Reaper arrives, the Sim becomes a ghost, and a gravestone or urn is created. The family tree shows the cause, also after
+  saving and reloading.
+
+Pushing them on a Sim, read from the same tuning:
 
 - The game itself pushes `death_Hunger`, `death_Electrocution`, `death_ElderExhaustion` and `death_Meteorite` with
   `push_super_affordance(affordance, None, context)` through `commodity_failure`, and `Death_OldAge_TestLocation` through aging
@@ -146,3 +152,29 @@ Also in the base game tuning:
 - The animation state machines of the 16 deaths are in `Data/Client/ClientDeltaBuild0.package`.
 - `debugDeathInteraction` (`276046`, class `DebugDeathInteraction`) lists 38 death interactions in `death_options`, including the
   16. It is tuned with `debug` set to `True`.
+
+## Deaths and pregnancy
+
+Read on 2026-12-23 from the code of build `1.130.60.1030` and the combined tuning of build `1.130.87.1020`.
+How test sets and `state` tests behave is in [Tuning tests](tuning-tests.md).
+
+- `testSet_PregnantDisallow` (`25731`, `TestSetInstance`) has four groups of one `state` test each, on `Actor`, `LESS_OR_EQUAL`:
+  `Pregnant_NotShowing` (`15300`) and three ids that are not in the base game tuning (`169217`, `169224`, `323120`).
+- The `Pregnant` state (`15297`) has these values, each the middle of its range unless a default is tuned
+  (`CommodityBasedObjectStateValue`, `simulation/objects/components/state.py`):
+
+| Value | Id | Range of the commodity |
+| --- | --- | --- |
+| `Pregnant_NotPregnant` | `15299` | up to 0.00005 |
+| `Pregnant_NotShowing` | `15300` | 0.00005 to 25 |
+| `Pregnant_FirstTrimester` | `15298` | 25 to 49, default 25 |
+| `Pregnant_SecondTrimester` | `15301` | 49 to 73 |
+| `Pregnant_ThirdTrimester` | `15302` | 73 to 97 |
+| `Pregnant_InLabor` | `75273` | 97 to 100 |
+
+- So in the base game the test set passes for a human who is not pregnant or whose pregnancy is not showing yet, and fails from
+  the first trimester on. A death that has it in `test_globals` cannot be pushed on a Sim from the first trimester on.
+- `sim_info.is_pregnant` is true for the whole pregnancy, including while it is not showing, so it does not stand for this rule.
+
+Confirmed in-game on 2026-12-25 in build `1.130.87.1020`: `testSet_PregnantDisallow`, run with a `SingleSimResolver`, passes
+while a Sim's pregnancy is not showing and fails once it shows.
