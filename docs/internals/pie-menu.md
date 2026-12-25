@@ -31,8 +31,7 @@ Confirmed in-game on 2026-12-15 in build `1.130.84.1020`, in the menu opened wit
 
 ## Disabled menu items
 
-Read on 2026-12-25 from the code of build `1.130.60.1030`, not checked in-game. Each file cited has the same bytecode in build
-`1.130.87.1020`.
+Read on 2026-12-25 from the code of build `1.130.60.1030`. Each file cited has the same bytecode in build `1.130.87.1020`.
 
 - A menu item whose test fails is added disabled when its `TestResult` has a `tooltip`, and left out when it has none
   (`ChoiceMenu.add_aop` and `is_valid_aop`, `simulation/interactions/choices.py`).
@@ -42,3 +41,9 @@ Read on 2026-12-25 from the code of build `1.130.60.1030`, not checked in-game. 
 - The parameters of an `AffordanceObjectPair` reach the test of its item: `AffordanceObjectPair.test` passes them to
   `affordance.test`, and `Interaction.test` passes them on to `_test`. So each item of one interaction class can fail on its own.
   Read from the bytecode (`simulation/interactions/aop.pyc`, `simulation/interactions/base/interaction.pyc`).
+
+Confirmed in-game on 2026-12-25 in build `1.130.87.1020`, in the menu opened with Shift+Click:
+
+- An item that fails with a tooltip shows disabled, with that text as its tooltip, while the other items of the same interaction
+  class stay enabled.
+- A Sim swimming in a pool can be Shift+Clicked and shows its pie menu.
