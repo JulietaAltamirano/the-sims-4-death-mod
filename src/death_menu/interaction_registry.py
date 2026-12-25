@@ -1,7 +1,7 @@
 """Add the "Death..." menu to Sims once the game has loaded its tuning."""
 
 import traceback
-from typing import Any, Set
+from typing import Any, List, Set, Tuple
 
 import services
 import sims4.resources
@@ -10,6 +10,7 @@ from death_menu import death_catalog
 from death_menu import log
 from death_menu import menu_categories
 from death_menu import pack_modules
+from death_menu.death_catalog import DeathEntry
 
 
 # `object_sim`, the human Sims: pets and horses have their own tuning.
@@ -33,11 +34,32 @@ def _on_manager_loaded(manager: Any) -> None:
     try:
         _loaded_manager_types.add(manager.TYPE)
         if len(_loaded_manager_types) == _REQUIRED_MANAGER_COUNT:
-            # Here and not at import, because pack detection will filter the entries once the game has loaded its tuning.
-            death_catalog.load(pack_modules.load_entries())
+            # Here and not at import, because the entries are checked against the tuning the game has loaded.
+            death_catalog.load(_entries_with_loaded_interaction(pack_modules.load_entries()))
             _add_menu_to_sims()
     except Exception:
         log.log(traceback.format_exc())
+
+
+def _entries_with_loaded_interaction(entries: Tuple[DeathEntry, ...]) -> Tuple[DeathEntry, ...]:
+    """Keep the entries whose native interaction is loaded, logging each one that is dropped."""
+    manager_type = sims4.resources.Types.INTERACTION
+    loaded = services.get_instance_manager(manager_type).types
+    kept: List[DeathEntry] = []
+    for entry in entries:
+        # This runs before the catalog validates the entries, so a malformed one must not stop the others here either.
+        try:
+            key = sims4.resources.get_resource_key(entry.native_interaction_id, manager_type)
+            # A wrong id, or a death that a patch removed, would be offered in the menu and then do nothing.
+            if loaded.get(key) is None:
+                message = "Death {!r} dropped: its interaction ({}) is not loaded."
+                log.log(message.format(entry.death_id, entry.native_interaction_id))
+                continue
+        except Exception:
+            log.log("Death {!r} dropped: {}".format(getattr(entry, "death_id", entry), traceback.format_exc()))
+            continue
+        kept.append(entry)
+    return tuple(kept)
 
 
 def _add_menu_to_sims() -> None:

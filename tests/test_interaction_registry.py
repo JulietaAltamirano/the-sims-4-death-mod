@@ -1,3 +1,4 @@
+import dataclasses
 from types import SimpleNamespace
 from typing import Any, Callable, Dict, List
 from unittest.mock import Mock
@@ -10,6 +11,7 @@ from death_menu import death_catalog
 from death_menu import interaction_registry
 from death_menu import log
 from death_menu import menu_categories
+from death_menu import pack_modules
 from death_menu.pack_modules import base_game
 
 
@@ -42,7 +44,8 @@ def game(monkeypatch: pytest.MonkeyPatch) -> SimpleNamespace:
     sim_tuning = SimpleNamespace(_super_affordances=("existing",))
     interaction = object()
     objects = FakeManager(types.OBJECT, {interaction_registry.SIM_TUNING_ID: sim_tuning})
-    interactions = FakeManager(types.INTERACTION, {interaction_registry.INTERACTION_ID: interaction})
+    native = {entry.native_interaction_id: object() for entry in base_game.ENTRIES}
+    interactions = FakeManager(types.INTERACTION, {interaction_registry.INTERACTION_ID: interaction, **native})
     categories = FakeManager(types.PIE_MENU_CATEGORY, {category_id: object() for category_id in menu_categories.CATEGORY_IDS.values()})
     managers = {manager.TYPE: manager for manager in (objects, interactions, categories)}
     messages: List[str] = []
@@ -93,7 +96,9 @@ def test_menu_is_not_added_twice(game: SimpleNamespace) -> None:
 )
 def test_missing_tuning_is_logged_and_nothing_is_added(game: SimpleNamespace, manager_name: str, description: str) -> None:
     """When the Sim tuning, the interaction or the category is missing, the log names it and nothing is added."""
-    getattr(game, manager_name).types.clear()
+    manager = getattr(game, manager_name)
+    needed = {"objects": interaction_registry.SIM_TUNING_ID, "interactions": interaction_registry.INTERACTION_ID}
+    del manager.types[(manager.TYPE, needed[manager_name])]
 
     load_all(game)
 
@@ -153,3 +158,48 @@ def test_second_load_round_keeps_one_copy_of_each_death(game: SimpleNamespace, m
     load_all(game)
 
     assert death_catalog.active_entries() == base_game.ENTRIES
+
+
+def test_death_with_an_interaction_that_is_not_loaded_is_dropped_and_logged(
+    game: SimpleNamespace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """When one native interaction is not loaded, only its death is left out, the log names it and the menu is added."""
+    monkeypatch.setattr(death_catalog, "_active_catalog", ())
+    missing = base_game.ENTRIES[0]
+    del game.interactions.types[(game.interactions.TYPE, missing.native_interaction_id)]
+
+    load_all(game)
+
+    assert death_catalog.active_entries() == base_game.ENTRIES[1:]
+    assert repr(missing.death_id) in game.messages[0] and str(missing.native_interaction_id) in game.messages[0]
+    assert game.sim_tuning._super_affordances == ("existing", game.interaction)
+
+
+@pytest.mark.parametrize(
+    "malformed",
+    ["not an entry", dataclasses.replace(base_game.ENTRIES[0], death_id="bad", native_interaction_id=[])],
+    ids=["not_an_entry", "unhashable_interaction_id"],
+)
+def test_malformed_entry_does_not_stop_the_interaction_check(
+    game: SimpleNamespace, monkeypatch: pytest.MonkeyPatch, malformed: Any
+) -> None:
+    """When checking one entry raises, it is logged and dropped, and the other deaths and the menu are still added."""
+    monkeypatch.setattr(death_catalog, "_active_catalog", ())
+    monkeypatch.setattr(pack_modules, "load_entries", lambda: (malformed,) + base_game.ENTRIES)
+
+    load_all(game)
+
+    assert death_catalog.active_entries() == base_game.ENTRIES
+    assert "Traceback" in game.messages[0]
+    assert game.sim_tuning._super_affordances == ("existing", game.interaction)
+
+
+def test_menu_is_added_when_a_module_fails(game: SimpleNamespace, monkeypatch: pytest.MonkeyPatch) -> None:
+    """When one death module cannot be imported, the other deaths are loaded and the menu is added."""
+    monkeypatch.setattr(death_catalog, "_active_catalog", ())
+    monkeypatch.setattr(pack_modules, "MODULE_NAMES", ("missing_deaths", "base_game"))
+
+    load_all(game)
+
+    assert death_catalog.active_entries() == base_game.ENTRIES
+    assert game.sim_tuning._super_affordances == ("existing", game.interaction)
