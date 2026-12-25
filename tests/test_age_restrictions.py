@@ -3,10 +3,10 @@ import pytest
 from death_menu import age_restrictions
 from death_menu import death_catalog
 from death_menu import menu_categories
-from death_menu import pack_modules
+from death_menu.pack_modules import base_game
 
 
-FIRE = {entry.death_id: entry for entry in pack_modules.ENTRIES}["fire"]
+FIRE = {entry.death_id: entry for entry in base_game.ENTRIES}["fire"]
 FIRE_AGES = ("CHILD", "TEEN", "YOUNGADULT", "ADULT", "ELDER")
 NO_FIRE_AGES = ("BABY", "INFANT", "TODDLER")
 
@@ -41,7 +41,7 @@ def test_fire_is_dropped_for_the_youngest_ages(age_name: str) -> None:
 @pytest.mark.parametrize("age_name, death_ids", BASE_GAME_DEATHS_BY_AGE)
 def test_each_age_keeps_its_base_game_deaths(age_name: str, death_ids: tuple) -> None:
     """When the base game entries are filtered for an age, only the deaths that age can have are kept, in catalog order."""
-    kept = age_restrictions.entries_for_age(pack_modules.ENTRIES, age_name)
+    kept = age_restrictions.entries_for_age(base_game.ENTRIES, age_name)
 
     assert tuple(entry.death_id for entry in kept) == death_ids
 

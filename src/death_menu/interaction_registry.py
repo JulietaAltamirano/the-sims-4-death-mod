@@ -34,7 +34,7 @@ def _on_manager_loaded(manager: Any) -> None:
         _loaded_manager_types.add(manager.TYPE)
         if len(_loaded_manager_types) == _REQUIRED_MANAGER_COUNT:
             # Here and not at import, because pack detection will filter the entries once the game has loaded its tuning.
-            death_catalog.load(pack_modules.ENTRIES)
+            death_catalog.load(pack_modules.load_entries())
             _add_menu_to_sims()
     except Exception:
         log.log(traceback.format_exc())

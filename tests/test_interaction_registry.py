@@ -10,7 +10,7 @@ from death_menu import death_catalog
 from death_menu import interaction_registry
 from death_menu import log
 from death_menu import menu_categories
-from death_menu import pack_modules
+from death_menu.pack_modules import base_game
 
 
 # Class responsibility: Stand in for one of the game's tuning managers.
@@ -142,7 +142,7 @@ def test_catalog_is_loaded_before_the_menu_is_added(game: SimpleNamespace, monke
 
     load_all(game)
 
-    assert seen == [pack_modules.ENTRIES]
+    assert seen == [base_game.ENTRIES]
 
 
 def test_second_load_round_keeps_one_copy_of_each_death(game: SimpleNamespace, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -152,4 +152,4 @@ def test_second_load_round_keeps_one_copy_of_each_death(game: SimpleNamespace, m
     load_all(game)
     load_all(game)
 
-    assert death_catalog.active_entries() == pack_modules.ENTRIES
+    assert death_catalog.active_entries() == base_game.ENTRIES

@@ -5,7 +5,7 @@ import pytest
 
 from death_menu import log
 from death_menu import menu_categories
-from death_menu import pack_modules
+from death_menu.pack_modules import base_game
 from death_menu import pregnancy_restrictions
 from death_menu.death_catalog import DeathEntry
 
@@ -50,7 +50,7 @@ def test_only_unblocked_entries_are_kept_when_pregnancy_blocks() -> None:
 
 def test_no_base_game_death_is_left_when_pregnancy_blocks() -> None:
     """When pregnancy blocks deaths, none of the base game entries is kept."""
-    assert pregnancy_restrictions.entries_for_pregnancy(pack_modules.ENTRIES, True) == ()
+    assert pregnancy_restrictions.entries_for_pregnancy(base_game.ENTRIES, True) == ()
 
 
 @pytest.mark.parametrize("passes, blocks", ((True, False), (False, True)))
