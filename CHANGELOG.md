@@ -6,6 +6,7 @@
 
 - "Electrocution" option in Accidents, for teens and older.
 - "Drowning" option in Accidents, for children and older, disabled unless the Sim is swimming in a pool.
+- "Meteorite" option in Accidents, for teens and older, disabled unless the Sim is outdoors.
 - "Laughter", "Anger" and "Embarrassment" options in Emotional, for young adults and older.
 - "Hunger" option in Natural, for teens and older.
 - "Old age" and "Elder exhaustion" options in Natural, for elders only.

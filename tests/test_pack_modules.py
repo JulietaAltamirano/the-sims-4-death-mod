@@ -53,6 +53,17 @@ def test_drowning_entry_needs_a_pool() -> None:
     assert drowning.conditions == (death_catalog.SWIMMING_IN_POOL,)
 
 
+def test_meteorite_entry_needs_the_outdoors() -> None:
+    """When the entries are read, meteorite is an Accidents death running death_Meteorite for teens and older who are outdoors."""
+    meteorite = {entry.death_id: entry for entry in pack_modules.ENTRIES}["meteorite"]
+
+    assert meteorite.name_key_id == 0xA72AF23A
+    assert meteorite.category == menu_categories.ACCIDENTS
+    assert meteorite.native_interaction_id == 286935
+    assert meteorite.ages == {"TEEN", "YOUNGADULT", "ADULT", "ELDER"}
+    assert meteorite.conditions == (death_catalog.OUTDOORS,)
+
+
 def test_laughter_entry_matches_the_game_tuning() -> None:
     """When the entries are read, laughter is an Emotional death running death_Laughter for young adults and older."""
     laughter = {entry.death_id: entry for entry in pack_modules.ENTRIES}["laughter"]

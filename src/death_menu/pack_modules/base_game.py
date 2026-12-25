@@ -36,6 +36,16 @@ ENTRIES: Tuple[DeathEntry, ...] = (
         conditions=(death_catalog.SWIMMING_IN_POOL,),
     ),
     DeathEntry(
+        death_id="meteorite",
+        name_key_id=0xA72AF23A,  # DeathMenu_Death_Meteorite: "Meteorite"
+        category=menu_categories.ACCIDENTS,
+        native_interaction_id=286935,  # death_Meteorite
+        # From the `sim_info` test in the test_globals of death_Meteorite, in the tuning of build 1.130.87.1020.
+        ages=frozenset(("TEEN", "YOUNGADULT", "ADULT", "ELDER")),
+        # death_Meteorite requires the Sim to be outdoors.
+        conditions=(death_catalog.OUTDOORS,),
+    ),
+    DeathEntry(
         death_id="laughter",
         name_key_id=0x7E661E9A,  # DeathMenu_Death_Laughter: "Laughter"
         category=menu_categories.EMOTIONAL,
