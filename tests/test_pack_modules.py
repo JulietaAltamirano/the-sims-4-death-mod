@@ -1,8 +1,11 @@
+import importlib
 import json
+import re
 from pathlib import Path
 
 from death_menu import death_catalog
 from death_menu import menu_categories
+from death_menu import pack_modules
 from death_menu.pack_modules import base_game
 
 
@@ -12,6 +15,15 @@ STRINGS = Path(__file__).resolve().parents[1] / "package" / "strings" / "en-us.j
 def test_no_entry_is_dropped_from_the_catalog() -> None:
     """When the catalog is built from the listed entries, none of them is dropped."""
     assert death_catalog.build_catalog(base_game.ENTRIES) == base_game.ENTRIES
+
+
+def test_required_packs_are_tuples_of_pack_names() -> None:
+    """When the entries of every listed module are read, each required_packs is a tuple of pack names such as EP05."""
+    for module_name in pack_modules.MODULE_NAMES:
+        for entry in importlib.import_module("death_menu.pack_modules." + module_name).ENTRIES:
+            # ("EP05") without its comma is a string, which would be read as four packs that do not exist.
+            assert isinstance(entry.required_packs, tuple), entry.death_id
+            assert all(re.fullmatch(r"(EP|GP|SP|FP)\d{2}", name) for name in entry.required_packs), entry.death_id
 
 
 def test_every_name_key_has_an_english_text() -> None:
