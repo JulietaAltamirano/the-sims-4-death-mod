@@ -32,6 +32,7 @@ class DeathEntry:
     category: str
     native_interaction_id: int
     ages: FrozenSet[str]
+    # Every one of them is needed, unlike the game's own `required_packs`, which is satisfied by any of them.
     required_packs: Tuple[str, ...] = ()
     # An exclusion list, so that an occult added by a patch is not blocked by mistake.
     excluded_occults: FrozenSet[str] = frozenset()
