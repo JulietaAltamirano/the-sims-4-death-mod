@@ -85,6 +85,35 @@ def test_invalid_entry_is_dropped_and_logged(messages: List[str], changes: Any, 
     assert len(messages) == 1 and reason in messages[0] and repr(invalid.death_id) in messages[0]
 
 
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"ages": ["ADULT"]},
+        {"category": []},
+        {"name_key_id": []},
+        {"excluded_occults": None},
+        {"conditions": None},
+    ],
+    ids=["ages_as_list", "unhashable_category", "unhashable_name_key", "no_occult_set", "no_condition_tuple"],
+)
+def test_entry_with_a_value_of_the_wrong_type_is_dropped_and_logged(messages: List[str], changes: Any) -> None:
+    """When the checks of an entry raise, only that entry is dropped and the error is logged with its id."""
+    first = make_entry(death_id="first", name_key_id=0x1)
+    malformed = make_entry(**dict({"death_id": "bad", "name_key_id": 0x2}, **changes))
+    last = make_entry(death_id="last", name_key_id=0x3)
+
+    assert death_catalog.build_catalog([first, malformed, last]) == (first, last)
+    assert len(messages) == 1 and "'bad'" in messages[0] and "TypeError" in messages[0]
+
+
+def test_item_that_is_not_an_entry_is_dropped_and_logged(messages: List[str]) -> None:
+    """When an item has none of the fields of an entry, it is dropped and logged, and the entries are kept."""
+    entry = make_entry()
+
+    assert death_catalog.build_catalog(["not an entry", entry]) == (entry,)
+    assert len(messages) == 1 and "'not an entry'" in messages[0] and "AttributeError" in messages[0]
+
+
 def test_condition_is_accepted_once_registered(monkeypatch: pytest.MonkeyPatch, messages: List[str]) -> None:
     """When a condition id is registered, an entry that names it is kept."""
     monkeypatch.setattr(death_catalog, "KNOWN_CONDITIONS", frozenset({"on_active_lot"}))
