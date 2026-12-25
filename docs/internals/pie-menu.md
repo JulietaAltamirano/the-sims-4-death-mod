@@ -28,3 +28,22 @@ Confirmed in-game on 2026-12-15 in build `1.130.84.1020`, in the menu opened wit
   the target, which calls each affordance's `potential_interactions(target, context, ...)`
   (`simulation/server_commands/interaction_commands.py`, `simulation/objects/script_object.py`). Items are therefore computed
   again every time the menu opens, from the target's current state.
+
+## Disabled menu items
+
+Read on 2026-12-25 from the code of build `1.130.60.1030`. Each file cited has the same bytecode in build `1.130.87.1020`.
+
+- A menu item whose test fails is added disabled when its `TestResult` has a `tooltip`, and left out when it has none
+  (`ChoiceMenu.add_aop` and `is_valid_aop`, `simulation/interactions/choices.py`).
+- The tooltip is a callable. The server passes it to `affordance.create_localized_string(tooltip, context=..., target=...,
+  **interaction_parameters)`, which calls it with the interaction's tokens, and sends the result as the item's `disabled_text`
+  (`simulation/server_commands/interaction_commands.py`, `simulation/objects/base_interactions.py`).
+- The parameters of an `AffordanceObjectPair` reach the test of its item: `AffordanceObjectPair.test` passes them to
+  `affordance.test`, and `Interaction.test` passes them on to `_test`. So each item of one interaction class can fail on its own.
+  Read from the bytecode (`simulation/interactions/aop.pyc`, `simulation/interactions/base/interaction.pyc`).
+
+Confirmed in-game on 2026-12-25 in build `1.130.87.1020`, in the menu opened with Shift+Click:
+
+- An item that fails with a tooltip shows disabled, with that text as its tooltip, while the other items of the same interaction
+  class stay enabled.
+- A Sim swimming in a pool can be Shift+Clicked and shows its pie menu.

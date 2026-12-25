@@ -14,21 +14,28 @@ standard library version. It is not mocked because pytest uses the standard
 library version; if the mod needs it, wrap it in a mod-owned module and mock
 that instead.
 """
+import importlib
 import importlib.abc
 import importlib.machinery
 import sys
 from pathlib import Path
 from types import ModuleType
-from typing import Optional, Sequence
-from unittest.mock import MagicMock
+from typing import Iterator, List, Optional, Sequence
+from unittest.mock import MagicMock, Mock
+
+import pytest
+
+from interaction_fakes import FakeFlexMethod, FakeImmediateSuperInteraction
 
 # CI does not put the repository root on the path, where the build-time package lives.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+INTERACTION_MODULE_NAME = "death_menu.death_interaction"
 GAME_PACKAGES = {
     "sims4",
     "services",
     "interactions",
+    "routing",
     "sims",
     "objects",
     "event_testing",
@@ -75,3 +82,34 @@ class _GameStubFinder(importlib.abc.MetaPathFinder):
 
 
 sys.meta_path.insert(0, _GameStubFinder())
+
+
+@pytest.fixture
+def death_interaction(monkeypatch: pytest.MonkeyPatch) -> Iterator[ModuleType]:
+    """Import the module under test with a fake base class and flexmethod, and mocks for TestResult and the pairs."""
+    # Imported here because these need the finder above.
+    import sims4.utils
+    from death_menu import death_manager
+
+    # Subclassing a mock yields a mock, and so does decorating with one, so both must be real before the import.
+    base_module = importlib.import_module("interactions.base.immediate_interaction")
+    monkeypatch.setattr(base_module, "ImmediateSuperInteraction", FakeImmediateSuperInteraction)
+    monkeypatch.setattr(sims4.utils, "flexmethod", FakeFlexMethod)
+    sys.modules.pop(INTERACTION_MODULE_NAME, None)
+    module = importlib.import_module(INTERACTION_MODULE_NAME)
+    monkeypatch.setattr(module, "TestResult", Mock(name="TestResult"))
+    monkeypatch.setattr(module, "AffordanceObjectPair", Mock(name="AffordanceObjectPair"))
+    # The default mock would report a death interaction, so every Sim would look like it is dying.
+    monkeypatch.setattr(death_manager, "get_death_interaction", Mock(return_value=None))
+    yield module
+    sys.modules.pop(INTERACTION_MODULE_NAME, None)
+
+
+@pytest.fixture
+def messages(monkeypatch: pytest.MonkeyPatch) -> List[str]:
+    """Capture the log messages instead of writing them to a file."""
+    from death_menu import log
+
+    written: List[str] = []
+    monkeypatch.setattr(log, "log", written.append)
+    return written

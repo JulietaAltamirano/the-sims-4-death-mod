@@ -124,6 +124,7 @@ Confirmed in-game on 2026-12-25 in build `1.130.87.1020`:
   `death_ElderExhaustion`, pushed on a Sim from a pie menu option without their natural trigger, each run the whole death: the
   Grim Reaper arrives, the Sim becomes a ghost, and a gravestone or urn is created. The family tree shows the cause, also after
   saving and reloading.
+- The same holds for `death_Drown`, pushed on a Sim swimming in a pool, and `death_Meteorite`, pushed on a Sim outdoors.
 
 Pushing them on a Sim, read from the same tuning:
 

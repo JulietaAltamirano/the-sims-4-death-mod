@@ -10,10 +10,10 @@ FIRE = {entry.death_id: entry for entry in pack_modules.ENTRIES}["fire"]
 FIRE_AGES = ("CHILD", "TEEN", "YOUNGADULT", "ADULT", "ELDER")
 NO_FIRE_AGES = ("BABY", "INFANT", "TODDLER")
 
-TEEN_DEATHS = ("fire", "electrocution", "hunger")
-ADULT_DEATHS = ("fire", "electrocution", "laughter", "anger", "embarrassment", "hunger")
+TEEN_DEATHS = ("fire", "electrocution", "drowning", "meteorite", "hunger")
+ADULT_DEATHS = ("fire", "electrocution", "drowning", "meteorite", "laughter", "anger", "embarrassment", "hunger")
 BASE_GAME_DEATHS_BY_AGE = (
-    ("CHILD", ("fire",)),
+    ("CHILD", ("fire", "drowning")),
     ("TEEN", TEEN_DEATHS),
     ("YOUNGADULT", ADULT_DEATHS),
     ("ADULT", ADULT_DEATHS),
