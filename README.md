@@ -36,6 +36,7 @@ Its texts are in English only for now, so with the game in another language the 
 | --- | --- | --- |
 | Accidents | Fire | Child to elder |
 | Accidents | Electrocution | Teen to elder |
+| Accidents | Drowning | Child to elder |
 | Emotional | Laughter | Young adult to elder |
 | Emotional | Anger | Young adult to elder |
 | Emotional | Embarrassment | Young adult to elder |
@@ -44,6 +45,8 @@ Its texts are in English only for now, so with the game in another language the 
 | Natural | Elder exhaustion | Elder |
 
 Picking a death kills the Sim without asking for confirmation. Save before using it if you want to keep the Sim.
+
+Drowning is shown disabled, with "Must be swimming in a pool.", until the Sim swims in a pool.
 
 The menu only offers the deaths the Sim's age allows, as the game's own tuning for each death sets them. Old age and elder
 exhaustion are the exception: the tuning allows them from teen on, but the mod offers them to elders only. Babies, infants and

@@ -42,6 +42,17 @@ def test_electrocution_entry_matches_the_game_tuning() -> None:
     assert electrocution.ages == {"TEEN", "YOUNGADULT", "ADULT", "ELDER"}
 
 
+def test_drowning_entry_needs_a_pool() -> None:
+    """When the entries are read, drowning is an Accidents death running death_Drown for children and older swimming in a pool."""
+    drowning = {entry.death_id: entry for entry in pack_modules.ENTRIES}["drowning"]
+
+    assert drowning.name_key_id == 0xB326A768
+    assert drowning.category == menu_categories.ACCIDENTS
+    assert drowning.native_interaction_id == 103463
+    assert drowning.ages == {"CHILD", "TEEN", "YOUNGADULT", "ADULT", "ELDER"}
+    assert drowning.conditions == (death_catalog.SWIMMING_IN_POOL,)
+
+
 def test_laughter_entry_matches_the_game_tuning() -> None:
     """When the entries are read, laughter is an Emotional death running death_Laughter for young adults and older."""
     laughter = {entry.death_id: entry for entry in pack_modules.ENTRIES}["laughter"]

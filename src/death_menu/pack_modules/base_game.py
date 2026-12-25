@@ -2,6 +2,7 @@
 
 from typing import Tuple
 
+from death_menu import death_catalog
 from death_menu import menu_categories
 from death_menu.death_catalog import DeathEntry
 
@@ -23,6 +24,16 @@ ENTRIES: Tuple[DeathEntry, ...] = (
         native_interaction_id=8650,  # death_Electrocution
         # From the `sim_info` test in the test_globals of death_Electrocution, in the tuning of build 1.130.87.1020.
         ages=frozenset(("TEEN", "YOUNGADULT", "ADULT", "ELDER")),
+    ),
+    DeathEntry(
+        death_id="drowning",
+        name_key_id=0xB326A768,  # DeathMenu_Death_Drowning: "Drowning"
+        category=menu_categories.ACCIDENTS,
+        native_interaction_id=103463,  # death_Drown
+        # From the `sim_info` test in the test_globals of death_Drown, in the tuning of build 1.130.87.1020.
+        ages=frozenset(("CHILD", "TEEN", "YOUNGADULT", "ADULT", "ELDER")),
+        # death_Drown requires the Sim to be swimming in a pool.
+        conditions=(death_catalog.SWIMMING_IN_POOL,),
     ),
     DeathEntry(
         death_id="laughter",
