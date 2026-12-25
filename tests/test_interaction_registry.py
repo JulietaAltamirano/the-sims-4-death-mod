@@ -5,6 +5,7 @@ from unittest.mock import Mock
 
 import pytest
 import services
+import sims4.common
 import sims4.resources
 
 from death_menu import death_catalog
@@ -203,3 +204,17 @@ def test_menu_is_added_when_a_module_fails(game: SimpleNamespace, monkeypatch: p
 
     assert death_catalog.active_entries() == base_game.ENTRIES
     assert game.sim_tuning._super_affordances == ("existing", game.interaction)
+
+
+def test_death_of_a_missing_pack_is_not_in_the_catalog(game: SimpleNamespace, monkeypatch: pytest.MonkeyPatch) -> None:
+    """When a pack is not available, its death is not in the catalog although its interaction is loaded, and the rest are."""
+    monkeypatch.setattr(death_catalog, "_active_catalog", ())
+    monkeypatch.setattr(sims4.common, "Pack", SimpleNamespace(name_to_value={"EP05": 5}))
+    monkeypatch.setattr(sims4.common, "is_available_pack", Mock(return_value=False))
+    pack_death = dataclasses.replace(base_game.ENTRIES[0], death_id="pack_death", name_key_id=1, required_packs=("EP05",))
+    monkeypatch.setattr(pack_modules, "load_entries", lambda: (pack_death,) + base_game.ENTRIES)
+
+    load_all(game)
+
+    assert death_catalog.active_entries() == base_game.ENTRIES
+    assert "'pack_death' (missing EP05)" in game.messages[0]

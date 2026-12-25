@@ -3,6 +3,9 @@
 A mod for The Sims 4 that adds a "Death..." menu to Sims, to choose how they die.
 It is in early development: it offers some of the base game deaths.
 
+It works with the base game alone and with any expansion, game and stuff packs. A death that needs packs is offered only when all of
+them are available, and adding, removing or turning off a pack is picked up when the game restarts, with nothing to configure.
+
 ## Build
 
 Building requires Python 3.7.x because the game cannot load bytecode compiled with other versions.

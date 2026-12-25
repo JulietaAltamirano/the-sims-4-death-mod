@@ -9,6 +9,7 @@ import sims4.resources
 from death_menu import death_catalog
 from death_menu import log
 from death_menu import menu_categories
+from death_menu import pack_detection
 from death_menu import pack_modules
 from death_menu.death_catalog import DeathEntry
 
@@ -34,8 +35,9 @@ def _on_manager_loaded(manager: Any) -> None:
     try:
         _loaded_manager_types.add(manager.TYPE)
         if len(_loaded_manager_types) == _REQUIRED_MANAGER_COUNT:
-            # Here and not at import, because the entries are checked against the tuning the game has loaded.
-            death_catalog.load(_entries_with_loaded_interaction(pack_modules.load_entries()))
+            # Here and not at import, because the entries are checked against the packs and the tuning the game has loaded.
+            entries = pack_detection.entries_for_packs(pack_modules.load_entries())
+            death_catalog.load(_entries_with_loaded_interaction(entries))
             _add_menu_to_sims()
     except Exception:
         log.log(traceback.format_exc())
