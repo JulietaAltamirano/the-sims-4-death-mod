@@ -2,6 +2,14 @@
 
 ## 0.6.0 - Unreleased
 
+### Added
+
+- Deaths that need packs are only offered when all of those packs are available, checked each time the game starts.
+
+### Changed
+
+- An error in one group of deaths or in one death is logged, and the other deaths are still offered.
+
 ## 0.5.0 - 2026-12-25
 
 ### Added
