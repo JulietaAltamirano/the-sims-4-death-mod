@@ -5,7 +5,9 @@ from unittest.mock import Mock
 
 import pytest
 
+from death_menu import death_catalog
 from death_menu import death_manager
+from death_menu import localization
 from interaction_fakes import PIE_MENU, make_context, make_entry, make_interaction, make_sim, run_to_end
 
 
@@ -112,3 +114,49 @@ def test_logging_failure_does_not_stop_the_interaction(death_interaction: Module
 
     assert result == "base run result"
     assert "AttributeError" in messages[0]
+
+
+def test_unmet_condition_disables_the_option_with_its_tooltip(
+    death_interaction: ModuleType, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """When the entry's condition does not hold, the option fails with a tooltip that builds the text of that condition."""
+    sim = make_sim()
+    entry = make_entry(conditions=(death_catalog.OUTDOORS,))
+    unmet_tooltip_key = Mock(return_value=0x1234)
+    monkeypatch.setattr(death_interaction.death_conditions, "unmet_tooltip_key", unmet_tooltip_key)
+    monkeypatch.setattr(localization, "localized_string", lambda key: "localized {:#x}".format(key))
+
+    result = death_interaction.DeathMenuInteraction._test(sim, make_context(sim), entry=entry)
+
+    assert result is death_interaction.TestResult.return_value
+    arguments, keyword_arguments = death_interaction.TestResult.call_args
+    assert arguments[0] is False
+    assert keyword_arguments["tooltip"]("actor", target="target") == "localized 0x1234"
+    unmet_tooltip_key.assert_called_once_with(sim, entry.conditions)
+
+
+@pytest.mark.parametrize("conditions", [(), (death_catalog.OUTDOORS,)], ids=["no_condition", "met_condition"])
+def test_option_with_nothing_unmet_runs_the_base_tests(
+    death_interaction: ModuleType, monkeypatch: pytest.MonkeyPatch, conditions: tuple
+) -> None:
+    """When the entry needs no condition, or its condition holds, the game's own tests run and their result is returned."""
+    sim = make_sim()
+    monkeypatch.setattr(death_interaction.death_conditions, "unmet_tooltip_key", Mock(return_value=None))
+
+    result = death_interaction.DeathMenuInteraction._test(sim, make_context(sim), entry=make_entry(conditions=conditions))
+
+    assert result == "base test result ['entry']"
+
+
+def test_hidden_menu_is_not_shown_disabled_by_a_condition(
+    death_interaction: ModuleType, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """When the Sim is dead and the entry's condition does not hold, it fails without a tooltip and no condition is checked."""
+    sim = make_sim(is_dead=True)
+    unmet_tooltip_key = Mock(return_value=0x1234)
+    monkeypatch.setattr(death_interaction.death_conditions, "unmet_tooltip_key", unmet_tooltip_key)
+
+    death_interaction.DeathMenuInteraction._test(sim, make_context(sim), entry=make_entry(conditions=(death_catalog.OUTDOORS,)))
+
+    assert "tooltip" not in death_interaction.TestResult.call_args[1]
+    unmet_tooltip_key.assert_not_called()

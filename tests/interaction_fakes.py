@@ -58,10 +58,12 @@ def run_to_end(generator: Generator[Any, Any, Any]) -> Any:
         return stop.value
 
 
-def make_entry(death_id: str = "fire", native_interaction_id: int = 123, ages: Any = ("ADULT",)) -> death_catalog.DeathEntry:
-    """Build a catalog entry for an Accidents death that allows the given ages."""
+def make_entry(
+    death_id: str = "fire", native_interaction_id: int = 123, ages: Any = ("ADULT",), conditions: Any = ()
+) -> death_catalog.DeathEntry:
+    """Build a catalog entry for an Accidents death that allows the given ages and needs the given conditions."""
     return death_catalog.DeathEntry(
-        death_id, 0x1, menu_categories.ACCIDENTS, native_interaction_id, frozenset(ages)
+        death_id, 0x1, menu_categories.ACCIDENTS, native_interaction_id, frozenset(ages), conditions=conditions
     )
 
 

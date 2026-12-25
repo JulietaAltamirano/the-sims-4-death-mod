@@ -13,6 +13,7 @@ from singletons import DEFAULT
 
 from death_menu import age_restrictions
 from death_menu import death_catalog
+from death_menu import death_conditions
 from death_menu import death_manager
 from death_menu import localization
 from death_menu import log
@@ -34,7 +35,7 @@ class DeathMenuInteraction(ImmediateSuperInteraction):
         age_name = _age_name(target)
         if age_name is None:
             return
-        # Leaving an entry out, instead of failing it in _test, needs no parameters there and hides "Death..." when none is left.
+        # An entry that age or pregnancy rule out is left out, not failed in _test, so "Death..." disappears when none is left.
         entries = age_restrictions.entries_for_age(death_catalog.active_entries(), age_name)
         pregnancy_blocks = pregnancy_restrictions.pregnancy_blocks_death(target.sim_info)
         for entry in pregnancy_restrictions.entries_for_pregnancy(entries, pregnancy_blocks):
@@ -57,10 +58,16 @@ class DeathMenuInteraction(ImmediateSuperInteraction):
 
     @classmethod
     def _test(cls, target: Any, context: Any, **kwargs: Any) -> TestResult:
-        """Hide the death unless the menu is offered, then run the game's own tests."""
+        """Hide the death unless the menu is offered, disable it if a condition is unmet, then run the game's own tests."""
         if not _is_offered(target, context):
             # A failure without a tooltip hides the option instead of showing it disabled.
             return TestResult(False, "The Death menu is not offered here.")
+        # The game passes the parameters of the item, so only the death that needs the condition is disabled.
+        entry = kwargs.get("entry")
+        if entry is not None:
+            tooltip_key = death_conditions.unmet_tooltip_key(target, entry.conditions)
+            if tooltip_key is not None:
+                return _disabled_result(tooltip_key)
         return super()._test(target, context, **kwargs)
 
     def _run_interaction_gen(self, timeline: Any) -> Generator[Any, Any, Any]:
@@ -71,6 +78,12 @@ class DeathMenuInteraction(ImmediateSuperInteraction):
             log.log(traceback.format_exc())
         result = yield from super()._run_interaction_gen(timeline)
         return result
+
+
+def _disabled_result(tooltip_key: int) -> TestResult:
+    """Build a failure that shows the option disabled, with the text of the key as its tooltip."""
+    # The game calls the tooltip with the tokens of the interaction, which these texts do not use.
+    return TestResult(False, "A condition of this death is not met.", tooltip=lambda *_, **__: localization.localized_string(tooltip_key))
 
 
 def _age_name(target: Any) -> Optional[str]:
