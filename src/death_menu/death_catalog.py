@@ -1,5 +1,6 @@
 """The deaths the mod can offer, described as data that does not depend on the game."""
 
+import traceback
 from dataclasses import dataclass
 from typing import FrozenSet, Iterable, List, Optional, Set, Tuple
 
@@ -45,10 +46,14 @@ def build_catalog(entries: Iterable[DeathEntry]) -> Tuple[DeathEntry, ...]:
     used_ids: Set[str] = set()
     used_name_keys: Set[int] = set()
     for entry in entries:
-        reason = _invalid_reason(entry, used_ids, used_name_keys)
+        # A bad entry must not take the whole menu down, and the player cannot read the game's own errors.
+        try:
+            reason = _invalid_reason(entry, used_ids, used_name_keys)
+        except Exception:
+            # A value of the wrong type makes the checks raise, and the entry may not even have an id to name it by.
+            reason = traceback.format_exc()
         if reason is not None:
-            # A bad entry must not take the whole menu down, and the player cannot read the game's own errors.
-            log.log("Death {!r} dropped from the catalog: {}".format(entry.death_id, reason))
+            log.log("Death {!r} dropped from the catalog: {}".format(getattr(entry, "death_id", entry), reason))
             continue
         used_ids.add(entry.death_id)
         used_name_keys.add(entry.name_key_id)

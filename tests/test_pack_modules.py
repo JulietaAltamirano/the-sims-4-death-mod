@@ -3,7 +3,7 @@ from pathlib import Path
 
 from death_menu import death_catalog
 from death_menu import menu_categories
-from death_menu import pack_modules
+from death_menu.pack_modules import base_game
 
 
 STRINGS = Path(__file__).resolve().parents[1] / "package" / "strings" / "en-us.json"
@@ -11,20 +11,20 @@ STRINGS = Path(__file__).resolve().parents[1] / "package" / "strings" / "en-us.j
 
 def test_no_entry_is_dropped_from_the_catalog() -> None:
     """When the catalog is built from the listed entries, none of them is dropped."""
-    assert death_catalog.build_catalog(pack_modules.ENTRIES) == pack_modules.ENTRIES
+    assert death_catalog.build_catalog(base_game.ENTRIES) == base_game.ENTRIES
 
 
 def test_every_name_key_has_an_english_text() -> None:
     """When the string table is read, each entry's name key has a non-empty English text."""
     texts = {int(key, 0): text for key, text in json.loads(STRINGS.read_text(encoding="utf-8")).items()}
 
-    for entry in pack_modules.ENTRIES:
+    for entry in base_game.ENTRIES:
         assert texts[entry.name_key_id].strip()
 
 
 def test_fire_entry_matches_the_game_tuning() -> None:
     """When the entries are read, fire is an Accidents death running death_Fire for the five ages the tuning allows."""
-    fire = {entry.death_id: entry for entry in pack_modules.ENTRIES}["fire"]
+    fire = {entry.death_id: entry for entry in base_game.ENTRIES}["fire"]
 
     assert fire.name_key_id == 0xA089CDF2
     assert fire.category == menu_categories.ACCIDENTS
@@ -34,7 +34,7 @@ def test_fire_entry_matches_the_game_tuning() -> None:
 
 def test_electrocution_entry_matches_the_game_tuning() -> None:
     """When the entries are read, electrocution is an Accidents death running death_Electrocution for teens and older."""
-    electrocution = {entry.death_id: entry for entry in pack_modules.ENTRIES}["electrocution"]
+    electrocution = {entry.death_id: entry for entry in base_game.ENTRIES}["electrocution"]
 
     assert electrocution.name_key_id == 0x4568B340
     assert electrocution.category == menu_categories.ACCIDENTS
@@ -44,7 +44,7 @@ def test_electrocution_entry_matches_the_game_tuning() -> None:
 
 def test_drowning_entry_needs_a_pool() -> None:
     """When the entries are read, drowning is an Accidents death running death_Drown for children and older swimming in a pool."""
-    drowning = {entry.death_id: entry for entry in pack_modules.ENTRIES}["drowning"]
+    drowning = {entry.death_id: entry for entry in base_game.ENTRIES}["drowning"]
 
     assert drowning.name_key_id == 0xB326A768
     assert drowning.category == menu_categories.ACCIDENTS
@@ -55,7 +55,7 @@ def test_drowning_entry_needs_a_pool() -> None:
 
 def test_meteorite_entry_needs_the_outdoors() -> None:
     """When the entries are read, meteorite is an Accidents death running death_Meteorite for teens and older who are outdoors."""
-    meteorite = {entry.death_id: entry for entry in pack_modules.ENTRIES}["meteorite"]
+    meteorite = {entry.death_id: entry for entry in base_game.ENTRIES}["meteorite"]
 
     assert meteorite.name_key_id == 0xA72AF23A
     assert meteorite.category == menu_categories.ACCIDENTS
@@ -66,7 +66,7 @@ def test_meteorite_entry_needs_the_outdoors() -> None:
 
 def test_laughter_entry_matches_the_game_tuning() -> None:
     """When the entries are read, laughter is an Emotional death running death_Laughter for young adults and older."""
-    laughter = {entry.death_id: entry for entry in pack_modules.ENTRIES}["laughter"]
+    laughter = {entry.death_id: entry for entry in base_game.ENTRIES}["laughter"]
 
     assert laughter.name_key_id == 0x7E661E9A
     assert laughter.category == menu_categories.EMOTIONAL
@@ -76,7 +76,7 @@ def test_laughter_entry_matches_the_game_tuning() -> None:
 
 def test_anger_entry_matches_the_game_tuning() -> None:
     """When the entries are read, anger is an Emotional death running death_Anger for young adults and older."""
-    anger = {entry.death_id: entry for entry in pack_modules.ENTRIES}["anger"]
+    anger = {entry.death_id: entry for entry in base_game.ENTRIES}["anger"]
 
     assert anger.name_key_id == 0x49D8DE5B
     assert anger.category == menu_categories.EMOTIONAL
@@ -86,7 +86,7 @@ def test_anger_entry_matches_the_game_tuning() -> None:
 
 def test_embarrassment_entry_matches_the_game_tuning() -> None:
     """When the entries are read, embarrassment is an Emotional death running death_Embarrassment for young adults and older."""
-    embarrassment = {entry.death_id: entry for entry in pack_modules.ENTRIES}["embarrassment"]
+    embarrassment = {entry.death_id: entry for entry in base_game.ENTRIES}["embarrassment"]
 
     assert embarrassment.name_key_id == 0x3C717486
     assert embarrassment.category == menu_categories.EMOTIONAL
@@ -96,7 +96,7 @@ def test_embarrassment_entry_matches_the_game_tuning() -> None:
 
 def test_hunger_entry_matches_the_game_tuning() -> None:
     """When the entries are read, hunger is a Natural death running death_Hunger for teens and older."""
-    hunger = {entry.death_id: entry for entry in pack_modules.ENTRIES}["hunger"]
+    hunger = {entry.death_id: entry for entry in base_game.ENTRIES}["hunger"]
 
     assert hunger.name_key_id == 0x550F8E53
     assert hunger.category == menu_categories.NATURAL
@@ -106,7 +106,7 @@ def test_hunger_entry_matches_the_game_tuning() -> None:
 
 def test_old_age_entry_is_offered_to_elders_only() -> None:
     """When the entries are read, old age is a Natural death running death_OldAge for elders only."""
-    old_age = {entry.death_id: entry for entry in pack_modules.ENTRIES}["old_age"]
+    old_age = {entry.death_id: entry for entry in base_game.ENTRIES}["old_age"]
 
     assert old_age.name_key_id == 0x23E184A2
     assert old_age.category == menu_categories.NATURAL
@@ -116,7 +116,7 @@ def test_old_age_entry_is_offered_to_elders_only() -> None:
 
 def test_elder_exhaustion_entry_is_offered_to_elders_only() -> None:
     """When the entries are read, elder exhaustion is a Natural death running death_ElderExhaustion for elders only."""
-    elder_exhaustion = {entry.death_id: entry for entry in pack_modules.ENTRIES}["elder_exhaustion"]
+    elder_exhaustion = {entry.death_id: entry for entry in base_game.ENTRIES}["elder_exhaustion"]
 
     assert elder_exhaustion.name_key_id == 0x9EB7C44A
     assert elder_exhaustion.category == menu_categories.NATURAL
@@ -126,14 +126,14 @@ def test_elder_exhaustion_entry_is_offered_to_elders_only() -> None:
 
 def test_every_base_game_death_is_blocked_by_pregnancy() -> None:
     """When the entries are read, pregnancy blocks every base game death."""
-    assert all(entry.blocked_by_pregnancy for entry in pack_modules.ENTRIES)
+    assert all(entry.blocked_by_pregnancy for entry in base_game.ENTRIES)
 
 
 def test_cowplant_is_not_in_the_catalog() -> None:
     """When the entries are read, none runs death_Cowplant, which the menu cannot give its target."""
-    assert 13298 not in {entry.native_interaction_id for entry in pack_modules.ENTRIES}
+    assert 13298 not in {entry.native_interaction_id for entry in base_game.ENTRIES}
 
 
 def test_no_base_game_death_is_supernatural() -> None:
     """When the entries are read, none is in Supernatural, so the menu does not show that category."""
-    assert menu_categories.SUPERNATURAL not in {entry.category for entry in pack_modules.ENTRIES}
+    assert menu_categories.SUPERNATURAL not in {entry.category for entry in base_game.ENTRIES}
