@@ -34,16 +34,16 @@ Its texts are in English only for now, so with the game in another language the 
 
 | Category | Death | Ages |
 | --- | --- | --- |
-| Accidents | Fire | Child to elder |
-| Accidents | Electrocution | Teen to elder |
 | Accidents | Drowning | Child to elder |
+| Accidents | Electrocution | Teen to elder |
+| Accidents | Fire | Child to elder |
 | Accidents | Meteorite | Teen to elder |
-| Emotional | Laughter | Young adult to elder |
 | Emotional | Anger | Young adult to elder |
 | Emotional | Embarrassment | Young adult to elder |
+| Emotional | Laughter | Young adult to elder |
+| Natural | Elder exhaustion | Elder |
 | Natural | Hunger | Teen to elder |
 | Natural | Old age | Elder |
-| Natural | Elder exhaustion | Elder |
 
 Picking a death kills the Sim without asking for confirmation. Save before using it if you want to keep the Sim.
 
