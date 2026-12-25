@@ -16,6 +16,8 @@ Confirmed in-game on 2026-12-15 in build `1.130.84.1020`, in the menu opened wit
 
 - A category with a `_parent` shows as a submenu inside its parent. Three levels (category, subcategory, option) render.
 - A category with no menu item is not shown.
+- Options of one category show in alphabetical order of their names, clockwise from the top, not in the order that
+  `potential_interactions` yields them. Confirmed on 2026-12-25 in build `1.130.87.1020`, with the game in English.
 - With `_collapsible = False`, a category that holds a single option still shows as a submenu.
 - A higher `_display_priority` is shown first, clockwise from the top of the pie menu.
 - `get_pie_menu_category` must return the loaded category tuning, not its id.
