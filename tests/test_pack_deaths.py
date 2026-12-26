@@ -17,6 +17,7 @@ PACK_DEATHS = (
     ("killer_rabbit", 0x7410FB43, menu_categories.COTTAGE_LIVING, 259990, TEEN_AND_OLDER, ("EP11",)),
     ("mold", 0x512BBCAA, menu_categories.FOR_RENT, 343783, TEEN_AND_OLDER, ("EP15",)),
     ("steam", 0x91C75E6E, menu_categories.SPA_DAY, 119504, CHILD_AND_OLDER, ("GP02",)),
+    ("poison", 0xC891A7FE, menu_categories.JUNGLE_ADVENTURE, 176190, TEEN_AND_OLDER, ("GP06",)),
 )
 
 

@@ -17,7 +17,8 @@ SNOWY_ESCAPE = "snowy_escape"
 COTTAGE_LIVING = "cottage_living"
 FOR_RENT = "for_rent"
 SPA_DAY = "spa_day"
-PACK_CATEGORIES: Tuple[str, ...] = (SEASONS, ECO_LIFESTYLE, SNOWY_ESCAPE, COTTAGE_LIVING, FOR_RENT, SPA_DAY)
+JUNGLE_ADVENTURE = "jungle_adventure"
+PACK_CATEGORIES: Tuple[str, ...] = (SEASONS, ECO_LIFESTYLE, SNOWY_ESCAPE, COTTAGE_LIVING, FOR_RENT, SPA_DAY, JUNGLE_ADVENTURE)
 
 # FNV-1 64 of the lowercase tuning name with the high bit set, as for the other ids of the mod.
 CATEGORY_IDS: Dict[str, int] = {
@@ -33,4 +34,5 @@ CATEGORY_IDS: Dict[str, int] = {
     COTTAGE_LIVING: 0xCAD8C94D49E819D5,  # ts4m_DeathMenu_Category_CottageLiving
     FOR_RENT: 0xCE9189F718B16391,  # ts4m_DeathMenu_Category_ForRent
     SPA_DAY: 0xCD88AED462552E2F,  # ts4m_DeathMenu_Category_SpaDay
+    JUNGLE_ADVENTURE: 0xC580187BC2143CF8,  # ts4m_DeathMenu_Category_JungleAdventure
 }
