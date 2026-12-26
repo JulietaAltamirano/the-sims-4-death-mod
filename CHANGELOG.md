@@ -9,9 +9,13 @@
 - "Killer chicken" and "Killer rabbit" options in Cottage Living, for teens and older.
 - "Flies" option in Eco Lifestyle, for teens and older.
 - "Mold" option in For Rent, for teens and older.
+- "Stink capsule" and "Urban myth" options in High School Years, for teens and older, disabled unless the Sim is a teen or has the
+  Authentic Prankster trait.
 - "Poison" option in Jungle Adventure, for teens and older.
+- "Rabid rodent fever" option in My First Pet, for teens and older, disabled while the Sim is in the water.
 - "Death flower" option in Seasons, for elders only.
 - "Lightning" option in Seasons, for teens and older.
+- "Freezing" and "Overheating" options in Seasons, for children and older, disabled while the Sim is asleep or in the water.
 - "Climbing fall" option in Snowy Escape, for teens and older.
 - "Steam" option in Spa Day, for teens and older.
 
