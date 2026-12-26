@@ -32,6 +32,7 @@ SUBMENU_CATEGORIES = {
 PACK_SPECIFIC_ID = menu_categories.CATEGORY_IDS[menu_categories.PACK_SPECIFIC]
 SUBMENU_CATEGORIES[menu_categories.SEASONS] = ("death-menu-category-seasons.xml", PACK_SPECIFIC_ID)
 SUBMENU_CATEGORIES[menu_categories.ECO_LIFESTYLE] = ("death-menu-category-eco-lifestyle.xml", PACK_SPECIFIC_ID)
+SUBMENU_CATEGORIES[menu_categories.SNOWY_ESCAPE] = ("death-menu-category-snowy-escape.xml", PACK_SPECIFIC_ID)
 
 
 def read_tuning(file_name: str) -> ElementTree.Element:
@@ -147,7 +148,10 @@ def test_category_names_leave_the_ellipsis_to_the_game() -> None:
     category_files = ["death-menu-category.xml"] + [file_name for file_name, _ in SUBMENU_CATEGORIES.values()]
     names = [texts[int(read_values(read_tuning(file_name))["_display_name"], 0)] for file_name in category_files]
 
-    assert names == ["Death", "Accidents", "Emotional", "Natural", "Supernatural", "Pack-specific", "Seasons", "Eco Lifestyle"]
+    assert names == [
+        "Death", "Accidents", "Emotional", "Natural", "Supernatural", "Pack-specific",
+        "Seasons", "Eco Lifestyle", "Snowy Escape",
+    ]
 
 
 def test_omitted_category_tunables_take_the_game_defaults(tmp_path: Path) -> None:
