@@ -183,3 +183,25 @@ How test sets and `state` tests behave is in [Tuning tests](tuning-tests.md).
 
 Confirmed in-game on 2026-12-25 in build `1.130.87.1020`: `testSet_PregnantDisallow`, run with a `SingleSimResolver`, passes
 while a Sim's pregnancy is not showing and fails once it shows.
+
+## Ghost traits and age
+
+Read on 2026-12-26 from the bytecode of build `1.130.60.1030` and the combined tuning of build `1.130.87.1020`.
+
+- When a Sim dies, `_set_death_type` adds the trait that `DEATH_TYPE_GHOST_TRAIT_MAP` gives for the death type, and does not look at the
+  result (`simulation/interactions/utils/death.py`).
+- A trait with `ages` is only added to a Sim of one of those ages. For any other, `can_add_trait` returns `False` and only logs it at the
+  info level (`simulation/traits/trait_tracker.py`, `is_valid_trait` in `simulation/traits/traits.py`).
+- So a death can accept a Sim that its ghost trait refuses. The Sim then has the death type, but `sim_info.is_ghost` is false.
+- The ages of the ghost trait cover those of the interaction in every death of a human Sim with a death type, except these:
+
+| Interaction | Ages of its `sim_info` test | Ghost trait | Ages of the trait |
+| --- | --- | --- | --- |
+| `death_OldAge` (`13300`) | `TEEN` to `ELDER` | `trait_ghost_OldAge` (`101685`) | `ELDER` |
+| `death_Solo_Career_Reaper_Premades_OldAge` (`420549`, EP17) | `TEEN` to `ELDER` | Same | `ELDER` |
+| `death_ElderExhaustion_DeathFlower` (`190745`, EP05) | `TEEN` to `ELDER` | `trait_Ghost_DeathFlower` (`190748`) | `ELDER` |
+| `death_SteamRoom` (`119504`) | `CHILD` to `ELDER` | `trait_ghost_Steam` (`119951`) | `TEEN` to `ELDER` |
+| `death_Vampire_Sun` (`151542`, GP04) | `CHILD` to `ELDER` | `trait_ghost_Vampire_Sun` (`151547`) | `TEEN` to `ELDER` |
+
+Confirmed in-game on 2026-12-26 in build `1.130.87.1020`: after `death_ElderExhaustion_DeathFlower` on two adults and `death_SteamRoom` on
+a child, the family tree does not show the death, not even after saving and reloading. After `death_SteamRoom` on an adult, it does.

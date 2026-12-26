@@ -83,3 +83,6 @@ Their `target_type` is `OBJECT`. The animations of all but `death_Elder_DeathInS
 - `testSet_TeenPranks_AgeorTrait` (`292270`) limits the pranks that cause `death_StinkBomb` and `death_UrbanMyth` to teens, or to Sims with
   `trait_TeenPranks_Prankster` (`292269`).
 - The two interactions that cause the Murphy bed deaths give them no weight for a child.
+- `si_Touching_GiveGift_FlowerArrangement_ScentDeathFlower` (`187645`) continues into `death_ElderExhaustion_DeathFlower` on the Sim that
+  receives the flower. If that Sim is a `TEEN`, `YOUNGADULT` or `ADULT` and not a ghost, it continues into
+  `flowerArrangement_ScentResponse_DeathFlower` (`186879`) instead, which is not a death.
