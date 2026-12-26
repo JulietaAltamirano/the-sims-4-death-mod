@@ -29,6 +29,9 @@ SUBMENU_CATEGORIES = {
     menu_categories.PACK_SPECIFIC: ("death-menu-category-pack-specific.xml", ROOT_CATEGORY_ID),
 }
 
+PACK_SPECIFIC_ID = menu_categories.CATEGORY_IDS[menu_categories.PACK_SPECIFIC]
+SUBMENU_CATEGORIES[menu_categories.SEASONS] = ("death-menu-category-seasons.xml", PACK_SPECIFIC_ID)
+
 
 def read_tuning(file_name: str) -> ElementTree.Element:
     """Parse one of the mod's tuning files."""
@@ -116,6 +119,15 @@ def test_main_categories_are_ordered_as_designed_in_ts4m_7() -> None:
     assert len(set(priorities)) == len(priorities)
 
 
+def test_pack_categories_are_inside_pack_specific_with_equal_priority() -> None:
+    """When the pack category tunings are read, each is inside Pack-specific and sets no priority of its own."""
+    for category in menu_categories.PACK_CATEGORIES:
+        file_name, parent_id = SUBMENU_CATEGORIES[category]
+
+        assert parent_id == PACK_SPECIFIC_ID, file_name
+        assert "_display_priority" not in read_values(read_tuning(file_name)), file_name
+
+
 def test_every_name_used_by_the_tuning_has_an_english_text() -> None:
     """When the English strings are read, no text is empty and every key the tuning uses is there."""
     texts = json.loads((SOURCES / "strings" / "en-us.json").read_text(encoding="utf-8"))
@@ -134,7 +146,7 @@ def test_category_names_leave_the_ellipsis_to_the_game() -> None:
     category_files = ["death-menu-category.xml"] + [file_name for file_name, _ in SUBMENU_CATEGORIES.values()]
     names = [texts[int(read_values(read_tuning(file_name))["_display_name"], 0)] for file_name in category_files]
 
-    assert names == ["Death", "Accidents", "Emotional", "Natural", "Supernatural", "Pack-specific"]
+    assert names == ["Death", "Accidents", "Emotional", "Natural", "Supernatural", "Pack-specific", "Seasons"]
 
 
 def test_omitted_category_tunables_take_the_game_defaults(tmp_path: Path) -> None:

@@ -1,0 +1,45 @@
+import pytest
+
+from death_menu import menu_categories
+from death_menu import pack_modules
+
+
+TEEN_AND_OLDER = frozenset(("TEEN", "YOUNGADULT", "ADULT", "ELDER"))
+
+# Death id, name key, category, native interaction, ages and packs, as the TS4M-33 analysis defines them.
+PACK_DEATHS = (
+    ("lightning", 0x31754570, menu_categories.SEASONS, 186301, TEEN_AND_OLDER, ("EP05",)),
+    ("death_flower", 0x43D223F5, menu_categories.SEASONS, 190745, TEEN_AND_OLDER, ("EP05",)),
+)
+
+
+def pack_entries() -> dict:
+    """Return the listed entries that need a pack, by death id."""
+    return {entry.death_id: entry for entry in pack_modules.load_entries() if entry.required_packs}
+
+
+@pytest.mark.parametrize(
+    "death_id, name_key_id, category, interaction_id, ages, required_packs",
+    PACK_DEATHS,
+    ids=[death[0] for death in PACK_DEATHS],
+)
+def test_pack_death_matches_the_game_tuning(
+    death_id: str, name_key_id: int, category: str, interaction_id: int, ages: frozenset, required_packs: tuple
+) -> None:
+    """When the entries are read, each pack death has its name, category, interaction, ages and packs, and no condition."""
+    entry = pack_entries()[death_id]
+
+    assert (entry.name_key_id, entry.category, entry.native_interaction_id) == (name_key_id, category, interaction_id)
+    assert (entry.ages, entry.required_packs, entry.conditions) == (ages, required_packs, ())
+    assert entry.blocked_by_pregnancy
+
+
+def test_no_pack_death_is_missing_from_the_expected_ones() -> None:
+    """When the entries that need a pack are read, they are exactly the expected pack deaths."""
+    assert set(pack_entries()) == {death[0] for death in PACK_DEATHS}
+
+
+def test_only_pack_deaths_are_in_pack_categories() -> None:
+    """When the entries are read, one is in a pack category if and only if it needs a pack."""
+    for entry in pack_modules.load_entries():
+        assert bool(entry.required_packs) == (entry.category in menu_categories.PACK_CATEGORIES), entry.death_id
