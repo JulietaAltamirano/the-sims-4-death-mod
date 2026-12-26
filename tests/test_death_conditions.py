@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 from types import SimpleNamespace
-from typing import Any, List
+from typing import Any, Dict, List, Tuple
 
 import pytest
 
@@ -14,6 +14,7 @@ POOL_SURFACE = death_conditions.SurfaceType.SURFACETYPE_POOL
 POOL_KEY = 0xCB1AA763
 OUTDOORS_KEY = 0x90139E20
 OUT_OF_WATER_KEY = 0xC8C103AB
+AWAKE_KEY = 0x87548878
 
 
 def make_sim(surface: Any = POOL_SURFACE, in_pool: bool = True, hidden: bool = False, is_outside: Any = True) -> SimpleNamespace:
@@ -77,6 +78,22 @@ def test_outdoors_needs_a_visible_sim_with_no_roof(sim: SimpleNamespace, key: An
 def test_out_of_water_needs_a_sim_that_is_not_swimming(sim: SimpleNamespace, key: Any) -> None:
     """When the Sim is on land, the condition holds; swimming in a pool or in the ocean it does not."""
     assert death_conditions.unmet_tooltip_key(sim, (death_catalog.OUT_OF_WATER,)) == key
+
+
+def load_tunings(monkeypatch: pytest.MonkeyPatch, tunings: Dict[int, str]) -> None:
+    """Make the game's instance managers hold the given tunings, keyed by their id."""
+    manager = SimpleNamespace(types=tunings)
+    monkeypatch.setattr(death_conditions.services, "get_instance_manager", lambda _: manager)
+    monkeypatch.setattr(death_conditions.sims4.resources, "get_resource_key", lambda tuning_id, _: tuning_id)
+
+
+@pytest.mark.parametrize("buffs, key", [((), None), (("asleep",), AWAKE_KEY)], ids=["awake", "asleep"])
+def test_awake_needs_a_sim_without_the_asleep_buff(monkeypatch: pytest.MonkeyPatch, buffs: Tuple[str, ...], key: Any) -> None:
+    """When the Sim does not have the asleep buff, the condition holds; with it, it does not."""
+    load_tunings(monkeypatch, {27147: "asleep"})
+    sim = SimpleNamespace(has_buff=lambda buff_type: buff_type in buffs)
+
+    assert death_conditions.unmet_tooltip_key(sim, (death_catalog.AWAKE,)) == key
 
 
 def test_no_conditions_leave_nothing_unmet() -> None:
