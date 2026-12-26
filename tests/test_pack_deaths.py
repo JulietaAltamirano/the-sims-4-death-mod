@@ -7,13 +7,17 @@ from death_menu import pack_modules
 
 TEEN_AND_OLDER = frozenset(("TEEN", "YOUNGADULT", "ADULT", "ELDER"))
 ELDER_ONLY = frozenset(("ELDER",))
+CHILD_AND_OLDER = TEEN_AND_OLDER | {"CHILD"}
 NO_CONDITIONS = ()
 OUT_OF_WATER = (death_catalog.OUT_OF_WATER,)
+AWAKE_OUT_OF_WATER = (death_catalog.AWAKE, death_catalog.OUT_OF_WATER)
 
 # Death id, name key, category, native interaction, ages, packs and conditions, as the TS4M-33 analysis defines them.
 PACK_DEATHS = (
     ("lightning", 0x31754570, menu_categories.SEASONS, 186301, TEEN_AND_OLDER, ("EP05",), NO_CONDITIONS),
     ("death_flower", 0x43D223F5, menu_categories.SEASONS, 190745, ELDER_ONLY, ("EP05",), NO_CONDITIONS),
+    ("overheating", 0x782ABFEA, menu_categories.SEASONS, 183022, CHILD_AND_OLDER, ("EP05",), AWAKE_OUT_OF_WATER),
+    ("freezing", 0x70533E2E, menu_categories.SEASONS, 182162, CHILD_AND_OLDER, ("EP05",), AWAKE_OUT_OF_WATER),
     ("flies", 0x797374D9, menu_categories.ECO_LIFESTYLE, 231091, TEEN_AND_OLDER, ("EP09",), NO_CONDITIONS),
     ("falling", 0x727E4D7B, menu_categories.SNOWY_ESCAPE, 250185, TEEN_AND_OLDER, ("EP10",), NO_CONDITIONS),
     ("killer_chicken", 0xD81DF260, menu_categories.COTTAGE_LIVING, 267938, TEEN_AND_OLDER, ("EP11",), NO_CONDITIONS),
