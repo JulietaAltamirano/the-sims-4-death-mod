@@ -5,18 +5,18 @@ from death_menu import pack_modules
 
 
 TEEN_AND_OLDER = frozenset(("TEEN", "YOUNGADULT", "ADULT", "ELDER"))
-CHILD_AND_OLDER = TEEN_AND_OLDER | {"CHILD"}
+ELDER_ONLY = frozenset(("ELDER",))
 
 # Death id, name key, category, native interaction, ages and packs, as the TS4M-33 analysis defines them.
 PACK_DEATHS = (
     ("lightning", 0x31754570, menu_categories.SEASONS, 186301, TEEN_AND_OLDER, ("EP05",)),
-    ("death_flower", 0x43D223F5, menu_categories.SEASONS, 190745, TEEN_AND_OLDER, ("EP05",)),
+    ("death_flower", 0x43D223F5, menu_categories.SEASONS, 190745, ELDER_ONLY, ("EP05",)),
     ("flies", 0x797374D9, menu_categories.ECO_LIFESTYLE, 231091, TEEN_AND_OLDER, ("EP09",)),
     ("falling", 0x727E4D7B, menu_categories.SNOWY_ESCAPE, 250185, TEEN_AND_OLDER, ("EP10",)),
     ("killer_chicken", 0xD81DF260, menu_categories.COTTAGE_LIVING, 267938, TEEN_AND_OLDER, ("EP11",)),
     ("killer_rabbit", 0x7410FB43, menu_categories.COTTAGE_LIVING, 259990, TEEN_AND_OLDER, ("EP11",)),
     ("mold", 0x512BBCAA, menu_categories.FOR_RENT, 343783, TEEN_AND_OLDER, ("EP15",)),
-    ("steam", 0x91C75E6E, menu_categories.SPA_DAY, 119504, CHILD_AND_OLDER, ("GP02",)),
+    ("steam", 0x91C75E6E, menu_categories.SPA_DAY, 119504, TEEN_AND_OLDER, ("GP02",)),
     ("poison", 0xC891A7FE, menu_categories.JUNGLE_ADVENTURE, 176190, TEEN_AND_OLDER, ("GP06",)),
 )
 
