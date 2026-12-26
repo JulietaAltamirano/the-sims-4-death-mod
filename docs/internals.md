@@ -22,4 +22,5 @@ The user data folder name is localized (for example, `Los Sims 4` on a Spanish i
 - [Sim ages and tuning tests](internals/tuning-tests.md): The `Age` enum and how tuning tests behave.
 - [Deaths](internals/deaths.md): How death interactions work and the deaths of the base game.
 - [Pack deaths](internals/pack-deaths.md): The deaths each pack adds, their tests and what causes them.
+- [Death exceptions](internals/death-exceptions.md): Which Sims cannot die, what occults are refused and what saves a Sim.
 - [Packs](internals/packs.md): How to tell which packs are available, and which packs deaths need.

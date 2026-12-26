@@ -176,6 +176,10 @@ How test sets and `state` tests behave is in [Tuning tests](tuning-tests.md).
 - So in the base game the test set passes for a human who is not pregnant or whose pregnancy is not showing yet, and fails from
   the first trimester on. A death that has it in `test_globals` cannot be pushed on a Sim from the first trimester on.
 - `sim_info.is_pregnant` is true for the whole pregnancy, including while it is not showing, so it does not stand for this rule.
+- Read on 2026-12-26: the pregnancy also forbids the Sim to die, whatever its stage. `enable_pregnancy` adds `trait_isPregnant` (`16854`),
+  the tuned value of `PREGNANCY_TRAIT`, when the pregnancy starts, and that trait has `can_die` set to `False`
+  (`simulation/sims/pregnancy/pregnancy_tracker.py`; see [Death exceptions](death-exceptions.md)). So a push is refused before the test
+  set starts to fail. Not checked in-game.
 
 Confirmed in-game on 2026-12-25 in build `1.130.87.1020`: `testSet_PregnantDisallow`, run with a `SingleSimResolver`, passes
 while a Sim's pregnancy is not showing and fails once it shows.

@@ -1,0 +1,92 @@
+# Death exceptions
+
+Verified facts about the game's internal code. See [the index](../internals.md).
+
+Read on 2026-12-26 from the combined tuning of the base game and of every pack, build `1.130.87.1020`, and from the code of build
+`1.130.60.1030`. Each file cited has the same bytecode in both builds. Not checked in-game.
+
+## Sims that cannot die
+
+- A trait can set `can_die` to `False`; its default is `True` (`simulation/traits/traits.py`).
+- `sim_info.is_death_disabled()` is true when any trait of the Sim has `can_die` set to `False` (`simulation/sims/aging/aging_mixin.py`).
+- `DeathSuperInteraction.test` then refuses every death that has `death_info`, with the reason `{} is not allowed to die.`
+
+These traits have it set to `False`, among others:
+
+| Sim | Traits |
+| --- | --- |
+| Ghost | The 36 traits of `DEATH_TYPE_GHOST_TRAIT_MAP` |
+| Pregnant | `trait_isPregnant` (`16854`) |
+| Infant | `trait_infant` (`266297`) |
+| Werewolf with Immortal Wolf | `trait_OccultWerewolf_ImmortalWolf` (`290521`, GP12) |
+| Skeleton | `trait_Hidden_Skeleton` (`175972`, GP06), `177810`, `178437` |
+| Imaginary friend | `trait_Hidden_EP20_IF` (`453528`, EP20) |
+| Special characters | `trait_isGrimReaper` (`16851`), `trait_Bonehilda` (`253237`, SP18) and many more of each pack |
+
+## Deaths that occults are refused
+
+A death refuses an occult through a trait blacklist in its `test_globals`, directly or in a test set. This covers the deaths of human Sims
+with a `death_info`, without the four of the Reaper career, which have no such test.
+
+| Trait | Deaths that blacklist it |
+| --- | --- |
+| `trait_OccultVampire` (`149527`, GP04) | See the list below |
+| `trait_OccultVampire_Manifested` (`153867`, GP04) | Steam |
+| `trait_OccultMermaid` (`199043`, EP07) | Drowning in a pool and in the ocean |
+| `trait_OccultWerewolf_Manifested` (`276221`, GP12) | Anger |
+| `trait_Cauldron_Potion_Immortality` (`214389`, GP08) | Old age, death in sleep |
+| `trait_Humanoid_Robots_MainTrait` (`218444`, EP08) | All but the ones listed below |
+
+- `trait_OccultVampire`: old age, death in sleep, the three of elder exhaustion (`9316`, `190745`, `228451`), drowning in a pool and in
+  the denizen pond, laughter, anger, embarrassment and the two of broken heart (`377381`, `377382`).
+- `trait_Humanoid_Robots_MainTrait` is accepted by the vending machine (`249705`), the three of the Murphy bed, the two of the killer rabbit
+  and the three made for it: `220401`, `229340` and `500600`. These three require the trait, have the death type `NONE` and set the
+  Sim's LOD to minimum.
+- A Sim with `buff_FairyJourney_Mortal` (`441510`, EP19) is refused laughter, anger, embarrassment and emotional starvation.
+- No death blacklists the traits of spellcasters, aliens, PlantSims or fairies.
+- `death_Vampire_Sun`, `death_WitchOverload` and `death_EmotionalStarvation` do not require their occult: none of their tests looks at
+  it. Only what causes them is limited to it.
+
+## Causes that occults do not have
+
+These Sims do not reach the death by themselves, but the interaction accepts them:
+
+- **Hunger**: `trait_OccultVampire_Manifested`, `trait_OccultFairy_TYAE` (`414620`, EP19) and `trait_Humanoid_Robots_MainTrait` have
+  `motive_Hunger` (`16656`) in `initial_commodities_blacklist`, which keeps it from being added to the Sim. The first two are for teens and
+  older.
+- **Overheating and freezing**: `trait_OccultVampire` and `trait_OccultWerewolf_WereForm` (`276222`, GP12) give
+  `buff_Temperature_Immune_To_Temperature` (`185065`), which locks the Sim's temperature.
+- **Mold**: `loot_MoldSystem_Comodities_Death` (`343845`, EP15) blacklists `trait_OccultVampire_Manifested`, `trait_PlantSim` (`162668`),
+  `trait_Humanoid_Robots_MainTrait` and the skeletons.
+
+## Sims that survive a death
+
+A death that starts can still end with the Sim alive. The outcome of the interaction is `dual`: success spares the Sim, and failure
+kills it.
+
+- The chance of success is 100 with any of these buffs, and 0 with none of them:
+
+| Buffs | Pack |
+| --- | --- |
+| `Buff_GrimReaper_Spared` (`12451`) | Base game |
+| `buff_Cauldron_Potion_DeathProof_Success` (`215771`) and `_Potent` (`215775`) | GP08 |
+| `buff_JuiceFizzer_DrinkEffects_Kombucha_Grimbucha_*` (`236604`, `236605`, `236606`, `236614`) | EP09 |
+| `buff_AnimalObjects_Chicken_GrimDefeated` (`268695`) | EP11 |
+| `buff_Trait_ReaperCareer_Death` (`393556`), except in `death_OldAge` | EP17 |
+| `buff_GnomeFunc_GrimScared` (`434401`) | EP19 |
+| `buff_Gemology_Hematite_Immortal` (`351457`) | SP49 |
+
+- `buff_Serums_ReapersFriend` (`104803`, EP01) sets the chance to 0 even with one of them. In `death_Cowplant`, so do `420855` and
+  `420856` (`buff_Trait_ChasedByDeath_OnThinIce_*`, EP17).
+- `trait_ChasedByDeath` (`384182`, EP17), on a Sim that is not a ghost, multiplies the chance by 0.2 in `death_Cowplant`, and by 0.1 in
+  meteorite, vending machine, steam, poison, overload, urban myth, mold, rodent disease, killer rabbit (`259988`) and secret
+  passageway (`474922`).
+- `Death_Drowning_Ocean` and `death_Solo_HumanoidRobot` have a base chance of 0. `death_MotherPlant` and `death_Elder_DeathInSleep`
+  have a `single` outcome. No buff spares the Sim in these four.
+
+## Deaths that cannot reach their object
+
+- `should_die_on_transition_failure` is true when the target of a death is the Sim itself or `None`
+  (`simulation/interactions/utils/death_interactions.py`, read from the bytecode).
+- When a death ends because the Sim could not get to its place, the player cancelled it or its tests failed, the Sim dies only if that
+  property is true. With an object as the target, the Sim stays alive.
