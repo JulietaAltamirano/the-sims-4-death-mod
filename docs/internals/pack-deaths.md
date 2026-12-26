@@ -2,8 +2,8 @@
 
 Verified facts about the game's internal code. See [the index](../internals.md).
 
-Read on 2026-12-26 from the combined tuning of the base game and of every pack, build `1.130.87.1020`. Not checked in-game.
-How the tests behave is in [Tuning tests](tuning-tests.md), and the common tests of deaths are in [Deaths](deaths.md).
+Read on 2026-12-26 from the combined tuning of the base game and of every pack, build `1.130.87.1020`. Not checked in-game, except where
+stated. How the tests behave is in [Tuning tests](tuning-tests.md), and the common tests of deaths are in [Deaths](deaths.md).
 
 The packs define 53 `DeathSuperInteraction` that the base game does not: 33 for human Sims, 13 for animals, 3 for ghosts that move on
 and 4 for the Reaper career.
@@ -47,6 +47,16 @@ Their `target_type` is `ACTOR`, and none of their tests looks at an object. "Def
 - `death_Pufferfish` (`132534`) and `Death_Pufferfish_Seated` (`132609`), of EP03, also have the target type `ACTOR`, but their
   animation needs the dish (`carry_target_name` is `consumable`). They allow `CHILD` to `ELDER`.
 - The animation of `death_AnimalObjects_KillerRabbit_debug` has the `target_name` `animalRabbit`.
+
+Confirmed in-game on 2026-12-26 and 2026-12-27 in build `1.130.87.1020`:
+
+- These deaths, pushed with no target on a Sim from a pie menu option, without their natural trigger, each run the whole death: the
+  Grim Reaper arrives, the Sim becomes a ghost, and a gravestone or urn is created. The family tree shows the cause, also after saving
+  and reloading: `death_SteamRoom` (on an adult), `death_Poison`, `death_Electrocution_Lightning`,
+  `death_ElderExhaustion_DeathFlower` (on an elder), `death_Flies`, `death_ClimbingRoute`,
+  `death_AnimalObjects_Chicken_DeadOnGround`, `death_AnimalObjects_KillerRabbit_debug` and `death_MoldSystem`.
+- Pushed that way, `death_ClimbingRoute` and `death_AnimalObjects_Chicken_DeadOnGround` play on the ground, with no climbing route or
+  chicken. `death_AnimalObjects_KillerRabbit_debug` plays its animation with no rabbit visible.
 
 ## Deaths with a target object
 
