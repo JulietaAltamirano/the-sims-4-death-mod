@@ -23,6 +23,12 @@ def _is_swimming_in_pool(sim: Any) -> bool:
     return sim.routing_surface.type == SurfaceType.SURFACETYPE_POOL and bool(sim.in_pool)
 
 
+def _is_out_of_water(sim: Any) -> bool:
+    """Check that the Sim is not swimming, in a pool or in the ocean."""
+    # Both use the pool surface. The game measures the water depth instead, which it refuses in a pool too.
+    return sim.routing_surface.type != SurfaceType.SURFACETYPE_POOL
+
+
 def _is_outdoors(sim: Any) -> bool:
     """Check what the game's own is_outside location test checks."""
     # is_outside is None when the game cannot read the location, which counts as indoors.
@@ -32,6 +38,7 @@ def _is_outdoors(sim: Any) -> bool:
 CONDITIONS: Dict[str, Condition] = {
     death_catalog.SWIMMING_IN_POOL: Condition(_is_swimming_in_pool, 0xCB1AA763),  # DeathMenu_Tooltip_SwimmingInPool
     death_catalog.OUTDOORS: Condition(_is_outdoors, 0x90139E20),  # DeathMenu_Tooltip_Outdoors
+    death_catalog.OUT_OF_WATER: Condition(_is_out_of_water, 0xC8C103AB),  # DeathMenu_Tooltip_OutOfWater
 }
 
 

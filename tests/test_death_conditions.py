@@ -13,6 +13,7 @@ STRINGS = Path(__file__).resolve().parents[1] / "package" / "strings" / "en-us.j
 POOL_SURFACE = death_conditions.SurfaceType.SURFACETYPE_POOL
 POOL_KEY = 0xCB1AA763
 OUTDOORS_KEY = 0x90139E20
+OUT_OF_WATER_KEY = 0xC8C103AB
 
 
 def make_sim(surface: Any = POOL_SURFACE, in_pool: bool = True, hidden: bool = False, is_outside: Any = True) -> SimpleNamespace:
@@ -62,6 +63,20 @@ def test_swimming_in_pool_needs_the_pool_surface_and_a_pool(sim: SimpleNamespace
 def test_outdoors_needs_a_visible_sim_with_no_roof(sim: SimpleNamespace, key: Any) -> None:
     """When a visible Sim has no roof, the condition holds; inside, hidden or in an unreadable place it does not."""
     assert death_conditions.unmet_tooltip_key(sim, (death_catalog.OUTDOORS,)) == key
+
+
+@pytest.mark.parametrize(
+    "sim, key",
+    [
+        (make_sim(surface="ground", in_pool=False), None),
+        (make_sim(), OUT_OF_WATER_KEY),
+        (make_sim(in_pool=False), OUT_OF_WATER_KEY),
+    ],
+    ids=["on_land", "in_a_pool", "in_the_ocean"],
+)
+def test_out_of_water_needs_a_sim_that_is_not_swimming(sim: SimpleNamespace, key: Any) -> None:
+    """When the Sim is on land, the condition holds; swimming in a pool or in the ocean it does not."""
+    assert death_conditions.unmet_tooltip_key(sim, (death_catalog.OUT_OF_WATER,)) == key
 
 
 def test_no_conditions_leave_nothing_unmet() -> None:
