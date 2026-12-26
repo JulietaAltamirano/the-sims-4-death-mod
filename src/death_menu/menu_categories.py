@@ -12,7 +12,8 @@ PACK_SPECIFIC = "pack_specific"
 
 # The categories inside Pack-specific, one per pack.
 SEASONS = "seasons"
-PACK_CATEGORIES: Tuple[str, ...] = (SEASONS,)
+ECO_LIFESTYLE = "eco_lifestyle"
+PACK_CATEGORIES: Tuple[str, ...] = (SEASONS, ECO_LIFESTYLE)
 
 # FNV-1 64 of the lowercase tuning name with the high bit set, as for the other ids of the mod.
 CATEGORY_IDS: Dict[str, int] = {
@@ -23,4 +24,5 @@ CATEGORY_IDS: Dict[str, int] = {
     SUPERNATURAL: 0xCD5BBE5F5F90C5E7,  # ts4m_DeathMenu_Category_Supernatural
     PACK_SPECIFIC: 0x91C0C950F5CE5AC8,  # ts4m_DeathMenu_Category_PackSpecific
     SEASONS: 0x8CB24C92DC969AFB,  # ts4m_DeathMenu_Category_Seasons
+    ECO_LIFESTYLE: 0xCD715DB49D53920F,  # ts4m_DeathMenu_Category_EcoLifestyle
 }
