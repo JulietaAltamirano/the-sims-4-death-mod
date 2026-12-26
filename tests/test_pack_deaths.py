@@ -12,6 +12,8 @@ PACK_DEATHS = (
     ("death_flower", 0x43D223F5, menu_categories.SEASONS, 190745, TEEN_AND_OLDER, ("EP05",)),
     ("flies", 0x797374D9, menu_categories.ECO_LIFESTYLE, 231091, TEEN_AND_OLDER, ("EP09",)),
     ("falling", 0x727E4D7B, menu_categories.SNOWY_ESCAPE, 250185, TEEN_AND_OLDER, ("EP10",)),
+    ("killer_chicken", 0xD81DF260, menu_categories.COTTAGE_LIVING, 267938, TEEN_AND_OLDER, ("EP11",)),
+    ("killer_rabbit", 0x7410FB43, menu_categories.COTTAGE_LIVING, 259990, TEEN_AND_OLDER, ("EP11",)),
 )
 
 
