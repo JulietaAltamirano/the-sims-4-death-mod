@@ -11,6 +11,7 @@ CHILD_AND_OLDER = TEEN_AND_OLDER | {"CHILD"}
 NO_CONDITIONS = ()
 OUT_OF_WATER = (death_catalog.OUT_OF_WATER,)
 AWAKE_OUT_OF_WATER = (death_catalog.AWAKE, death_catalog.OUT_OF_WATER)
+TEEN_OR_PRANKSTER = (death_catalog.TEEN_OR_PRANKSTER,)
 
 # Death id, name key, category, native interaction, ages, packs and conditions, as the TS4M-33 analysis defines them.
 PACK_DEATHS = (
@@ -22,6 +23,8 @@ PACK_DEATHS = (
     ("falling", 0x727E4D7B, menu_categories.SNOWY_ESCAPE, 250185, TEEN_AND_OLDER, ("EP10",), NO_CONDITIONS),
     ("killer_chicken", 0xD81DF260, menu_categories.COTTAGE_LIVING, 267938, TEEN_AND_OLDER, ("EP11",), NO_CONDITIONS),
     ("killer_rabbit", 0x7410FB43, menu_categories.COTTAGE_LIVING, 259990, TEEN_AND_OLDER, ("EP11",), NO_CONDITIONS),
+    ("stink_capsule", 0x18C492A6, menu_categories.HIGH_SCHOOL_YEARS, 284361, TEEN_AND_OLDER, ("EP12",), TEEN_OR_PRANKSTER),
+    ("urban_myth", 0x08C7CA0C, menu_categories.HIGH_SCHOOL_YEARS, 284362, TEEN_AND_OLDER, ("EP12",), TEEN_OR_PRANKSTER),
     ("mold", 0x512BBCAA, menu_categories.FOR_RENT, 343783, TEEN_AND_OLDER, ("EP15",), NO_CONDITIONS),
     ("steam", 0x91C75E6E, menu_categories.SPA_DAY, 119504, TEEN_AND_OLDER, ("GP02",), NO_CONDITIONS),
     ("poison", 0xC891A7FE, menu_categories.JUNGLE_ADVENTURE, 176190, TEEN_AND_OLDER, ("GP06",), NO_CONDITIONS),
