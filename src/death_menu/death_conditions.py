@@ -14,6 +14,8 @@ from death_menu import log
 
 # MoodBuff_Hidden_Asleep, the buff the game's own "awake" tests of deaths exclude, in the tuning of build 1.130.87.1020.
 ASLEEP_BUFF_ID = 27147
+# trait_TeenPranks_Prankster, which testSet_TeenPranks_AgeorTrait accepts in place of being a teen, in the same build.
+PRANKSTER_TRAIT_ID = 292269
 
 
 # Class responsibility: Describe one condition: how to check it on a Sim and which text tells the player that it is missing.
@@ -40,6 +42,16 @@ def _is_awake(sim: Any) -> bool:
     return not sim.has_buff(_loaded_tuning(sims4.resources.Types.BUFF, ASLEEP_BUFF_ID))
 
 
+def _is_teen_or_prankster(sim: Any) -> bool:
+    """Check what the game asks of a Sim to start the pranks that cause some deaths."""
+    # Their death interactions do not test this, only what causes them does.
+    if sim.sim_info.age.name == "TEEN":
+        return True
+    trait = _loaded_tuning(sims4.resources.Types.TRAIT, PRANKSTER_TRAIT_ID)
+    # The trait comes with a pack, so without it no Sim has it.
+    return trait is not None and bool(sim.sim_info.has_trait(trait))
+
+
 def _loaded_tuning(manager_type: Any, tuning_id: int) -> Any:
     """Return the loaded tuning with the id, or None when the game has not loaded it."""
     tuning_key = sims4.resources.get_resource_key(tuning_id, manager_type)
@@ -57,6 +69,7 @@ CONDITIONS: Dict[str, Condition] = {
     death_catalog.OUTDOORS: Condition(_is_outdoors, 0x90139E20),  # DeathMenu_Tooltip_Outdoors
     death_catalog.OUT_OF_WATER: Condition(_is_out_of_water, 0xC8C103AB),  # DeathMenu_Tooltip_OutOfWater
     death_catalog.AWAKE: Condition(_is_awake, 0x87548878),  # DeathMenu_Tooltip_Awake
+    death_catalog.TEEN_OR_PRANKSTER: Condition(_is_teen_or_prankster, 0x7A4DFF52),  # DeathMenu_Tooltip_TeenOrPrankster
 }
 
 

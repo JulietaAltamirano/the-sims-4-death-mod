@@ -15,6 +15,7 @@ POOL_KEY = 0xCB1AA763
 OUTDOORS_KEY = 0x90139E20
 OUT_OF_WATER_KEY = 0xC8C103AB
 AWAKE_KEY = 0x87548878
+TEEN_OR_PRANKSTER_KEY = 0x7A4DFF52
 
 
 def make_sim(surface: Any = POOL_SURFACE, in_pool: bool = True, hidden: bool = False, is_outside: Any = True) -> SimpleNamespace:
@@ -94,6 +95,26 @@ def test_awake_needs_a_sim_without_the_asleep_buff(monkeypatch: pytest.MonkeyPat
     sim = SimpleNamespace(has_buff=lambda buff_type: buff_type in buffs)
 
     assert death_conditions.unmet_tooltip_key(sim, (death_catalog.AWAKE,)) == key
+
+
+@pytest.mark.parametrize(
+    "age_name, traits, loaded, key",
+    [
+        ("TEEN", (), {}, None),
+        ("ADULT", ("prankster",), {292269: "prankster"}, None),
+        ("ADULT", (), {292269: "prankster"}, TEEN_OR_PRANKSTER_KEY),
+        ("ADULT", (), {}, TEEN_OR_PRANKSTER_KEY),
+    ],
+    ids=["teen", "adult_prankster", "other_adult", "trait_not_loaded"],
+)
+def test_teen_or_prankster_needs_the_age_or_the_trait(
+    monkeypatch: pytest.MonkeyPatch, age_name: str, traits: Tuple[str, ...], loaded: Dict[int, str], key: Any
+) -> None:
+    """When the Sim is a teen or has the Prankster trait, the condition holds; any other Sim does not meet it."""
+    load_tunings(monkeypatch, loaded)
+    sim_info = SimpleNamespace(age=SimpleNamespace(name=age_name), has_trait=lambda trait: trait in traits)
+
+    assert death_conditions.unmet_tooltip_key(SimpleNamespace(sim_info=sim_info), (death_catalog.TEEN_OR_PRANKSTER,)) == key
 
 
 def test_no_conditions_leave_nothing_unmet() -> None:
