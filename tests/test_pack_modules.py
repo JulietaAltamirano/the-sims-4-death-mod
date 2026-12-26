@@ -2,35 +2,42 @@ import importlib
 import json
 import re
 from pathlib import Path
+from typing import Tuple
 
 from death_menu import death_catalog
 from death_menu import menu_categories
 from death_menu import pack_modules
+from death_menu.death_catalog import DeathEntry
 from death_menu.pack_modules import base_game
 
 
 STRINGS = Path(__file__).resolve().parents[1] / "package" / "strings" / "en-us.json"
 
 
+def listed_entries() -> Tuple[DeathEntry, ...]:
+    """Return the entries of every listed module, in the order they are loaded."""
+    modules = (importlib.import_module("death_menu.pack_modules." + name) for name in pack_modules.MODULE_NAMES)
+    return tuple(entry for module in modules for entry in module.ENTRIES)
+
+
 def test_no_entry_is_dropped_from_the_catalog() -> None:
-    """When the catalog is built from the listed entries, none of them is dropped."""
-    assert death_catalog.build_catalog(base_game.ENTRIES) == base_game.ENTRIES
+    """When the catalog is built from the entries of every listed module, none is dropped, so no id or name key is repeated."""
+    assert death_catalog.build_catalog(listed_entries()) == listed_entries()
 
 
 def test_required_packs_are_tuples_of_pack_names() -> None:
     """When the entries of every listed module are read, each required_packs is a tuple of pack names such as EP05."""
-    for module_name in pack_modules.MODULE_NAMES:
-        for entry in importlib.import_module("death_menu.pack_modules." + module_name).ENTRIES:
-            # ("EP05") without its comma is a string, which would be read as four packs that do not exist.
-            assert isinstance(entry.required_packs, tuple), entry.death_id
-            assert all(re.fullmatch(r"(EP|GP|SP|FP)\d{2}", name) for name in entry.required_packs), entry.death_id
+    for entry in listed_entries():
+        # ("EP05") without its comma is a string, which would be read as four packs that do not exist.
+        assert isinstance(entry.required_packs, tuple), entry.death_id
+        assert all(re.fullmatch(r"(EP|GP|SP|FP)\d{2}", name) for name in entry.required_packs), entry.death_id
 
 
 def test_every_name_key_has_an_english_text() -> None:
     """When the string table is read, each entry's name key has a non-empty English text."""
     texts = {int(key, 0): text for key, text in json.loads(STRINGS.read_text(encoding="utf-8")).items()}
 
-    for entry in base_game.ENTRIES:
+    for entry in listed_entries():
         assert texts[entry.name_key_id].strip()
 
 

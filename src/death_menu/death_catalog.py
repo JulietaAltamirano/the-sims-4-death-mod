@@ -68,7 +68,9 @@ def _invalid_reason(entry: DeathEntry, used_ids: Set[str], used_name_keys: Set[i
         return "its id is already used"
     if entry.name_key_id in used_name_keys:
         return "its name key {:#x} is already used".format(entry.name_key_id)
-    if entry.category == menu_categories.ROOT or entry.category not in menu_categories.CATEGORY_IDS:
+    # Pack deaths go in the category of their pack, so Pack-specific holds only categories.
+    parent_categories = (menu_categories.ROOT, menu_categories.PACK_SPECIFIC)
+    if entry.category in parent_categories or entry.category not in menu_categories.CATEGORY_IDS:
         return "its category {!r} is not one that holds deaths".format(entry.category)
     if not entry.ages:
         return "it has no ages"

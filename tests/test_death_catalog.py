@@ -66,12 +66,16 @@ def test_valid_entries_are_kept_in_their_order(messages: List[str]) -> None:
         ({"name_key_id": 0x1}, "its name key 0x1 is already used"),
         ({"category": "missing"}, "is not one that holds deaths"),
         ({"category": menu_categories.ROOT}, "is not one that holds deaths"),
+        ({"category": menu_categories.PACK_SPECIFIC}, "is not one that holds deaths"),
         ({"ages": frozenset()}, "it has no ages"),
         ({"ages": frozenset({"ADULT", "GIANT"})}, "unknown ages: GIANT"),
         ({"excluded_occults": frozenset({"VAMPIRE", "HUMAN"})}, "it excludes HUMAN"),
         ({"conditions": ("unregistered",)}, "unknown conditions: unregistered"),
     ],
-    ids=["same_id", "same_name_key", "unknown_category", "root_category", "no_ages", "unknown_age", "excludes_human", "unknown_condition"],
+    ids=[
+        "same_id", "same_name_key", "unknown_category", "root_category", "pack_specific_category", "no_ages", "unknown_age",
+        "excludes_human", "unknown_condition",
+    ],
 )
 def test_invalid_entry_is_dropped_and_logged(messages: List[str], changes: Any, reason: str) -> None:
     """When an entry repeats an id or key, or has a bad category, age, occult or condition, only it is dropped, with its reason logged."""
