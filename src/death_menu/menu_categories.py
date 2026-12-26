@@ -1,6 +1,6 @@
 """The pie menu categories of "Death...", identified by the tuning ids of DeathMenu.package."""
 
-from typing import Dict
+from typing import Dict, Tuple
 
 # Plain strings instead of an enum, because the game's own `enum` module differs from the one the tests use.
 ROOT = "root"
@@ -10,6 +10,16 @@ NATURAL = "natural"
 SUPERNATURAL = "supernatural"
 PACK_SPECIFIC = "pack_specific"
 
+# The categories inside Pack-specific, one per pack.
+SEASONS = "seasons"
+ECO_LIFESTYLE = "eco_lifestyle"
+SNOWY_ESCAPE = "snowy_escape"
+COTTAGE_LIVING = "cottage_living"
+FOR_RENT = "for_rent"
+SPA_DAY = "spa_day"
+JUNGLE_ADVENTURE = "jungle_adventure"
+PACK_CATEGORIES: Tuple[str, ...] = (SEASONS, ECO_LIFESTYLE, SNOWY_ESCAPE, COTTAGE_LIVING, FOR_RENT, SPA_DAY, JUNGLE_ADVENTURE)
+
 # FNV-1 64 of the lowercase tuning name with the high bit set, as for the other ids of the mod.
 CATEGORY_IDS: Dict[str, int] = {
     ROOT: 0x89C08265A008D7B8,  # ts4m_DeathMenu_Category
@@ -18,4 +28,11 @@ CATEGORY_IDS: Dict[str, int] = {
     NATURAL: 0xC95FF0817EEED182,  # ts4m_DeathMenu_Category_Natural
     SUPERNATURAL: 0xCD5BBE5F5F90C5E7,  # ts4m_DeathMenu_Category_Supernatural
     PACK_SPECIFIC: 0x91C0C950F5CE5AC8,  # ts4m_DeathMenu_Category_PackSpecific
+    SEASONS: 0x8CB24C92DC969AFB,  # ts4m_DeathMenu_Category_Seasons
+    ECO_LIFESTYLE: 0xCD715DB49D53920F,  # ts4m_DeathMenu_Category_EcoLifestyle
+    SNOWY_ESCAPE: 0x933C537251944876,  # ts4m_DeathMenu_Category_SnowyEscape
+    COTTAGE_LIVING: 0xCAD8C94D49E819D5,  # ts4m_DeathMenu_Category_CottageLiving
+    FOR_RENT: 0xCE9189F718B16391,  # ts4m_DeathMenu_Category_ForRent
+    SPA_DAY: 0xCD88AED462552E2F,  # ts4m_DeathMenu_Category_SpaDay
+    JUNGLE_ADVENTURE: 0xC580187BC2143CF8,  # ts4m_DeathMenu_Category_JungleAdventure
 }

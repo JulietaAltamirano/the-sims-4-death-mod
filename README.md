@@ -1,7 +1,7 @@
 # Death Menu
 
 A mod for The Sims 4 that adds a "Death..." menu to Sims, to choose how they die.
-It is in early development: it offers some of the base game deaths.
+It is in early development: it offers some of the deaths of the base game and of its packs.
 
 It works with the base game alone and with any expansion, game and stuff packs. A death that needs packs is offered only when all of
 them are available, and adding, removing or turning off a pack is picked up when the game restarts, with nothing to configure.
@@ -47,15 +47,30 @@ Its texts are in English only for now, so with the game in another language the 
 | Natural | Elder exhaustion | Elder |
 | Natural | Hunger | Teen to elder |
 | Natural | Old age | Elder |
+| Pack-specific > Cottage Living | Killer chicken | Teen to elder |
+| Pack-specific > Cottage Living | Killer rabbit | Teen to elder |
+| Pack-specific > Eco Lifestyle | Flies | Teen to elder |
+| Pack-specific > For Rent | Mold | Teen to elder |
+| Pack-specific > Jungle Adventure | Poison | Teen to elder |
+| Pack-specific > Seasons | Death flower | Elder |
+| Pack-specific > Seasons | Lightning | Teen to elder |
+| Pack-specific > Snowy Escape | Climbing fall | Teen to elder |
+| Pack-specific > Spa Day | Steam | Teen to elder |
+
+Each submenu of Pack-specific is named after the pack its deaths need, and is not shown without that pack.
 
 Picking a death kills the Sim without asking for confirmation. Save before using it if you want to keep the Sim.
 
 Some deaths are shown disabled, with a tooltip saying what is missing, until the Sim is where the game can run them:
 drowning needs the Sim to be swimming in a pool, and meteorite needs the Sim to be outdoors.
 
-The menu only offers the deaths the Sim's age allows, as the game's own tuning for each death sets them. Old age and elder
-exhaustion are the exception: the tuning allows them from teen on, but the mod offers them to elders only. Babies, infants and
-toddlers do not see **Death...** at all.
+The menu only offers the deaths the Sim's age allows, as the game's own tuning for each death sets them, with these exceptions:
+
+- Old age and elder exhaustion are offered to elders only, although the tuning allows them from teen on.
+- Death flower is offered to elders only and steam from teen on, although the tuning allows teens and children respectively. At those
+  ages the game does not finish the death: the Sim does not become a ghost, and the family tree does not show it.
+
+Babies, infants and toddlers do not see **Death...** at all.
 
 A Sim whose pregnancy is showing does not see **Death...** either, because the game refuses these deaths from the first trimester
 on. Before the pregnancy shows, the menu works as usual.

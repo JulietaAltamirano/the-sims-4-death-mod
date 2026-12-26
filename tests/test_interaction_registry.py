@@ -45,7 +45,7 @@ def game(monkeypatch: pytest.MonkeyPatch) -> SimpleNamespace:
     sim_tuning = SimpleNamespace(_super_affordances=("existing",))
     interaction = object()
     objects = FakeManager(types.OBJECT, {interaction_registry.SIM_TUNING_ID: sim_tuning})
-    native = {entry.native_interaction_id: object() for entry in base_game.ENTRIES}
+    native = {entry.native_interaction_id: object() for entry in pack_modules.load_entries()}
     interactions = FakeManager(types.INTERACTION, {interaction_registry.INTERACTION_ID: interaction, **native})
     categories = FakeManager(types.PIE_MENU_CATEGORY, {category_id: object() for category_id in menu_categories.CATEGORY_IDS.values()})
     managers = {manager.TYPE: manager for manager in (objects, interactions, categories)}
@@ -148,7 +148,7 @@ def test_catalog_is_loaded_before_the_menu_is_added(game: SimpleNamespace, monke
 
     load_all(game)
 
-    assert seen == [base_game.ENTRIES]
+    assert seen == [pack_modules.load_entries()]
 
 
 def test_second_load_round_keeps_one_copy_of_each_death(game: SimpleNamespace, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -158,7 +158,7 @@ def test_second_load_round_keeps_one_copy_of_each_death(game: SimpleNamespace, m
     load_all(game)
     load_all(game)
 
-    assert death_catalog.active_entries() == base_game.ENTRIES
+    assert death_catalog.active_entries() == pack_modules.load_entries()
 
 
 def test_death_with_an_interaction_that_is_not_loaded_is_dropped_and_logged(
@@ -171,7 +171,7 @@ def test_death_with_an_interaction_that_is_not_loaded_is_dropped_and_logged(
 
     load_all(game)
 
-    assert death_catalog.active_entries() == base_game.ENTRIES[1:]
+    assert death_catalog.active_entries() == pack_modules.load_entries()[1:]
     assert repr(missing.death_id) in game.messages[0] and str(missing.native_interaction_id) in game.messages[0]
     assert game.sim_tuning._super_affordances == ("existing", game.interaction)
 

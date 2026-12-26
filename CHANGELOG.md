@@ -5,6 +5,15 @@
 ### Added
 
 - Deaths that need packs are only offered when all of those packs are available, checked each time the game starts.
+- A submenu per pack inside Pack-specific, shown only with its pack.
+- "Killer chicken" and "Killer rabbit" options in Cottage Living, for teens and older.
+- "Flies" option in Eco Lifestyle, for teens and older.
+- "Mold" option in For Rent, for teens and older.
+- "Poison" option in Jungle Adventure, for teens and older.
+- "Death flower" option in Seasons, for elders only.
+- "Lightning" option in Seasons, for teens and older.
+- "Climbing fall" option in Snowy Escape, for teens and older.
+- "Steam" option in Spa Day, for teens and older.
 
 ### Changed
 

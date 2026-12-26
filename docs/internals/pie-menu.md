@@ -20,6 +20,8 @@ Confirmed in-game on 2026-12-15 in build `1.130.84.1020`, in the menu opened wit
   `potential_interactions` yields them. Confirmed on 2026-12-25 in build `1.130.87.1020`, with the game in English.
 - With `_collapsible = False`, a category that holds a single option still shows as a submenu.
 - A higher `_display_priority` is shown first, clockwise from the top of the pie menu.
+- Subcategories with the same `_display_priority` show in alphabetical order of their names. Confirmed on 2026-12-26 in build
+  `1.130.87.1020`, with the game in English.
 - `get_pie_menu_category` must return the loaded category tuning, not its id.
 - Read from the code: one interaction class can offer several menu items. `potential_interactions` yields one `AffordanceObjectPair`
   per item, and its extra arguments reach `__init__`, `_get_name` and `get_pie_menu_category`
