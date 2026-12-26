@@ -5,6 +5,7 @@ from death_menu import pack_modules
 
 
 TEEN_AND_OLDER = frozenset(("TEEN", "YOUNGADULT", "ADULT", "ELDER"))
+CHILD_AND_OLDER = TEEN_AND_OLDER | {"CHILD"}
 
 # Death id, name key, category, native interaction, ages and packs, as the TS4M-33 analysis defines them.
 PACK_DEATHS = (
@@ -15,6 +16,7 @@ PACK_DEATHS = (
     ("killer_chicken", 0xD81DF260, menu_categories.COTTAGE_LIVING, 267938, TEEN_AND_OLDER, ("EP11",)),
     ("killer_rabbit", 0x7410FB43, menu_categories.COTTAGE_LIVING, 259990, TEEN_AND_OLDER, ("EP11",)),
     ("mold", 0x512BBCAA, menu_categories.FOR_RENT, 343783, TEEN_AND_OLDER, ("EP15",)),
+    ("steam", 0x91C75E6E, menu_categories.SPA_DAY, 119504, CHILD_AND_OLDER, ("GP02",)),
 )
 
 
