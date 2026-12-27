@@ -37,6 +37,8 @@ SUBMENU_CATEGORIES[menu_categories.COTTAGE_LIVING] = ("death-menu-category-cotta
 SUBMENU_CATEGORIES[menu_categories.FOR_RENT] = ("death-menu-category-for-rent.xml", PACK_SPECIFIC_ID)
 SUBMENU_CATEGORIES[menu_categories.SPA_DAY] = ("death-menu-category-spa-day.xml", PACK_SPECIFIC_ID)
 SUBMENU_CATEGORIES[menu_categories.JUNGLE_ADVENTURE] = ("death-menu-category-jungle-adventure.xml", PACK_SPECIFIC_ID)
+SUBMENU_CATEGORIES[menu_categories.MY_FIRST_PET] = ("death-menu-category-my-first-pet.xml", PACK_SPECIFIC_ID)
+SUBMENU_CATEGORIES[menu_categories.HIGH_SCHOOL_YEARS] = ("death-menu-category-high-school-years.xml", PACK_SPECIFIC_ID)
 
 
 def read_tuning(file_name: str) -> ElementTree.Element:
@@ -155,6 +157,7 @@ def test_category_names_leave_the_ellipsis_to_the_game() -> None:
     assert names == [
         "Death", "Accidents", "Emotional", "Natural", "Supernatural", "Pack-specific",
         "Seasons", "Eco Lifestyle", "Snowy Escape", "Cottage Living", "For Rent", "Spa Day", "Jungle Adventure",
+        "My First Pet", "High School Years",
     ]
 
 

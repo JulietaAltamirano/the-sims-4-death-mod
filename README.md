@@ -51,9 +51,14 @@ Its texts are in English only for now, so with the game in another language the 
 | Pack-specific > Cottage Living | Killer rabbit | Teen to elder |
 | Pack-specific > Eco Lifestyle | Flies | Teen to elder |
 | Pack-specific > For Rent | Mold | Teen to elder |
+| Pack-specific > High School Years | Stink capsule | Teen to elder |
+| Pack-specific > High School Years | Urban myth | Teen to elder |
 | Pack-specific > Jungle Adventure | Poison | Teen to elder |
+| Pack-specific > My First Pet | Rabid rodent fever | Teen to elder |
 | Pack-specific > Seasons | Death flower | Elder |
+| Pack-specific > Seasons | Freezing | Child to elder |
 | Pack-specific > Seasons | Lightning | Teen to elder |
+| Pack-specific > Seasons | Overheating | Child to elder |
 | Pack-specific > Snowy Escape | Climbing fall | Teen to elder |
 | Pack-specific > Spa Day | Steam | Teen to elder |
 
@@ -61,8 +66,14 @@ Each submenu of Pack-specific is named after the pack its deaths need, and is no
 
 Picking a death kills the Sim without asking for confirmation. Save before using it if you want to keep the Sim.
 
-Some deaths are shown disabled, with a tooltip saying what is missing, until the Sim is where the game can run them:
-drowning needs the Sim to be swimming in a pool, and meteorite needs the Sim to be outdoors.
+Some deaths are shown disabled, with a tooltip saying what is missing, until the Sim meets what the game asks to run them:
+
+| Death | The Sim needs to |
+| --- | --- |
+| Drowning | Be swimming in a pool |
+| Meteorite | Be outdoors |
+| Freezing, Overheating, Rabid rodent fever | Be out of the water |
+| Stink capsule, Urban myth | Be a teen or have the Authentic Prankster trait |
 
 The menu only offers the deaths the Sim's age allows, as the game's own tuning for each death sets them, with these exceptions:
 
@@ -70,7 +81,7 @@ The menu only offers the deaths the Sim's age allows, as the game's own tuning f
 - Death flower is offered to elders only and steam from teen on, although the tuning allows teens and children respectively. At those
   ages the game does not finish the death: the Sim does not become a ghost, and the family tree does not show it.
 
-Babies, infants and toddlers do not see **Death...** at all.
+Babies, infants and toddlers do not see **Death...** at all, and neither does a sleeping Sim.
 
 A Sim whose pregnancy is showing does not see **Death...** either, because the game refuses these deaths from the first trimester
 on. Before the pregnancy shows, the menu works as usual.

@@ -1,23 +1,33 @@
 import pytest
 
+from death_menu import death_catalog
 from death_menu import menu_categories
 from death_menu import pack_modules
 
 
 TEEN_AND_OLDER = frozenset(("TEEN", "YOUNGADULT", "ADULT", "ELDER"))
 ELDER_ONLY = frozenset(("ELDER",))
+CHILD_AND_OLDER = TEEN_AND_OLDER | {"CHILD"}
+NO_CONDITIONS = ()
+OUT_OF_WATER = (death_catalog.OUT_OF_WATER,)
+TEEN_OR_PRANKSTER = (death_catalog.TEEN_OR_PRANKSTER,)
 
-# Death id, name key, category, native interaction, ages and packs, as the TS4M-33 analysis defines them.
+# Death id, name key, category, native interaction, ages, packs and conditions, as the TS4M-33 analysis defines them.
 PACK_DEATHS = (
-    ("lightning", 0x31754570, menu_categories.SEASONS, 186301, TEEN_AND_OLDER, ("EP05",)),
-    ("death_flower", 0x43D223F5, menu_categories.SEASONS, 190745, ELDER_ONLY, ("EP05",)),
-    ("flies", 0x797374D9, menu_categories.ECO_LIFESTYLE, 231091, TEEN_AND_OLDER, ("EP09",)),
-    ("falling", 0x727E4D7B, menu_categories.SNOWY_ESCAPE, 250185, TEEN_AND_OLDER, ("EP10",)),
-    ("killer_chicken", 0xD81DF260, menu_categories.COTTAGE_LIVING, 267938, TEEN_AND_OLDER, ("EP11",)),
-    ("killer_rabbit", 0x7410FB43, menu_categories.COTTAGE_LIVING, 259990, TEEN_AND_OLDER, ("EP11",)),
-    ("mold", 0x512BBCAA, menu_categories.FOR_RENT, 343783, TEEN_AND_OLDER, ("EP15",)),
-    ("steam", 0x91C75E6E, menu_categories.SPA_DAY, 119504, TEEN_AND_OLDER, ("GP02",)),
-    ("poison", 0xC891A7FE, menu_categories.JUNGLE_ADVENTURE, 176190, TEEN_AND_OLDER, ("GP06",)),
+    ("lightning", 0x31754570, menu_categories.SEASONS, 186301, TEEN_AND_OLDER, ("EP05",), NO_CONDITIONS),
+    ("death_flower", 0x43D223F5, menu_categories.SEASONS, 190745, ELDER_ONLY, ("EP05",), NO_CONDITIONS),
+    ("overheating", 0x782ABFEA, menu_categories.SEASONS, 183022, CHILD_AND_OLDER, ("EP05",), OUT_OF_WATER),
+    ("freezing", 0x70533E2E, menu_categories.SEASONS, 182162, CHILD_AND_OLDER, ("EP05",), OUT_OF_WATER),
+    ("flies", 0x797374D9, menu_categories.ECO_LIFESTYLE, 231091, TEEN_AND_OLDER, ("EP09",), NO_CONDITIONS),
+    ("falling", 0x727E4D7B, menu_categories.SNOWY_ESCAPE, 250185, TEEN_AND_OLDER, ("EP10",), NO_CONDITIONS),
+    ("killer_chicken", 0xD81DF260, menu_categories.COTTAGE_LIVING, 267938, TEEN_AND_OLDER, ("EP11",), NO_CONDITIONS),
+    ("killer_rabbit", 0x7410FB43, menu_categories.COTTAGE_LIVING, 259990, TEEN_AND_OLDER, ("EP11",), NO_CONDITIONS),
+    ("stink_capsule", 0x18C492A6, menu_categories.HIGH_SCHOOL_YEARS, 284361, TEEN_AND_OLDER, ("EP12",), TEEN_OR_PRANKSTER),
+    ("urban_myth", 0x08C7CA0C, menu_categories.HIGH_SCHOOL_YEARS, 284362, TEEN_AND_OLDER, ("EP12",), TEEN_OR_PRANKSTER),
+    ("mold", 0x512BBCAA, menu_categories.FOR_RENT, 343783, TEEN_AND_OLDER, ("EP15",), NO_CONDITIONS),
+    ("steam", 0x91C75E6E, menu_categories.SPA_DAY, 119504, TEEN_AND_OLDER, ("GP02",), NO_CONDITIONS),
+    ("poison", 0xC891A7FE, menu_categories.JUNGLE_ADVENTURE, 176190, TEEN_AND_OLDER, ("GP06",), NO_CONDITIONS),
+    ("rodent_fever", 0x2644A0E2, menu_categories.MY_FIRST_PET, 181916, TEEN_AND_OLDER, ("SP14",), OUT_OF_WATER),
 )
 
 
@@ -27,18 +37,18 @@ def pack_entries() -> dict:
 
 
 @pytest.mark.parametrize(
-    "death_id, name_key_id, category, interaction_id, ages, required_packs",
+    "death_id, name_key_id, category, interaction_id, ages, required_packs, conditions",
     PACK_DEATHS,
     ids=[death[0] for death in PACK_DEATHS],
 )
 def test_pack_death_matches_the_game_tuning(
-    death_id: str, name_key_id: int, category: str, interaction_id: int, ages: frozenset, required_packs: tuple
+    death_id: str, name_key_id: int, category: str, interaction_id: int, ages: frozenset, required_packs: tuple, conditions: tuple
 ) -> None:
-    """When the entries are read, each pack death has its name, category, interaction, ages and packs, and no condition."""
+    """When the entries are read, each pack death has its name, category, interaction, ages, packs and conditions."""
     entry = pack_entries()[death_id]
 
     assert (entry.name_key_id, entry.category, entry.native_interaction_id) == (name_key_id, category, interaction_id)
-    assert (entry.ages, entry.required_packs, entry.conditions) == (ages, required_packs, ())
+    assert (entry.ages, entry.required_packs, entry.conditions) == (ages, required_packs, conditions)
     assert entry.blocked_by_pregnancy
 
 

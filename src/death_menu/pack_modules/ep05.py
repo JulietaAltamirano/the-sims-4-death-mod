@@ -2,6 +2,7 @@
 
 from typing import Tuple
 
+from death_menu import death_catalog
 from death_menu import menu_categories
 from death_menu.death_catalog import DeathEntry
 
@@ -26,5 +27,30 @@ ENTRIES: Tuple[DeathEntry, ...] = (
         # Sim does not become a ghost and the family tree does not show the death.
         ages=frozenset(("ELDER",)),
         required_packs=("EP05",),
+    ),
+    DeathEntry(
+        death_id="overheating",
+        name_key_id=0x782ABFEA,  # DeathMenu_Death_Overheating: "Overheating"
+        category=menu_categories.SEASONS,
+        native_interaction_id=183022,  # death_Overheat
+        # From the tests of death_Overheat, in the tuning of build 1.130.87.1020.
+        ages=frozenset(("CHILD", "TEEN", "YOUNGADULT", "ADULT", "ELDER")),
+        required_packs=("EP05",),
+        # death_Overheat requires the Sim not to be in swimmable water. It also requires it to be awake,
+        # which needs no condition: the menu is not offered on a sleeping Sim.
+        conditions=(death_catalog.OUT_OF_WATER,),
+    ),
+    DeathEntry(
+        death_id="freezing",
+        name_key_id=0x70533E2E,  # DeathMenu_Death_Freezing: "Freezing"
+        category=menu_categories.SEASONS,
+        native_interaction_id=182162,  # death_Frozen
+        # From the tests of death_Frozen, in the tuning of build 1.130.87.1020.
+        ages=frozenset(("CHILD", "TEEN", "YOUNGADULT", "ADULT", "ELDER")),
+        # The base game ships this interaction too, so only the pack filter keeps it to EP05.
+        required_packs=("EP05",),
+        # death_Frozen requires the Sim not to be in swimmable water. It also requires it to be awake,
+        # which needs no condition: the menu is not offered on a sleeping Sim.
+        conditions=(death_catalog.OUT_OF_WATER,),
     ),
 )

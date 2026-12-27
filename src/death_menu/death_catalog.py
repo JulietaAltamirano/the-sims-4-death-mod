@@ -16,7 +16,9 @@ AGE_NAMES: FrozenSet[str] = frozenset(
 # Ids of the extra checks that an entry may name. The checks themselves read the game, so they live in death_conditions.
 SWIMMING_IN_POOL = "swimming_in_pool"
 OUTDOORS = "outdoors"
-KNOWN_CONDITIONS: FrozenSet[str] = frozenset((SWIMMING_IN_POOL, OUTDOORS))
+OUT_OF_WATER = "out_of_water"
+TEEN_OR_PRANKSTER = "teen_or_prankster"
+KNOWN_CONDITIONS: FrozenSet[str] = frozenset((SWIMMING_IN_POOL, OUTDOORS, OUT_OF_WATER, TEEN_OR_PRANKSTER))
 
 # Set when the load-complete callback runs, so that the menu reads one catalog instead of rebuilding it for every Sim.
 _active_catalog: Tuple["DeathEntry", ...] = ()

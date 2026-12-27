@@ -17,9 +17,13 @@
     "0x9EB7C44A": "Elder exhaustion",
     "0xCB1AA763": "Must be swimming in a pool.",
     "0x90139E20": "Must be outdoors.",
+    "0xC8C103AB": "Cannot be in the water.",
+    "0x7A4DFF52": "Must have the Authentic Prankster trait.",
     "0x7A8B85D0": "Seasons",
     "0x31754570": "Lightning",
     "0x43D223F5": "Death flower",
+    "0x782ABFEA": "Overheating",
+    "0x70533E2E": "Freezing",
     "0xC9881966": "Eco Lifestyle",
     "0x797374D9": "Flies",
     "0x572716A1": "Snowy Escape",
@@ -32,5 +36,10 @@
     "0x6E69C27A": "Spa Day",
     "0x91C75E6E": "Steam",
     "0x26C54393": "Jungle Adventure",
-    "0xC891A7FE": "Poison"
+    "0xC891A7FE": "Poison",
+    "0x58576301": "My First Pet",
+    "0x2644A0E2": "Rabid rodent fever",
+    "0x826EA9AC": "High School Years",
+    "0x18C492A6": "Stink capsule",
+    "0x08C7CA0C": "Urban myth"
 }
