@@ -4,7 +4,7 @@ from typing import Tuple
 
 from death_menu import death_catalog
 from death_menu import menu_categories
-from death_menu.death_catalog import DeathEntry
+from death_menu.death_catalog import DeathEntry, DeathVariant
 
 
 ENTRIES: Tuple[DeathEntry, ...] = (
@@ -24,6 +24,8 @@ ENTRIES: Tuple[DeathEntry, ...] = (
         native_interaction_id=8650,  # death_Electrocution
         # From the `sim_info` test in the test_globals of death_Electrocution, in the tuning of build 1.130.87.1020.
         ages=frozenset(("TEEN", "YOUNGADULT", "ADULT", "ELDER")),
+        # death_Electrocution is refused in the jungle region of GP06, where the game uses death_Electrocution_Jungle instead.
+        variants=(DeathVariant(death_catalog.IN_JUNGLE, 182673),),
     ),
     DeathEntry(
         death_id="drowning",
