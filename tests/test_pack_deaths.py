@@ -8,6 +8,7 @@ from death_menu import pack_modules
 TEEN_AND_OLDER = frozenset(("TEEN", "YOUNGADULT", "ADULT", "ELDER"))
 ELDER_ONLY = frozenset(("ELDER",))
 CHILD_AND_OLDER = TEEN_AND_OLDER | {"CHILD"}
+ADULTS = frozenset(("YOUNGADULT", "ADULT", "ELDER"))
 NO_CONDITIONS = ()
 OUT_OF_WATER = (death_catalog.OUT_OF_WATER,)
 TEEN_OR_PRANKSTER = (death_catalog.TEEN_OR_PRANKSTER,)
@@ -25,6 +26,7 @@ PACK_DEATHS = (
     ("stink_capsule", 0x18C492A6, menu_categories.HIGH_SCHOOL_YEARS, 284361, TEEN_AND_OLDER, ("EP12",), TEEN_OR_PRANKSTER),
     ("urban_myth", 0x08C7CA0C, menu_categories.HIGH_SCHOOL_YEARS, 284362, TEEN_AND_OLDER, ("EP12",), TEEN_OR_PRANKSTER),
     ("mold", 0x512BBCAA, menu_categories.FOR_RENT, 343783, TEEN_AND_OLDER, ("EP15",), NO_CONDITIONS),
+    ("broken_heart", 0xA32A58EB, menu_categories.LOVESTRUCK, 377381, ADULTS, ("EP16",), NO_CONDITIONS),
     ("steam", 0x91C75E6E, menu_categories.SPA_DAY, 119504, TEEN_AND_OLDER, ("GP02",), NO_CONDITIONS),
     ("poison", 0xC891A7FE, menu_categories.JUNGLE_ADVENTURE, 176190, TEEN_AND_OLDER, ("GP06",), NO_CONDITIONS),
     ("rodent_fever", 0x2644A0E2, menu_categories.MY_FIRST_PET, 181916, TEEN_AND_OLDER, ("SP14",), OUT_OF_WATER),
@@ -50,6 +52,13 @@ def test_pack_death_matches_the_game_tuning(
     assert (entry.name_key_id, entry.category, entry.native_interaction_id) == (name_key_id, category, interaction_id)
     assert (entry.ages, entry.required_packs, entry.conditions) == (ages, required_packs, conditions)
     assert entry.blocked_by_pregnancy
+
+
+def test_broken_heart_has_the_food_sharing_variant() -> None:
+    """When the entries are read, broken heart runs the food-sharing interaction for a Sim with that buff, and no other has variants."""
+    variants = {death_id: entry.variants for death_id, entry in pack_entries().items() if entry.variants}
+
+    assert variants == {"broken_heart": (death_catalog.DeathVariant(death_catalog.HAS_FOOD_SHARING_BUFF, 377382),)}
 
 
 def test_no_pack_death_is_missing_from_the_expected_ones() -> None:
