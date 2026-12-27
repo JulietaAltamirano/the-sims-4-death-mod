@@ -49,3 +49,6 @@ Confirmed in-game on 2026-12-25 in build `1.130.87.1020`, in the menu opened wit
 - An item that fails with a tooltip shows disabled, with that text as its tooltip, while the other items of the same interaction
   class stay enabled.
 - A Sim swimming in a pool can be Shift+Clicked and shows its pie menu.
+- A category whose only item is disabled shows disabled itself. Confirmed on 2026-12-27 in build `1.130.87.1020`.
+- An interaction added by a script mod to Sims is not offered on a sleeping Sim. Confirmed on 2026-12-27 in build `1.130.87.1020`;
+  the cause was not read from the code.

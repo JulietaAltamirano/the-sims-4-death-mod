@@ -96,3 +96,12 @@ Their `target_type` is `OBJECT`. The animations of all but `death_Elder_DeathInS
 - `si_Touching_GiveGift_FlowerArrangement_ScentDeathFlower` (`187645`) continues into `death_ElderExhaustion_DeathFlower` on the Sim that
   receives the flower. If that Sim is a `TEEN`, `YOUNGADULT` or `ADULT` and not a ghost, it continues into
   `flowerArrangement_ScentResponse_DeathFlower` (`186879`) instead, which is not a death.
+
+Confirmed in-game on 2026-12-27 in build `1.130.87.1020`:
+
+- `death_Overheat`, `death_Frozen`, `death_RodentDisease`, `death_StinkBomb` and `death_UrbanMyth`, pushed with no target on a Sim from
+  a pie menu option, without their natural trigger, each run the whole death: the Grim Reaper arrives, the Sim becomes a ghost, and a
+  gravestone or urn is created. The family tree shows the cause, also after saving and reloading.
+- The same holds for `death_Overheat` and `death_Frozen` on a child.
+- "Not in swimmable water" also covers a pool: a push of `death_Overheat` or `death_Frozen` on a Sim swimming in one is refused. The
+  refusal reported a water height of 2.875 and the wading interval 0.4 to 1.27.
