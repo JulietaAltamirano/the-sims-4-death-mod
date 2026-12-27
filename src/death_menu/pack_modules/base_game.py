@@ -34,8 +34,9 @@ ENTRIES: Tuple[DeathEntry, ...] = (
         native_interaction_id=103463,  # death_Drown
         # From the `sim_info` test in the test_globals of death_Drown, in the tuning of build 1.130.87.1020.
         ages=frozenset(("CHILD", "TEEN", "YOUNGADULT", "ADULT", "ELDER")),
-        # death_Drown requires the Sim to be swimming in a pool.
-        conditions=(death_catalog.SWIMMING_IN_POOL,),
+        # death_Drown requires the Sim to be swimming in a pool, and Death_Drowning_Ocean in the ocean.
+        conditions=(death_catalog.SWIMMING,),
+        variants=(DeathVariant(death_catalog.IN_OCEAN, 211504),),
     ),
     DeathEntry(
         death_id="meteorite",

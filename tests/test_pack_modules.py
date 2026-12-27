@@ -62,15 +62,16 @@ def test_electrocution_entry_matches_the_game_tuning() -> None:
     assert electrocution.variants == (death_catalog.DeathVariant(death_catalog.IN_JUNGLE, 182673),)
 
 
-def test_drowning_entry_needs_a_pool() -> None:
-    """When the entries are read, drowning is an Accidents death running death_Drown for children and older swimming in a pool."""
+def test_drowning_entry_needs_a_swimming_sim() -> None:
+    """When the entries are read, drowning is an Accidents death for children and older who swim, with an ocean variant."""
     drowning = {entry.death_id: entry for entry in base_game.ENTRIES}["drowning"]
 
     assert drowning.name_key_id == 0xB326A768
     assert drowning.category == menu_categories.ACCIDENTS
     assert drowning.native_interaction_id == 103463
     assert drowning.ages == {"CHILD", "TEEN", "YOUNGADULT", "ADULT", "ELDER"}
-    assert drowning.conditions == (death_catalog.SWIMMING_IN_POOL,)
+    assert drowning.conditions == (death_catalog.SWIMMING,)
+    assert drowning.variants == (death_catalog.DeathVariant(death_catalog.IN_OCEAN, 211504),)
 
 
 def test_meteorite_entry_needs_the_outdoors() -> None:

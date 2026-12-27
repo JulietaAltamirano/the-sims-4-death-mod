@@ -12,7 +12,7 @@ from death_menu import tuning_lookup
 
 STRINGS = Path(__file__).resolve().parents[1] / "package" / "strings" / "en-us.json"
 POOL_SURFACE = death_conditions.SurfaceType.SURFACETYPE_POOL
-POOL_KEY = 0xCB1AA763
+SWIMMING_KEY = 0xE0AE878C
 OUTDOORS_KEY = 0x90139E20
 OUT_OF_WATER_KEY = 0xC8C103AB
 TEEN_OR_PRANKSTER_KEY = 0x7A4DFF52
@@ -42,14 +42,14 @@ def test_every_tooltip_has_an_english_text() -> None:
     "sim, key",
     [
         (make_sim(), None),
-        (make_sim(surface="ground", in_pool=False), POOL_KEY),
-        (make_sim(in_pool=False), POOL_KEY),
+        (make_sim(surface="ground", in_pool=False), SWIMMING_KEY),
+        (make_sim(in_pool=False), None),
     ],
     ids=["in_a_pool", "on_land", "in_the_ocean"],
 )
-def test_swimming_in_pool_needs_the_pool_surface_and_a_pool(sim: SimpleNamespace, key: Any) -> None:
-    """When the Sim is on a pool surface inside a pool, the condition holds; on land or in the ocean it does not."""
-    assert death_conditions.unmet_tooltip_key(sim, (death_catalog.SWIMMING_IN_POOL,)) == key
+def test_swimming_needs_the_pool_surface(sim: SimpleNamespace, key: Any) -> None:
+    """When the Sim swims in a pool or in the ocean, the condition holds; on land it does not."""
+    assert death_conditions.unmet_tooltip_key(sim, (death_catalog.SWIMMING,)) == key
 
 
 @pytest.mark.parametrize(
@@ -115,9 +115,9 @@ def test_no_conditions_leave_nothing_unmet() -> None:
 
 def test_first_unmet_condition_gives_the_tooltip() -> None:
     """When two conditions do not hold, the tooltip key of the first one is returned."""
-    sim = make_sim(in_pool=False, is_outside=False)
+    sim = make_sim(surface="ground", in_pool=False, is_outside=False)
 
-    assert death_conditions.unmet_tooltip_key(sim, (death_catalog.OUTDOORS, death_catalog.SWIMMING_IN_POOL)) == OUTDOORS_KEY
+    assert death_conditions.unmet_tooltip_key(sim, (death_catalog.OUTDOORS, death_catalog.SWIMMING)) == OUTDOORS_KEY
 
 
 def test_check_that_raises_counts_as_unmet_and_is_logged(messages: List[str]) -> None:
