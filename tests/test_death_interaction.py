@@ -105,6 +105,22 @@ def test_picked_entry_requests_its_native_death_for_the_sim(
     request_death.assert_called_once_with(interaction.target, 123)
 
 
+def test_picked_entry_requests_the_interaction_its_situation_needs(
+    death_interaction: ModuleType, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """When the Sim's situation calls for another interaction, that one is requested instead of the entry's own."""
+    request_death = Mock(return_value=True)
+    interaction_id_for = Mock(return_value=456)
+    monkeypatch.setattr(death_manager, "request_death", request_death)
+    monkeypatch.setattr(death_interaction.death_variants, "interaction_id_for", interaction_id_for)
+    interaction = make_interaction(death_interaction, make_entry(native_interaction_id=123))
+
+    run_to_end(interaction._run_interaction_gen(None))
+
+    interaction_id_for.assert_called_once_with(interaction.target, interaction.entry)
+    request_death.assert_called_once_with(interaction.target, 456)
+
+
 def test_logging_failure_does_not_stop_the_interaction(death_interaction: ModuleType, messages: List[str]) -> None:
     """When the Sim cannot be read while running, the error is logged and the game's run step still runs."""
     interaction = make_interaction(death_interaction, make_entry())

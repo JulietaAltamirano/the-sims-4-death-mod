@@ -20,8 +20,21 @@ OUT_OF_WATER = "out_of_water"
 TEEN_OR_PRANKSTER = "teen_or_prankster"
 KNOWN_CONDITIONS: FrozenSet[str] = frozenset((SWIMMING_IN_POOL, OUTDOORS, OUT_OF_WATER, TEEN_OR_PRANKSTER))
 
+# Ids of the situations that a variant may name. Their checks live in death_variants.
+IN_OCEAN = "in_ocean"
+IN_JUNGLE = "in_jungle"
+HAS_FOOD_SHARING_BUFF = "has_food_sharing_buff"
+KNOWN_SITUATIONS: FrozenSet[str] = frozenset((IN_OCEAN, IN_JUNGLE, HAS_FOOD_SHARING_BUFF))
+
 # Set when the load-complete callback runs, so that the menu reads one catalog instead of rebuilding it for every Sim.
 _active_catalog: Tuple["DeathEntry", ...] = ()
+
+
+# Class responsibility: Name the interaction that replaces a death's own one in a given situation.
+@dataclass(frozen=True)
+class DeathVariant:
+    situation: str
+    native_interaction_id: int
 
 
 # Class responsibility: Describe one death: how the menu shows it, how the game runs it and who can have it.
@@ -41,6 +54,8 @@ class DeathEntry:
     conditions: Tuple[str, ...] = ()
     # Whether the death's tuning has testSet_PregnantDisallow, which refuses it from the first trimester on.
     blocked_by_pregnancy: bool = True
+    # The first one whose situation holds replaces native_interaction_id.
+    variants: Tuple[DeathVariant, ...] = ()
 
 
 def build_catalog(entries: Iterable[DeathEntry]) -> Tuple[DeathEntry, ...]:
@@ -84,6 +99,9 @@ def _invalid_reason(entry: DeathEntry, used_ids: Set[str], used_name_keys: Set[i
     unknown_conditions = [condition for condition in entry.conditions if condition not in KNOWN_CONDITIONS]
     if unknown_conditions:
         return "unknown conditions: {}".format(", ".join(unknown_conditions))
+    unknown_situations = [variant.situation for variant in entry.variants if variant.situation not in KNOWN_SITUATIONS]
+    if unknown_situations:
+        return "unknown situations: {}".format(", ".join(unknown_situations))
     return None
 
 

@@ -15,6 +15,7 @@ from death_menu import age_restrictions
 from death_menu import death_catalog
 from death_menu import death_conditions
 from death_menu import death_manager
+from death_menu import death_variants
 from death_menu import localization
 from death_menu import log
 from death_menu import menu_categories
@@ -73,7 +74,9 @@ class DeathMenuInteraction(ImmediateSuperInteraction):
     def _run_interaction_gen(self, timeline: Any) -> Generator[Any, Any, Any]:
         """Run the native death of the picked entry."""
         try:
-            death_manager.request_death(self.target, self.entry.native_interaction_id)
+            # Chosen when the option is picked, because the Sim may have moved since the menu opened.
+            interaction_id = death_variants.interaction_id_for(self.target, self.entry)
+            death_manager.request_death(self.target, interaction_id)
         except Exception:
             log.log(traceback.format_exc())
         result = yield from super()._run_interaction_gen(timeline)
