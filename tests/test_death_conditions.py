@@ -7,6 +7,7 @@ import pytest
 
 from death_menu import death_catalog
 from death_menu import death_conditions
+from death_menu import tuning_lookup
 
 
 STRINGS = Path(__file__).resolve().parents[1] / "package" / "strings" / "en-us.json"
@@ -83,8 +84,8 @@ def test_out_of_water_needs_a_sim_that_is_not_swimming(sim: SimpleNamespace, key
 def load_tunings(monkeypatch: pytest.MonkeyPatch, tunings: Dict[int, str]) -> None:
     """Make the game's instance managers hold the given tunings, keyed by their id."""
     manager = SimpleNamespace(types=tunings)
-    monkeypatch.setattr(death_conditions.services, "get_instance_manager", lambda _: manager)
-    monkeypatch.setattr(death_conditions.sims4.resources, "get_resource_key", lambda tuning_id, _: tuning_id)
+    monkeypatch.setattr(tuning_lookup.services, "get_instance_manager", lambda _: manager)
+    monkeypatch.setattr(tuning_lookup.sims4.resources, "get_resource_key", lambda tuning_id, _: tuning_id)
 
 
 @pytest.mark.parametrize(

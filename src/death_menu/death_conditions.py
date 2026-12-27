@@ -4,12 +4,12 @@ import traceback
 from dataclasses import dataclass
 from typing import Any, Callable, Dict, Iterable, Optional
 
-import services
 import sims4.resources
 from routing import SurfaceType
 
 from death_menu import death_catalog
 from death_menu import log
+from death_menu import tuning_lookup
 
 
 # trait_TeenPranks_Prankster, which testSet_TeenPranks_AgeorTrait accepts in place of being a teen, in the tuning of build
@@ -41,15 +41,9 @@ def _is_teen_or_prankster(sim: Any) -> bool:
     # Their death interactions do not test this, only what causes them does.
     if sim.sim_info.age.name == "TEEN":
         return True
-    trait = _loaded_tuning(sims4.resources.Types.TRAIT, PRANKSTER_TRAIT_ID)
+    trait = tuning_lookup.loaded_tuning(sims4.resources.Types.TRAIT, PRANKSTER_TRAIT_ID)
     # The trait comes with a pack, so without it no Sim has it.
     return trait is not None and bool(sim.sim_info.has_trait(trait))
-
-
-def _loaded_tuning(manager_type: Any, tuning_id: int) -> Any:
-    """Return the loaded tuning with the id, or None when the game has not loaded it."""
-    tuning_key = sims4.resources.get_resource_key(tuning_id, manager_type)
-    return services.get_instance_manager(manager_type).types.get(tuning_key)
 
 
 def _is_outdoors(sim: Any) -> bool:
