@@ -54,6 +54,7 @@ Its texts are in English only for now, so with the game in another language the 
 | Pack-specific > High School Years | Stink capsule | Teen to elder |
 | Pack-specific > High School Years | Urban myth | Teen to elder |
 | Pack-specific > Jungle Adventure | Poison | Teen to elder |
+| Pack-specific > Lovestruck | Broken heart | Young adult to elder |
 | Pack-specific > My First Pet | Rabid rodent fever | Teen to elder |
 | Pack-specific > Seasons | Death flower | Elder |
 | Pack-specific > Seasons | Freezing | Child to elder |
@@ -70,10 +71,18 @@ Some deaths are shown disabled, with a tooltip saying what is missing, until the
 
 | Death | The Sim needs to |
 | --- | --- |
-| Drowning | Be swimming in a pool |
+| Drowning | Be swimming, in a pool or in the ocean |
 | Meteorite | Be outdoors |
 | Freezing, Overheating, Rabid rodent fever | Be out of the water |
 | Stink capsule, Urban myth | Be a teen or have the Authentic Prankster trait |
+
+Some options run a different version of the death depending on the Sim's situation, as the game itself does:
+
+| Death | Situation | What changes |
+| --- | --- | --- |
+| Broken heart | The Sim recently ate shared food alone and sad | The Sim chokes instead of collapsing |
+| Drowning | The Sim is swimming in the ocean | The Grim Reaper does not come, because the game does not call them for this death |
+| Electrocution | The Sim is in the jungle of Jungle Adventure | The game's jungle electrocution runs, because it refuses the usual one there |
 
 The menu only offers the deaths the Sim's age allows, as the game's own tuning for each death sets them, with these exceptions:
 
