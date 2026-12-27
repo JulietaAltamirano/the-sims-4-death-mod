@@ -22,7 +22,7 @@
 
 ### Changed
 
-- "Drowning" also works while the Sim swims in the ocean, where the Grim Reaper does not come.
+- "Drowning" also works while the Sim swims in the ocean.
 - "Electrocution" also works in the jungle of Jungle Adventure.
 - An error in one group of deaths or in one death is logged, and the other deaths are still offered.
 

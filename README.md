@@ -81,7 +81,7 @@ Some options run a different version of the death depending on the Sim's situati
 | Death | Situation | What changes |
 | --- | --- | --- |
 | Broken heart | The Sim recently ate shared food alone and sad | The Sim chokes instead of collapsing |
-| Drowning | The Sim is swimming in the ocean | The Grim Reaper does not come, because the game does not call them for this death |
+| Drowning | The Sim is swimming in the ocean | The game's ocean drowning runs |
 | Electrocution | The Sim is in the jungle of Jungle Adventure | The game's jungle electrocution runs, because it refuses the usual one there |
 
 The menu only offers the deaths the Sim's age allows, as the game's own tuning for each death sets them, with these exceptions:
