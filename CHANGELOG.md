@@ -12,6 +12,7 @@
 - "Stink capsule" and "Urban myth" options in High School Years, for teens and older, disabled unless the Sim is a teen or has the
   Authentic Prankster trait.
 - "Poison" option in Jungle Adventure, for teens and older.
+- "Broken heart" option in Lovestruck, for young adults and older.
 - "Rabid rodent fever" option in My First Pet, for teens and older, disabled while the Sim is in the water.
 - "Death flower" option in Seasons, for elders only.
 - "Lightning" option in Seasons, for teens and older.
@@ -21,6 +22,8 @@
 
 ### Changed
 
+- "Drowning" also works while the Sim swims in the ocean.
+- "Electrocution" also works in the jungle of Jungle Adventure.
 - An error in one group of deaths or in one death is logged, and the other deaths are still offered.
 
 ## 0.5.0 - 2026-12-25

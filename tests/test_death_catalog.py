@@ -71,14 +71,15 @@ def test_valid_entries_are_kept_in_their_order(messages: List[str]) -> None:
         ({"ages": frozenset({"ADULT", "GIANT"})}, "unknown ages: GIANT"),
         ({"excluded_occults": frozenset({"VAMPIRE", "HUMAN"})}, "it excludes HUMAN"),
         ({"conditions": ("unregistered",)}, "unknown conditions: unregistered"),
+        ({"variants": (death_catalog.DeathVariant("unregistered", 1),)}, "unknown situations: unregistered"),
     ],
     ids=[
         "same_id", "same_name_key", "unknown_category", "root_category", "pack_specific_category", "no_ages", "unknown_age",
-        "excludes_human", "unknown_condition",
+        "excludes_human", "unknown_condition", "unknown_situation",
     ],
 )
 def test_invalid_entry_is_dropped_and_logged(messages: List[str], changes: Any, reason: str) -> None:
-    """When an entry repeats an id or key, or has a bad category, age, occult or condition, only it is dropped, with its reason logged."""
+    """When an entry repeats an id or key, or has a bad category, age, occult, condition or situation, only it is dropped and logged."""
     first = make_entry(death_id="first", name_key_id=0x1)
     invalid = make_entry(**dict({"death_id": "bad", "name_key_id": 0x2}, **changes))
     last = make_entry(death_id="last", name_key_id=0x3)
@@ -127,7 +128,7 @@ def test_condition_is_accepted_once_registered(monkeypatch: pytest.MonkeyPatch, 
     assert messages == []
 
 
-@pytest.mark.parametrize("condition_id", [death_catalog.SWIMMING_IN_POOL, death_catalog.OUTDOORS])
+@pytest.mark.parametrize("condition_id", [death_catalog.SWIMMING, death_catalog.OUTDOORS])
 def test_entry_with_a_known_condition_is_kept(condition_id: str, messages: List[str]) -> None:
     """When an entry names one of the catalog's conditions, it is kept and nothing is logged."""
     entry = make_entry(conditions=(condition_id,))
