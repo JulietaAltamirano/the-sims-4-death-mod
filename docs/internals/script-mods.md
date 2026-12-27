@@ -13,6 +13,9 @@ Its code is the same in build `1.130.84.1020`.
 - `sims4.commands.CheatOutput(_connection)` creates a callable that prints a line to the cheat console of that session.
 - If a command raises an exception, the console shows `Error: <exception>`.
 - A `CommandType.Live` command runs from the cheat console with `testingcheats` off or on (in-game, 2026-12-12, build `1.130.84.1020`).
+- `sims.add_buff` is registered as `CommandType.Automation` and does not run from the cheat console. `loot.apply_to_sim` is
+  registered as `CommandType.DebugOnly` (`simulation/server_commands/sim_commands.py`, `loot_commands.py`; read from the code of build
+  `1.130.60.1030`, the first one also tried in-game on 2026-12-27 in build `1.130.87.1020`).
 
 ## Script mod loading
 

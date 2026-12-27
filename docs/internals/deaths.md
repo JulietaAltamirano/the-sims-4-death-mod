@@ -126,6 +126,9 @@ Confirmed in-game on 2026-12-25 in build `1.130.87.1020`:
   saving and reloading.
 - The same holds for `death_Drown`, pushed on a Sim swimming in a pool, and `death_Meteorite`, pushed on a Sim outdoors.
 
+Confirmed in-game on 2026-12-27 in build `1.130.87.1020`: `Death_Drowning_Ocean`, pushed the same way on a Sim swimming in the ocean,
+also runs the whole death, with the Grim Reaper.
+
 Pushing them on a Sim, read from the same tuning:
 
 - The game itself pushes `death_Hunger`, `death_Electrocution`, `death_ElderExhaustion` and `death_Meteorite` with

@@ -103,5 +103,7 @@ Confirmed in-game on 2026-12-27 in build `1.130.87.1020`:
   a pie menu option, without their natural trigger, each run the whole death: the Grim Reaper arrives, the Sim becomes a ghost, and a
   gravestone or urn is created. The family tree shows the cause, also after saving and reloading.
 - The same holds for `death_Overheat` and `death_Frozen` on a child.
+- The same holds for `death_Electrocution_Jungle`, pushed on a Sim in the jungle region, and for `death_BrokenHeart` and
+  `death_BrokenHeart_FoodSharing`, the second pushed on a Sim with `381333`.
 - "Not in swimmable water" also covers a pool: a push of `death_Overheat` or `death_Frozen` on a Sim swimming in one is refused. The
   refusal reported a water height of 2.875 and the wading interval 0.4 to 1.27.
