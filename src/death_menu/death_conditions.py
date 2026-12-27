@@ -12,9 +12,8 @@ from death_menu import death_catalog
 from death_menu import log
 
 
-# MoodBuff_Hidden_Asleep, the buff the game's own "awake" tests of deaths exclude, in the tuning of build 1.130.87.1020.
-ASLEEP_BUFF_ID = 27147
-# trait_TeenPranks_Prankster, which testSet_TeenPranks_AgeorTrait accepts in place of being a teen, in the same build.
+# trait_TeenPranks_Prankster, which testSet_TeenPranks_AgeorTrait accepts in place of being a teen, in the tuning of build
+# 1.130.87.1020.
 PRANKSTER_TRAIT_ID = 292269
 
 
@@ -35,11 +34,6 @@ def _is_out_of_water(sim: Any) -> bool:
     """Check that the Sim is not swimming, in a pool or in the ocean."""
     # Both use the pool surface. The game measures the water depth instead, which it refuses in a pool too.
     return sim.routing_surface.type != SurfaceType.SURFACETYPE_POOL
-
-
-def _is_awake(sim: Any) -> bool:
-    """Check that the Sim does not have the game's hidden asleep buff."""
-    return not sim.has_buff(_loaded_tuning(sims4.resources.Types.BUFF, ASLEEP_BUFF_ID))
 
 
 def _is_teen_or_prankster(sim: Any) -> bool:
@@ -68,7 +62,6 @@ CONDITIONS: Dict[str, Condition] = {
     death_catalog.SWIMMING_IN_POOL: Condition(_is_swimming_in_pool, 0xCB1AA763),  # DeathMenu_Tooltip_SwimmingInPool
     death_catalog.OUTDOORS: Condition(_is_outdoors, 0x90139E20),  # DeathMenu_Tooltip_Outdoors
     death_catalog.OUT_OF_WATER: Condition(_is_out_of_water, 0xC8C103AB),  # DeathMenu_Tooltip_OutOfWater
-    death_catalog.AWAKE: Condition(_is_awake, 0x87548878),  # DeathMenu_Tooltip_Awake
     death_catalog.TEEN_OR_PRANKSTER: Condition(_is_teen_or_prankster, 0x7A4DFF52),  # DeathMenu_Tooltip_TeenOrPrankster
 }
 

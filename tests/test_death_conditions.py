@@ -14,7 +14,6 @@ POOL_SURFACE = death_conditions.SurfaceType.SURFACETYPE_POOL
 POOL_KEY = 0xCB1AA763
 OUTDOORS_KEY = 0x90139E20
 OUT_OF_WATER_KEY = 0xC8C103AB
-AWAKE_KEY = 0x87548878
 TEEN_OR_PRANKSTER_KEY = 0x7A4DFF52
 
 
@@ -86,15 +85,6 @@ def load_tunings(monkeypatch: pytest.MonkeyPatch, tunings: Dict[int, str]) -> No
     manager = SimpleNamespace(types=tunings)
     monkeypatch.setattr(death_conditions.services, "get_instance_manager", lambda _: manager)
     monkeypatch.setattr(death_conditions.sims4.resources, "get_resource_key", lambda tuning_id, _: tuning_id)
-
-
-@pytest.mark.parametrize("buffs, key", [((), None), (("asleep",), AWAKE_KEY)], ids=["awake", "asleep"])
-def test_awake_needs_a_sim_without_the_asleep_buff(monkeypatch: pytest.MonkeyPatch, buffs: Tuple[str, ...], key: Any) -> None:
-    """When the Sim does not have the asleep buff, the condition holds; with it, it does not."""
-    load_tunings(monkeypatch, {27147: "asleep"})
-    sim = SimpleNamespace(has_buff=lambda buff_type: buff_type in buffs)
-
-    assert death_conditions.unmet_tooltip_key(sim, (death_catalog.AWAKE,)) == key
 
 
 @pytest.mark.parametrize(

@@ -15,7 +15,7 @@
 - "Rabid rodent fever" option in My First Pet, for teens and older, disabled while the Sim is in the water.
 - "Death flower" option in Seasons, for elders only.
 - "Lightning" option in Seasons, for teens and older.
-- "Freezing" and "Overheating" options in Seasons, for children and older, disabled while the Sim is asleep or in the water.
+- "Freezing" and "Overheating" options in Seasons, for children and older, disabled while the Sim is in the water.
 - "Climbing fall" option in Snowy Escape, for teens and older.
 - "Steam" option in Spa Day, for teens and older.
 

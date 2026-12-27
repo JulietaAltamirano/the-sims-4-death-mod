@@ -36,8 +36,9 @@ ENTRIES: Tuple[DeathEntry, ...] = (
         # From the tests of death_Overheat, in the tuning of build 1.130.87.1020.
         ages=frozenset(("CHILD", "TEEN", "YOUNGADULT", "ADULT", "ELDER")),
         required_packs=("EP05",),
-        # death_Overheat requires the Sim to be awake and not in swimmable water.
-        conditions=(death_catalog.AWAKE, death_catalog.OUT_OF_WATER),
+        # death_Overheat requires the Sim not to be in swimmable water. It also requires it to be awake,
+        # which needs no condition: the menu is not offered on a sleeping Sim.
+        conditions=(death_catalog.OUT_OF_WATER,),
     ),
     DeathEntry(
         death_id="freezing",
@@ -48,7 +49,8 @@ ENTRIES: Tuple[DeathEntry, ...] = (
         ages=frozenset(("CHILD", "TEEN", "YOUNGADULT", "ADULT", "ELDER")),
         # The base game ships this interaction too, so only the pack filter keeps it to EP05.
         required_packs=("EP05",),
-        # death_Frozen requires the Sim to be awake and not in swimmable water.
-        conditions=(death_catalog.AWAKE, death_catalog.OUT_OF_WATER),
+        # death_Frozen requires the Sim not to be in swimmable water. It also requires it to be awake,
+        # which needs no condition: the menu is not offered on a sleeping Sim.
+        conditions=(death_catalog.OUT_OF_WATER,),
     ),
 )
