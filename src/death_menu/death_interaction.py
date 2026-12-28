@@ -15,6 +15,7 @@ from death_menu import age_restrictions
 from death_menu import death_catalog
 from death_menu import death_conditions
 from death_menu import death_manager
+from death_menu import death_targets
 from death_menu import death_variants
 from death_menu import localization
 from death_menu import log
@@ -76,7 +77,7 @@ class DeathMenuInteraction(ImmediateSuperInteraction):
         try:
             # Chosen when the option is picked, because the Sim may have moved since the menu opened.
             interaction_id = death_variants.interaction_id_for(self.target, self.entry)
-            death_manager.request_death(self.target, interaction_id)
+            death_manager.request_death(self.target, interaction_id, _usable_object(self.target, self.entry))
         except Exception:
             log.log(traceback.format_exc())
         result = yield from super()._run_interaction_gen(timeline)
@@ -87,6 +88,13 @@ def _disabled_result(tooltip_key: int) -> TestResult:
     """Build a failure that shows the option disabled, with the text of the key as its tooltip."""
     # The game calls the tooltip with the tokens of the interaction, which these texts do not use.
     return TestResult(False, "A condition of this death is not met.", tooltip=lambda *_, **__: localization.localized_string(tooltip_key))
+
+
+def _usable_object(sim: Any, entry: death_catalog.DeathEntry) -> Any:
+    """Return the object the death can run on now, or None when it needs none or there is none."""
+    if entry.target is None:
+        return None
+    return death_targets.find_target(sim, entry.target)
 
 
 def _age_name(target: Any) -> Optional[str]:

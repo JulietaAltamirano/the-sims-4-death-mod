@@ -102,7 +102,7 @@ def test_picked_entry_requests_its_native_death_for_the_sim(
     result = run_to_end(interaction._run_interaction_gen(None))
 
     assert result == "base run result"
-    request_death.assert_called_once_with(interaction.target, 123)
+    request_death.assert_called_once_with(interaction.target, 123, None)
 
 
 def test_picked_entry_requests_the_interaction_its_situation_needs(
@@ -118,7 +118,25 @@ def test_picked_entry_requests_the_interaction_its_situation_needs(
     run_to_end(interaction._run_interaction_gen(None))
 
     interaction_id_for.assert_called_once_with(interaction.target, interaction.entry)
-    request_death.assert_called_once_with(interaction.target, 456)
+    request_death.assert_called_once_with(interaction.target, 456, None)
+
+
+@pytest.mark.parametrize("found", [Mock(name="object"), None], ids=["usable", "gone_after_the_menu_opened"])
+def test_picked_entry_with_a_target_is_pushed_on_the_object_found_then(
+    death_interaction: ModuleType, monkeypatch: pytest.MonkeyPatch, found: object
+) -> None:
+    """When an entry with a target is picked, the object is searched again and it, or None if it is gone, is pushed."""
+    request_death = Mock(return_value=True)
+    find_target = Mock(return_value=found)
+    monkeypatch.setattr(death_manager, "request_death", request_death)
+    monkeypatch.setattr(death_interaction.death_targets, "find_target", find_target)
+    target = death_catalog.DeathTarget(frozenset({1}), 0x2)
+    interaction = make_interaction(death_interaction, make_entry(native_interaction_id=123, target=target))
+
+    run_to_end(interaction._run_interaction_gen(None))
+
+    find_target.assert_called_once_with(interaction.target, target)
+    request_death.assert_called_once_with(interaction.target, 123, found)
 
 
 def test_logging_failure_does_not_stop_the_interaction(death_interaction: ModuleType, messages: List[str]) -> None:
