@@ -51,4 +51,26 @@ Confirmed in-game on 2026-12-25 in build `1.130.87.1020`, in the menu opened wit
 - A Sim swimming in a pool can be Shift+Clicked and shows its pie menu.
 - A category whose only item is disabled shows disabled itself. Confirmed on 2026-12-27 in build `1.130.87.1020`.
 - An interaction added by a script mod to Sims is not offered on a sleeping Sim. Confirmed on 2026-12-27 in build `1.130.87.1020`;
-  the cause was not read from the code.
+  see [Suppressed interactions](#suppressed-interactions) for the cause.
+
+## Suppressed interactions
+
+Read on 2026-12-28 from the code of build `1.130.60.1030` and the combined tuning of build `1.130.87.1020`.
+
+- A buff can suppress interactions through the `provided_affordance_compatibility` of its autonomy modifier
+  (`AutonomyModifier.affordance_suppressed`, `simulation/autonomy/autonomy_modifier.py`, read from the bytecode).
+- `buff_Sim_IsSleeping` (`10094`) has one that excludes every interaction but a short list, such as `sim_WakeUp` (`10219`).
+- An interaction that matches `AutonomyModifier.ALWAYS_WHITELISTED_AFFORDANCES`, tuned in the module tuning `autonomy.autonomy_modifier`,
+  is never suppressed. Whether a script can add to it was not checked in-game.
+
+Confirmed in-game on 2026-12-28 in build `1.130.87.1020`, with an interaction added by a script mod to Sims: the item is created and its
+test passes on a sleeping Sim, and `sim.check_affordance_for_suppression` returns `True` for it. It returns `False` while the Sim is
+awake, also lying in bed. Which modifier suppresses it was not isolated.
+
+## Tooltips of enabled items
+
+Read on 2026-12-28 from the code of build `1.130.60.1030`. Not checked in-game.
+
+- For an item whose test passes, the server calls `affordance.get_display_tooltip(override=..., context=..., target=...,
+  **interaction_parameters)` and, when it returns a value, sends it as the item's `success_tooltip`
+  (`simulation/server_commands/interaction_commands.py`).
