@@ -82,6 +82,37 @@ Their `target_type` is `OBJECT`. The animations of all but `death_Elder_DeathInS
 - `death_DenizenDrown` and `death_ElderExhaustion_ResearchMachine_Seated` blacklist `trait_OccultVampire`.
 - `death_Elder_DeathInSleep` has the trait blacklist of `death_OldAge`. `SI_DeathInSleep_Start` (`420875`) continues into it.
 
+Confirmed in-game on 2026-12-28 in build `1.130.87.1020`, pushing each one on a Sim from a script, without its natural trigger.
+
+With the object as the target:
+
+- `death_DenizenDrown`, `death_PetCrow`, `death_SecretPassageway_Cuckoo`, `death_MurphyBed`, `death_MurphyBed_NoLoveseat` and
+  `death_MotherPlant` run the whole death: the Sim walks to the object from elsewhere on the lot, the animation plays, the Sim becomes a
+  ghost, and a gravestone or urn is created. The family tree shows the cause, also after saving and reloading. The Grim Reaper arrives in
+  all of them but `death_MotherPlant`.
+- The object does not need the state that the trigger of its death asks for: the clock had not been tampered with and the pond was empty.
+  The crow was away when the death was pushed, and came back while the Sim walked. The Mother Plant was alive and calm, with no battle.
+- `death_MurphyBed_NoLoveseat` also runs on the bed with the love seat.
+- `death_ElderExhaustion_ResearchMachine_Seated` does not use its target: the Sim sat on a chair away from the machine and played the
+  death there.
+- `death_SecretPassageway_Cuckoo_HumanoidRobot`, on a servo, had not ended after 240 Sim minutes: the servo stayed on the ground, and no
+  Grim Reaper arrived.
+
+With no target:
+
+- `death_DenizenDrown`, `death_PetCrow`, `death_SecretPassageway_Cuckoo`, `death_MurphyBed_NoLoveseat` and `death_MotherPlant` end at once
+  with `FinishingType.TRANSITION_FAILURE`, and the Sim dies 2 to 4 Sim minutes later, with no animation, Grim Reaper or gravestone. The Sim
+  is a ghost, and the family tree shows the cause.
+- `death_Pufferfish_SeatedAtSurface` also plays no animation, but the Grim Reaper arrives and a gravestone or urn is created.
+- `death_Pufferfish` kills the Sim, and the game logs `ValueError: carry target not defined` (`carry_elements.py`).
+
+Death in sleep:
+
+- `SI_DeathInSleep_Start`, pushed on a sleeping elder with `sim.posture.target`, the bed, as the target, runs about 52 Sim minutes and then
+  continues into `death_Elder_DeathInSleep`. The Grim Reaper arrives, the Sim becomes a ghost, a gravestone or urn is created, and the
+  death type is `Old Age`.
+- `get_death_interaction` is `None` until `death_Elder_DeathInSleep` is queued, so until then the Sim does not count as dying.
+
 ## What causes them
 
 - A commodity whose `commodity_failure` lists the death: `commodity_Death_Temperature_Burning` (`182175`) and `_Freezing` (`182176`),
@@ -93,6 +124,12 @@ Their `target_type` is `OBJECT`. The animations of all but `death_Elder_DeathInS
 - `testSet_TeenPranks_AgeorTrait` (`292270`) limits the pranks that cause `death_StinkBomb` and `death_UrbanMyth` to teens, or to Sims with
   `trait_TeenPranks_Prankster` (`292269`).
 - The two interactions that cause the Murphy bed deaths give them no weight for a child.
+- The bed decides which Murphy bed death can happen. `murphyBed_PutDown` (`228121`), which leads to `death_MurphyBed` through
+  `murphyBed_PutDownFail` (`230863`), requires `murphy_Bed_LoveSeat_Values_Enabled` (`228917`). `murphyBed_PutDown_NoLoveseat` (`231076`),
+  which leads to `death_MurphyBed_NoLoveseat` through `231078`, requires any other value.
+- `loot_Death_Pufferfish_DeathChance` (`134979`) starts the pufferfish death by setting `commodity_Death_Pufferfish` (`135086`) to its
+  minimum, by chance. Confirmed in-game on 2026-12-28: setting it to -1 while the Sim eats the dish makes the game start
+  `death_Pufferfish_SeatedAtSurface` when the meal ends, and the whole death runs.
 - `si_Touching_GiveGift_FlowerArrangement_ScentDeathFlower` (`187645`) continues into `death_ElderExhaustion_DeathFlower` on the Sim that
   receives the flower. If that Sim is a `TEEN`, `YOUNGADULT` or `ADULT` and not a ghost, it continues into
   `flowerArrangement_ScentResponse_DeathFlower` (`186879`) instead, which is not a death.
