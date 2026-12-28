@@ -194,3 +194,43 @@ def test_hidden_menu_is_not_shown_disabled_by_a_condition(
 
     assert "tooltip" not in death_interaction.TestResult.call_args[1]
     unmet_tooltip_key.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    "found, tooltip", [(None, "localized 0x2"), (Mock(name="object"), None)], ids=["no_usable_object", "usable_object"]
+)
+def test_tooltip_of_an_enabled_option_says_what_to_place_without_an_object(
+    death_interaction: ModuleType, monkeypatch: pytest.MonkeyPatch, found: object, tooltip: str
+) -> None:
+    """When the death of an option has no usable object, its tooltip is the text of the target; with one, there is none."""
+    sim = make_sim()
+    find_target = Mock(return_value=found)
+    monkeypatch.setattr(death_interaction.death_targets, "find_target", find_target)
+    monkeypatch.setattr(localization, "localized_string", lambda key: "localized {:#x}".format(key))
+    target = death_catalog.DeathTarget(frozenset({1}), 0x2)
+
+    result = death_interaction.DeathMenuInteraction.get_display_tooltip(
+        context=make_context(sim), target=sim, entry=make_entry(target=target)
+    )
+
+    assert result == tooltip
+    find_target.assert_called_once_with(sim, target)
+
+
+def test_option_without_a_target_has_no_tooltip(death_interaction: ModuleType, monkeypatch: pytest.MonkeyPatch) -> None:
+    """When the death of an option needs no object, there is no tooltip and no object is searched."""
+    find_target = Mock()
+    monkeypatch.setattr(death_interaction.death_targets, "find_target", find_target)
+
+    result = death_interaction.DeathMenuInteraction.get_display_tooltip(context=make_context(make_sim()), entry=make_entry())
+
+    assert result is None
+    find_target.assert_not_called()
+
+
+def test_tooltip_that_raises_is_left_out_and_logged(death_interaction: ModuleType, messages: List[str]) -> None:
+    """When the tooltip cannot be worked out, there is none and the error is logged."""
+    result = death_interaction.DeathMenuInteraction.get_display_tooltip(context=make_context(make_sim()))
+
+    assert result is None
+    assert "AttributeError" in messages[0]

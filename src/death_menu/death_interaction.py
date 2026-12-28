@@ -58,6 +58,21 @@ class DeathMenuInteraction(ImmediateSuperInteraction):
         # The registry only adds the menu when every category is loaded, so a missing one is a bug worth an error.
         return services.get_instance_manager(manager_type).types[category_key]
 
+    @flexmethod
+    def get_display_tooltip(
+        cls, inst: Any, override: Any = None, context: Any = DEFAULT, entry: Any = None, **interaction_parameters: Any
+    ) -> Any:
+        """Return the tooltip of an enabled option: what to place when its death has no usable object, or else None."""
+        # The game builds the whole pie menu around this call, so an error here must not reach it.
+        try:
+            entry = inst.entry if inst is not None else entry
+            context = inst.context if context is DEFAULT else context
+            if entry.target is not None and death_targets.find_target(context.sim, entry.target) is None:
+                return localization.localized_string(entry.target.missing_tooltip_key_id)
+        except Exception:
+            log.log(traceback.format_exc())
+        return None
+
     @classmethod
     def _test(cls, target: Any, context: Any, **kwargs: Any) -> TestResult:
         """Hide the death unless the menu is offered, disable it if a condition is unmet, then run the game's own tests."""
