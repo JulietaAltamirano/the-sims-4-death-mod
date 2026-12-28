@@ -129,6 +129,15 @@ Confirmed in-game on 2026-12-25 in build `1.130.87.1020`:
 Confirmed in-game on 2026-12-27 in build `1.130.87.1020`: `Death_Drowning_Ocean`, pushed the same way on a Sim swimming in the ocean,
 also runs the whole death, with the Grim Reaper.
 
+Confirmed in-game on 2026-12-28 in build `1.130.87.1020`, pushing each one on a Sim from a script:
+
+- `death_VendingMachine`, with a vending machine as the target, runs the whole death: the Sim walks to it, and the Grim Reaper arrives. The
+  machine does not need to be stuck. It tips over and ends upright.
+- `death_VendingMachine` with no target ends at once with `FinishingType.TRANSITION_FAILURE`, and the Sim dies a few minutes later, with no
+  animation, Grim Reaper or gravestone.
+- `death_Cowplant`, with a hungry cowplant as the target and on a Sim with `Buff_Drained`, runs the whole death. With no target the push is
+  refused (`no target object found!`), and the Sim lives.
+
 Pushing them on a Sim, read from the same tuning:
 
 - The game itself pushes `death_Hunger`, `death_Electrocution`, `death_ElderExhaustion` and `death_Meteorite` with

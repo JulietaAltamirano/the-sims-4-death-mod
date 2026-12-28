@@ -3,7 +3,7 @@
 Verified facts about the game's internal code. See [the index](../internals.md).
 
 Read on 2026-12-26 from the combined tuning of the base game and of every pack, build `1.130.87.1020`, and from the code of build
-`1.130.60.1030`. Each file cited has the same bytecode in both builds. Not checked in-game.
+`1.130.60.1030`. Each file cited has the same bytecode in both builds. Not checked in-game, except where stated.
 
 ## Sims that cannot die
 
@@ -90,3 +90,13 @@ kills it.
   (`simulation/interactions/utils/death_interactions.py`, read from the bytecode).
 - When a death ends because the Sim could not get to its place, the player cancelled it or its tests failed, the Sim dies only if that
   property is true. With an object as the target, the Sim stays alive.
+- A death that ends any other way without a successful outcome kills the Sim. `_exited_pipeline` then calls
+  `run_death_behavior(from_reset=True)` with its default, empty `death_object_data`, so no gravestone is created.
+
+Confirmed in-game on 2026-12-28 in build `1.130.87.1020`, with `death_VendingMachine` and the machine as the target:
+
+- With the machine behind walls with no door, `is_connected(sim)` is false, the death ends with `FinishingType.TRANSITION_FAILURE` and the
+  Sim lives.
+- With another Sim using it, `self_or_part_in_use` is true, and the result is the same.
+- Deleting the machine while the Sim walks to it ends the death with `FinishingType.RESET`, and the Sim dies, with no animation, Grim
+  Reaper or gravestone.
