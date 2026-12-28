@@ -37,6 +37,19 @@ class DeathVariant:
     native_interaction_id: int
 
 
+# Class responsibility: Describe the object that a death happens with.
+@dataclass(frozen=True)
+class DeathTarget:
+    # Every object definition that the death can run on.
+    object_ids: FrozenSet[int]
+    # Says what to place on the lot when there is no usable object.
+    missing_tooltip_key_id: int
+    # An object in any of these state values cannot be used.
+    unusable_state_ids: FrozenSet[int] = frozenset()
+    # Whether the death is refused without the object, instead of running without its animation.
+    is_required: bool = False
+
+
 # Class responsibility: Describe one death: how the menu shows it, how the game runs it and who can have it.
 @dataclass(frozen=True)
 class DeathEntry:
@@ -56,6 +69,8 @@ class DeathEntry:
     blocked_by_pregnancy: bool = True
     # The first one whose situation holds replaces native_interaction_id.
     variants: Tuple[DeathVariant, ...] = ()
+    # None for a death that happens without an object.
+    target: Optional[DeathTarget] = None
 
 
 def build_catalog(entries: Iterable[DeathEntry]) -> Tuple[DeathEntry, ...]:
@@ -102,6 +117,8 @@ def _invalid_reason(entry: DeathEntry, used_ids: Set[str], used_name_keys: Set[i
     unknown_situations = [variant.situation for variant in entry.variants if variant.situation not in KNOWN_SITUATIONS]
     if unknown_situations:
         return "unknown situations: {}".format(", ".join(unknown_situations))
+    if entry.target is not None and not entry.target.object_ids:
+        return "its target has no object ids"
     return None
 
 

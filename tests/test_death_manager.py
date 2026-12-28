@@ -130,6 +130,16 @@ def test_death_that_is_not_loaded_is_not_pushed(native_death: object, messages: 
     assert messages == ["Death {} not pushed: the interaction is not loaded.".format(DEATH_ID + 1)]
 
 
+def test_death_with_an_object_is_pushed_on_it(native_death: object, messages: List[str]) -> None:
+    """When a death is given an object, it is pushed with that object as its target."""
+    sim = make_sim()
+    target_object = Mock(name="object")
+
+    assert death_manager.request_death(sim, DEATH_ID, target_object) is True
+
+    sim.push_super_affordance.assert_called_once_with(native_death, target_object, death_manager.InteractionContext.return_value)
+
+
 def test_refused_push_logs_the_reason_of_the_game(native_death: object, messages: List[str]) -> None:
     """When the game refuses the push, the reason of its test result is logged and False is returned."""
     refusal = Mock(name="EnqueueResult")

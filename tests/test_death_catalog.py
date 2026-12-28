@@ -36,6 +36,15 @@ def test_optional_fields_default_to_no_restrictions() -> None:
     assert entry.excluded_occults == frozenset()
     assert entry.conditions == ()
     assert entry.blocked_by_pregnancy is True
+    assert entry.target is None
+
+
+def test_target_defaults_to_optional_and_usable_in_any_state() -> None:
+    """When a target sets only its ids and tooltip, the death does not require it and no state makes it unusable."""
+    target = death_catalog.DeathTarget(frozenset({1}), 0x2)
+
+    assert target.unusable_state_ids == frozenset()
+    assert target.is_required is False
 
 
 def test_entries_cannot_be_changed() -> None:
@@ -72,14 +81,15 @@ def test_valid_entries_are_kept_in_their_order(messages: List[str]) -> None:
         ({"excluded_occults": frozenset({"VAMPIRE", "HUMAN"})}, "it excludes HUMAN"),
         ({"conditions": ("unregistered",)}, "unknown conditions: unregistered"),
         ({"variants": (death_catalog.DeathVariant("unregistered", 1),)}, "unknown situations: unregistered"),
+        ({"target": death_catalog.DeathTarget(frozenset(), 0x9)}, "its target has no object ids"),
     ],
     ids=[
         "same_id", "same_name_key", "unknown_category", "root_category", "pack_specific_category", "no_ages", "unknown_age",
-        "excludes_human", "unknown_condition", "unknown_situation",
+        "excludes_human", "unknown_condition", "unknown_situation", "target_without_ids",
     ],
 )
 def test_invalid_entry_is_dropped_and_logged(messages: List[str], changes: Any, reason: str) -> None:
-    """When an entry repeats an id or key, or has a bad category, age, occult, condition or situation, only it is dropped and logged."""
+    """When an entry repeats an id or key, or has a bad category, age, occult, condition, situation or target, only it is dropped."""
     first = make_entry(death_id="first", name_key_id=0x1)
     invalid = make_entry(**dict({"death_id": "bad", "name_key_id": 0x2}, **changes))
     last = make_entry(death_id="last", name_key_id=0x3)

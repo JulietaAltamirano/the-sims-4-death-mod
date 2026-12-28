@@ -4,7 +4,7 @@ from typing import Tuple
 
 from death_menu import death_catalog
 from death_menu import menu_categories
-from death_menu.death_catalog import DeathEntry, DeathVariant
+from death_menu.death_catalog import DeathEntry, DeathTarget, DeathVariant
 
 
 ENTRIES: Tuple[DeathEntry, ...] = (
@@ -47,6 +47,20 @@ ENTRIES: Tuple[DeathEntry, ...] = (
         ages=frozenset(("TEEN", "YOUNGADULT", "ADULT", "ELDER")),
         # death_Meteorite requires the Sim to be outdoors.
         conditions=(death_catalog.OUTDOORS,),
+    ),
+    DeathEntry(
+        death_id="vending_machine",
+        name_key_id=0x76CE5174,  # DeathMenu_Death_VendingMachine: "Vending machine"
+        category=menu_categories.ACCIDENTS,
+        native_interaction_id=249705,  # death_VendingMachine
+        # From the `sim_info` test in the test_globals of death_VendingMachine, in the tuning of build 1.130.87.1020.
+        ages=frozenset(("TEEN", "YOUNGADULT", "ADULT", "ELDER")),
+        target=DeathTarget(
+            # Every vending machine that death_VendingMachine can run on, in the same tuning.
+            object_ids=frozenset((369615, 248484, 248485, 248487, 248488, 248489, 248490, 248491, 286962)),
+            missing_tooltip_key_id=0x810AD93D,  # DeathMenu_Tooltip_VendingMachine
+            unusable_state_ids=frozenset((15076,)),  # Broken
+        ),
     ),
     DeathEntry(
         death_id="laughter",

@@ -138,6 +138,15 @@ Confirmed in-game on 2026-12-28 in build `1.130.87.1020`, pushing each one on a 
 - `death_Cowplant`, with a hungry cowplant as the target and on a Sim with `Buff_Drained`, runs the whole death. With no target the push is
   refused (`no target object found!`), and the Sim lives.
 
+Confirmed in-game on 2026-12-28 in build `1.130.87.1020`, pushing `death_VendingMachine` on a Sim with a vending machine as the target:
+
+- The game does not fall back to the death with no target. If the machine passed as the target has no route to it, or another Sim is using
+  it, the interaction ends with `FinishingType.TRANSITION_FAILURE`, and the Sim lives. To have the Sim die then, the death has to be pushed
+  with no target.
+- If the machine is deleted while the Sim walks to it, the interaction is `RESET`, and the Sim dies with no animation, Grim Reaper or
+  gravestone. Resetting the machine with a testing cheat at that moment also leaves the death with no animation.
+- Build mode cannot be opened while a Sim is dying.
+
 Pushing them on a Sim, read from the same tuning:
 
 - The game itself pushes `death_Hunger`, `death_Electrocution`, `death_ElderExhaustion` and `death_Meteorite` with

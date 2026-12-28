@@ -41,6 +41,7 @@ Its texts are in English only for now, so with the game in another language the 
 | Accidents | Electrocution | Teen to elder |
 | Accidents | Fire | Child to elder |
 | Accidents | Meteorite | Teen to elder |
+| Accidents | Vending machine | Teen to elder |
 | Emotional | Anger | Young adult to elder |
 | Emotional | Embarrassment | Young adult to elder |
 | Emotional | Laughter | Young adult to elder |
@@ -66,6 +67,16 @@ Its texts are in English only for now, so with the game in another language the 
 Each submenu of Pack-specific is named after the pack its deaths need, and is not shown without that pack.
 
 Picking a death kills the Sim without asking for confirmation. Save before using it if you want to keep the Sim.
+
+Some deaths happen with an object. With a usable one on the lot, the Sim goes to it and gets the game's full death. Without it the
+option stays enabled and its tooltip says what to place; the Sim still dies, but with no animation, Grim Reaper or gravestone.
+
+| Death | Object needed for the full death |
+| --- | --- |
+| Vending machine | A vending machine that is not broken or in use, and that the Sim can reach |
+
+The object is chosen when the option is picked. If it stops being usable while the Sim walks to it, the Sim may live, and the option
+can be picked again.
 
 Some deaths are shown disabled, with a tooltip saying what is missing, until the Sim meets what the game asks to run them:
 

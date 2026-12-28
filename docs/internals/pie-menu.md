@@ -69,8 +69,12 @@ awake, also lying in bed. Which modifier suppresses it was not isolated.
 
 ## Tooltips of enabled items
 
-Read on 2026-12-28 from the code of build `1.130.60.1030`. Not checked in-game.
+Read on 2026-12-28 from the code of build `1.130.60.1030`.
 
 - For an item whose test passes, the server calls `affordance.get_display_tooltip(override=..., context=..., target=...,
   **interaction_parameters)` and, when it returns a value, sends it as the item's `success_tooltip`
   (`simulation/server_commands/interaction_commands.py`).
+
+Confirmed in-game on 2026-12-28 in build `1.130.87.1020`, in the menu opened with Shift+Click:
+
+- An enabled item with a `success_tooltip` shows that text as its tooltip.

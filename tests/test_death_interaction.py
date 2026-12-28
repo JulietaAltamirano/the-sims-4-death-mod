@@ -102,7 +102,7 @@ def test_picked_entry_requests_its_native_death_for_the_sim(
     result = run_to_end(interaction._run_interaction_gen(None))
 
     assert result == "base run result"
-    request_death.assert_called_once_with(interaction.target, 123)
+    request_death.assert_called_once_with(interaction.target, 123, None)
 
 
 def test_picked_entry_requests_the_interaction_its_situation_needs(
@@ -118,7 +118,25 @@ def test_picked_entry_requests_the_interaction_its_situation_needs(
     run_to_end(interaction._run_interaction_gen(None))
 
     interaction_id_for.assert_called_once_with(interaction.target, interaction.entry)
-    request_death.assert_called_once_with(interaction.target, 456)
+    request_death.assert_called_once_with(interaction.target, 456, None)
+
+
+@pytest.mark.parametrize("found", [Mock(name="object"), None], ids=["usable", "gone_after_the_menu_opened"])
+def test_picked_entry_with_a_target_is_pushed_on_the_object_found_then(
+    death_interaction: ModuleType, monkeypatch: pytest.MonkeyPatch, found: object
+) -> None:
+    """When an entry with a target is picked, the object is searched again and it, or None if it is gone, is pushed."""
+    request_death = Mock(return_value=True)
+    find_target = Mock(return_value=found)
+    monkeypatch.setattr(death_manager, "request_death", request_death)
+    monkeypatch.setattr(death_interaction.death_targets, "find_target", find_target)
+    target = death_catalog.DeathTarget(frozenset({1}), 0x2)
+    interaction = make_interaction(death_interaction, make_entry(native_interaction_id=123, target=target))
+
+    run_to_end(interaction._run_interaction_gen(None))
+
+    find_target.assert_called_once_with(interaction.target, target)
+    request_death.assert_called_once_with(interaction.target, 123, found)
 
 
 def test_logging_failure_does_not_stop_the_interaction(death_interaction: ModuleType, messages: List[str]) -> None:
@@ -176,3 +194,43 @@ def test_hidden_menu_is_not_shown_disabled_by_a_condition(
 
     assert "tooltip" not in death_interaction.TestResult.call_args[1]
     unmet_tooltip_key.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    "found, tooltip", [(None, "localized 0x2"), (Mock(name="object"), None)], ids=["no_usable_object", "usable_object"]
+)
+def test_tooltip_of_an_enabled_option_says_what_to_place_without_an_object(
+    death_interaction: ModuleType, monkeypatch: pytest.MonkeyPatch, found: object, tooltip: str
+) -> None:
+    """When the death of an option has no usable object, its tooltip is the text of the target; with one, there is none."""
+    sim = make_sim()
+    find_target = Mock(return_value=found)
+    monkeypatch.setattr(death_interaction.death_targets, "find_target", find_target)
+    monkeypatch.setattr(localization, "localized_string", lambda key: "localized {:#x}".format(key))
+    target = death_catalog.DeathTarget(frozenset({1}), 0x2)
+
+    result = death_interaction.DeathMenuInteraction.get_display_tooltip(
+        context=make_context(sim), target=sim, entry=make_entry(target=target)
+    )
+
+    assert result == tooltip
+    find_target.assert_called_once_with(sim, target)
+
+
+def test_option_without_a_target_has_no_tooltip(death_interaction: ModuleType, monkeypatch: pytest.MonkeyPatch) -> None:
+    """When the death of an option needs no object, there is no tooltip and no object is searched."""
+    find_target = Mock()
+    monkeypatch.setattr(death_interaction.death_targets, "find_target", find_target)
+
+    result = death_interaction.DeathMenuInteraction.get_display_tooltip(context=make_context(make_sim()), entry=make_entry())
+
+    assert result is None
+    find_target.assert_not_called()
+
+
+def test_tooltip_that_raises_is_left_out_and_logged(death_interaction: ModuleType, messages: List[str]) -> None:
+    """When the tooltip cannot be worked out, there is none and the error is logged."""
+    result = death_interaction.DeathMenuInteraction.get_display_tooltip(context=make_context(make_sim()))
+
+    assert result is None
+    assert "AttributeError" in messages[0]

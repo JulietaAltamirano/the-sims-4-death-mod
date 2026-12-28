@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0 - Unreleased
+
+### Added
+
+- "Vending machine" option in Accidents, for teens and older. The Sim goes to a working vending machine on the lot; without one the
+  option has a tooltip saying what to place, and the Sim dies without the animation, the Grim Reaper or a gravestone.
+
 ## 0.6.0 - 2026-12-27
 
 ### Added
