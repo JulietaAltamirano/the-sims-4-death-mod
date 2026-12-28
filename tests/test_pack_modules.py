@@ -41,6 +41,15 @@ def test_every_name_key_has_an_english_text() -> None:
         assert texts[entry.name_key_id].strip()
 
 
+def test_every_target_has_an_english_tooltip() -> None:
+    """When the string table is read, the tooltip key of each entry with a target has a non-empty English text."""
+    texts = {int(key, 0): text for key, text in json.loads(STRINGS.read_text(encoding="utf-8")).items()}
+
+    for entry in listed_entries():
+        if entry.target is not None:
+            assert texts[entry.target.missing_tooltip_key_id].strip()
+
+
 def test_fire_entry_matches_the_game_tuning() -> None:
     """When the entries are read, fire is an Accidents death running death_Fire for the five ages the tuning allows."""
     fire = {entry.death_id: entry for entry in base_game.ENTRIES}["fire"]
@@ -83,6 +92,19 @@ def test_meteorite_entry_needs_the_outdoors() -> None:
     assert meteorite.native_interaction_id == 286935
     assert meteorite.ages == {"TEEN", "YOUNGADULT", "ADULT", "ELDER"}
     assert meteorite.conditions == (death_catalog.OUTDOORS,)
+
+
+def test_vending_machine_entry_needs_a_working_machine() -> None:
+    """When the entries are read, the vending machine is an Accidents death for teens and older on an unbroken machine."""
+    vending_machine = {entry.death_id: entry for entry in base_game.ENTRIES}["vending_machine"]
+
+    assert vending_machine.name_key_id == 0x76CE5174
+    assert vending_machine.category == menu_categories.ACCIDENTS
+    assert vending_machine.native_interaction_id == 249705
+    assert vending_machine.ages == {"TEEN", "YOUNGADULT", "ADULT", "ELDER"}
+    assert vending_machine.target == death_catalog.DeathTarget(
+        frozenset({369615, 248484, 248485, 248487, 248488, 248489, 248490, 248491, 286962}), 0x810AD93D, frozenset({15076})
+    )
 
 
 def test_laughter_entry_matches_the_game_tuning() -> None:
