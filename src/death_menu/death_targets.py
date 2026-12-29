@@ -43,13 +43,13 @@ def _is_usable(sim: Any, candidate: Any, target: death_catalog.DeathTarget) -> b
     """Check that the object is on the lot, placed, free, in a usable state and reachable."""
     if not candidate.is_on_active_lot() or candidate.is_in_inventory() or candidate.self_or_part_in_use:
         return False
-    if any(_has_state(candidate, state_id) for state_id in target.unusable_state_ids):
+    if any(has_state(candidate, state_id) for state_id in target.unusable_state_ids):
         return False
     # Last because it is the expensive check.
     return bool(candidate.is_connected(sim))
 
 
-def _has_state(candidate: Any, state_id: int) -> bool:
+def has_state(candidate: Any, state_id: int) -> bool:
     """Check that the object is in the state value with the id."""
     state_value = tuning_lookup.loaded_tuning(sims4.resources.Types.OBJECT_STATE, state_id)
     # A state that is not loaded is one that no object can be in.

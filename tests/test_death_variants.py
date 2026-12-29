@@ -103,3 +103,40 @@ def test_check_that_raises_runs_the_own_interaction_and_is_logged(messages: List
 
     assert death_variants.interaction_id_for(SimpleNamespace(), entry) == OWN_ID
     assert "AttributeError" in messages[0]
+
+
+BED = "bed"
+
+
+def make_state_entry() -> death_catalog.DeathEntry:
+    """Build an entry whose target has two state variants, for the states 1 and 2."""
+    target = death_catalog.DeathTarget(frozenset({10}), 0x1, state_variants=((1, VARIANT_ID), (2, VARIANT_ID + 1)))
+    return dataclasses.replace(make_entry(native_interaction_id=OWN_ID), target=target)
+
+
+@pytest.mark.parametrize(
+    "states, target_object, expected",
+    [((1, 2), BED, VARIANT_ID), ((2,), BED, VARIANT_ID + 1), ((), BED, OWN_ID), ((1,), None, OWN_ID)],
+    ids=["first_state_wins", "second_state", "no_state", "no_object"],
+)
+def test_state_variant_needs_the_found_object_in_that_state(
+    monkeypatch: pytest.MonkeyPatch, states: tuple, target_object: Any, expected: int
+) -> None:
+    """When the found object is in a variant's state, its interaction runs; with no such state or no object, the entry's own."""
+    monkeypatch.setattr(death_variants.death_targets, "has_state", lambda _, state_id: state_id in states)
+
+    assert death_variants.interaction_id_for(None, make_state_entry(), target_object) == expected
+
+
+def test_object_state_that_raises_runs_the_own_interaction_and_is_logged(
+    monkeypatch: pytest.MonkeyPatch, messages: List[str]
+) -> None:
+    """When reading the object's states raises, the entry's own interaction is returned and the error is logged."""
+    def raise_error(*_: Any) -> bool:
+        """Stand in for a broken object."""
+        raise RuntimeError("no states")
+
+    monkeypatch.setattr(death_variants.death_targets, "has_state", raise_error)
+
+    assert death_variants.interaction_id_for(None, make_state_entry(), BED) == OWN_ID
+    assert "no states" in messages[0]

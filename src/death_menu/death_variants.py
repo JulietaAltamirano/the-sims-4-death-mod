@@ -1,13 +1,14 @@
-"""Choose the interaction of a death whose Sim is in a situation that needs another one."""
+"""Choose the interaction of a death whose Sim or object needs another one."""
 
 import traceback
-from typing import Any, Callable, Dict
+from typing import Any, Callable, Dict, Optional
 
 import services
 import sims4.resources
 from routing import SurfaceType
 
 from death_menu import death_catalog
+from death_menu import death_targets
 from death_menu import log
 from death_menu import tuning_lookup
 
@@ -44,8 +45,11 @@ SITUATION_CHECKS: Dict[str, Callable[[Any], bool]] = {
 }
 
 
-def interaction_id_for(sim: Any, entry: death_catalog.DeathEntry) -> int:
-    """Return the interaction of the first variant whose situation holds, or else the entry's own."""
+def interaction_id_for(sim: Any, entry: death_catalog.DeathEntry, target_object: Any = None) -> int:
+    """Return the interaction that the found object or the Sim's situation calls for, or else the entry's own."""
+    object_interaction_id = _object_interaction_id(entry, target_object)
+    if object_interaction_id is not None:
+        return object_interaction_id
     for variant in entry.variants:
         try:
             if SITUATION_CHECKS[variant.situation](sim):
@@ -55,3 +59,17 @@ def interaction_id_for(sim: Any, entry: death_catalog.DeathEntry) -> int:
             log.log(traceback.format_exc())
             break
     return entry.native_interaction_id
+
+
+def _object_interaction_id(entry: death_catalog.DeathEntry, target_object: Any) -> Optional[int]:
+    """Return the interaction of the first state variant that the found object is in, or None when there is none."""
+    if target_object is None or entry.target is None:
+        return None
+    for state_id, interaction_id in entry.target.state_variants:
+        try:
+            if death_targets.has_state(target_object, state_id):
+                return interaction_id
+        except Exception:
+            # The death still runs with the entry's own interaction.
+            log.log(traceback.format_exc())
+    return None
