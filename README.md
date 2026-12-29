@@ -78,7 +78,7 @@ option stays enabled and its tooltip says what to place; the Sim still dies, but
 | Death | Object needed for the full death |
 | --- | --- |
 | Vending machine | A vending machine that is not broken or in use, and that the Sim can reach |
-| Denizen pond | A "Luminary's Exotic Water Garden" that is not in use, and that the Sim can reach |
+| Denizen pond | A "Luminary's Exotic Water Garden" (Get Famous) that is not in use, and that the Sim can reach |
 | Crow | An "Ascendant Crow" (Life & Death) that is not asleep or in use, and that the Sim can reach |
 | Secret passageway | A "Secret Passageway Entrance" (Royalty & Legacy) that is not in use or killing another Sim, and that the Sim can reach |
 | Mother Plant | A "The Mother" plant (StrangerVille) that is alive, calm, not fighting or in use, and that the Sim can reach |
