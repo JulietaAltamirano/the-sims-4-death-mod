@@ -52,6 +52,7 @@ Its texts are in English only for now, so with the game in another language the 
 | Pack-specific > Cottage Living | Killer rabbit | Teen to elder |
 | Pack-specific > Eco Lifestyle | Flies | Teen to elder |
 | Pack-specific > For Rent | Mold | Teen to elder |
+| Pack-specific > Get Famous | Denizen pond | Child to elder |
 | Pack-specific > High School Years | Stink capsule | Teen to elder |
 | Pack-specific > High School Years | Urban myth | Teen to elder |
 | Pack-specific > Jungle Adventure | Poison | Teen to elder |
@@ -74,6 +75,7 @@ option stays enabled and its tooltip says what to place; the Sim still dies, but
 | Death | Object needed for the full death |
 | --- | --- |
 | Vending machine | A vending machine that is not broken or in use, and that the Sim can reach |
+| Denizen pond | A "Luminary's Exotic Water Garden" that is not in use, and that the Sim can reach |
 
 The object is chosen when the option is picked. If it stops being usable while the Sim walks to it, the Sim may live, and the option
 can be picked again.

@@ -30,7 +30,13 @@ PACK_DEATHS = (
     ("steam", 0x91C75E6E, menu_categories.SPA_DAY, 119504, TEEN_AND_OLDER, ("GP02",), NO_CONDITIONS),
     ("poison", 0xC891A7FE, menu_categories.JUNGLE_ADVENTURE, 176190, TEEN_AND_OLDER, ("GP06",), NO_CONDITIONS),
     ("rodent_fever", 0x2644A0E2, menu_categories.MY_FIRST_PET, 181916, TEEN_AND_OLDER, ("SP14",), OUT_OF_WATER),
+    ("denizen_pond", 0xAA53D71E, menu_categories.GET_FAMOUS, 199283, CHILD_AND_OLDER, ("EP06",), NO_CONDITIONS),
 )
+
+# The object each death with one happens on, as the TS4M-100 analysis defines them.
+PACK_TARGETS = {
+    "denizen_pond": death_catalog.DeathTarget(frozenset({192062}), 0x913B12E9),
+}
 
 
 def pack_entries() -> dict:
@@ -52,6 +58,13 @@ def test_pack_death_matches_the_game_tuning(
     assert (entry.name_key_id, entry.category, entry.native_interaction_id) == (name_key_id, category, interaction_id)
     assert (entry.ages, entry.required_packs, entry.conditions) == (ages, required_packs, conditions)
     assert entry.blocked_by_pregnancy
+
+
+def test_pack_deaths_with_an_object_have_their_target() -> None:
+    """When the entries are read, each pack death that happens with an object names it, and no other has a target."""
+    targets = {death_id: entry.target for death_id, entry in pack_entries().items() if entry.target is not None}
+
+    assert targets == PACK_TARGETS
 
 
 def test_broken_heart_has_the_food_sharing_variant() -> None:
