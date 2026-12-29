@@ -31,11 +31,13 @@ PACK_DEATHS = (
     ("poison", 0xC891A7FE, menu_categories.JUNGLE_ADVENTURE, 176190, TEEN_AND_OLDER, ("GP06",), NO_CONDITIONS),
     ("rodent_fever", 0x2644A0E2, menu_categories.MY_FIRST_PET, 181916, TEEN_AND_OLDER, ("SP14",), OUT_OF_WATER),
     ("denizen_pond", 0xAA53D71E, menu_categories.GET_FAMOUS, 199283, CHILD_AND_OLDER, ("EP06",), NO_CONDITIONS),
+    ("crow", 0x5B7D6743, menu_categories.LIFE_AND_DEATH, 375454, TEEN_AND_OLDER, ("EP17",), NO_CONDITIONS),
 )
 
 # The object each death with one happens on, as the TS4M-100 analysis defines them.
 PACK_TARGETS = {
     "denizen_pond": death_catalog.DeathTarget(frozenset({192062}), 0x913B12E9),
+    "crow": death_catalog.DeathTarget(frozenset({382820, 421273}), 0x461B0D96, frozenset({381843})),
 }
 
 

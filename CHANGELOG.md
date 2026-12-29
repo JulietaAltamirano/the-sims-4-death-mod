@@ -7,6 +7,7 @@
 - "Vending machine" option in Accidents, for teens and older. The Sim goes to a working vending machine on the lot; without one the
   option has a tooltip saying what to place, and the Sim dies without the animation, the Grim Reaper or a gravestone.
 - "Denizen pond" option in Get Famous, for children and older. The Sim goes to a denizen pond on the lot.
+- "Crow" option in Life & Death, for teens and older. The Sim goes to an awake crow on the lot.
 
 ## 0.6.0 - 2026-12-27
 

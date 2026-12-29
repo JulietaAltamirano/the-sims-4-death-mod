@@ -22,6 +22,7 @@ MY_FIRST_PET = "my_first_pet"
 HIGH_SCHOOL_YEARS = "high_school_years"
 LOVESTRUCK = "lovestruck"
 GET_FAMOUS = "get_famous"
+LIFE_AND_DEATH = "life_and_death"
 PACK_CATEGORIES: Tuple[str, ...] = (
     SEASONS,
     ECO_LIFESTYLE,
@@ -34,6 +35,7 @@ PACK_CATEGORIES: Tuple[str, ...] = (
     HIGH_SCHOOL_YEARS,
     LOVESTRUCK,
     GET_FAMOUS,
+    LIFE_AND_DEATH,
 )
 
 # FNV-1 64 of the lowercase tuning name with the high bit set, as for the other ids of the mod.
@@ -55,4 +57,5 @@ CATEGORY_IDS: Dict[str, int] = {
     HIGH_SCHOOL_YEARS: 0xF7823FBBA2EFD293,  # ts4m_DeathMenu_Category_HighSchoolYears
     LOVESTRUCK: 0xC76050084F713533,  # ts4m_DeathMenu_Category_Lovestruck
     GET_FAMOUS: 0xFCAFAABBD056917E,  # ts4m_DeathMenu_Category_GetFamous
+    LIFE_AND_DEATH: 0xEC504E769725BD9E,  # ts4m_DeathMenu_Category_LifeAndDeath
 }
