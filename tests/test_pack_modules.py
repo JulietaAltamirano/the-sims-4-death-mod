@@ -175,11 +175,11 @@ def test_every_base_game_death_is_blocked_by_pregnancy() -> None:
 
 
 def test_cowplant_entry_needs_a_hungry_plant_and_a_drained_sim() -> None:
-    """When the entries are read, the cowplant is a Supernatural death for teens and older that requires a hungry plant."""
+    """When the entries are read, the cowplant is an Accidents death for teens and older that requires a hungry plant."""
     cowplant = {entry.death_id: entry for entry in base_game.ENTRIES}["cowplant"]
 
     assert cowplant.name_key_id == 0xDFA779B2
-    assert cowplant.category == menu_categories.SUPERNATURAL
+    assert cowplant.category == menu_categories.ACCIDENTS
     assert cowplant.native_interaction_id == 13298
     assert cowplant.ages == {"TEEN", "YOUNGADULT", "ADULT", "ELDER"}
     assert cowplant.conditions == (death_catalog.DRAINED,)

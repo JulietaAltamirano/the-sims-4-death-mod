@@ -113,7 +113,7 @@ ENTRIES: Tuple[DeathEntry, ...] = (
     DeathEntry(
         death_id="cowplant",
         name_key_id=0xDFA779B2,  # DeathMenu_Death_Cowplant: "Cowplant"
-        category=menu_categories.SUPERNATURAL,
+        category=menu_categories.ACCIDENTS,
         native_interaction_id=13298,  # death_Cowplant
         # From the `sim_info` test in the test_globals of death_Cowplant, in the tuning of build 1.130.87.1020.
         ages=frozenset(("TEEN", "YOUNGADULT", "ADULT", "ELDER")),

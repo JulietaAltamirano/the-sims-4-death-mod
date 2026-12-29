@@ -28,7 +28,7 @@ python build.py
 1. Open the cheat console (Ctrl+Shift+C) and run `testingcheats true`.
 2. Shift+Click the living Sim you are controlling and choose **Death...**, then a category and an option.
 
-The categories are Accidents, Emotional, Natural, Supernatural and Pack-specific. A category with no options is not shown.
+The categories are Accidents, Emotional, Natural and Pack-specific. A category with no options is not shown.
 
 The menu needs both files. If `DeathMenu.package` is missing, the log says so.
 Its texts are in English only for now, so with the game in another language the entries show without a name.
@@ -37,6 +37,7 @@ Its texts are in English only for now, so with the game in another language the 
 
 | Category | Death | Ages |
 | --- | --- | --- |
+| Accidents | Cowplant | Teen to elder |
 | Accidents | Drowning | Child to elder |
 | Accidents | Electrocution | Teen to elder |
 | Accidents | Fire | Child to elder |
@@ -48,7 +49,6 @@ Its texts are in English only for now, so with the game in another language the 
 | Natural | Elder exhaustion | Elder |
 | Natural | Hunger | Teen to elder |
 | Natural | Old age | Elder |
-| Supernatural | Cowplant | Teen to elder |
 | Pack-specific > Cottage Living | Killer chicken | Teen to elder |
 | Pack-specific > Cottage Living | Killer rabbit | Teen to elder |
 | Pack-specific > Eco Lifestyle | Flies | Teen to elder |
