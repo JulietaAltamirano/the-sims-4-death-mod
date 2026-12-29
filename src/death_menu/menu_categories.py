@@ -7,7 +7,6 @@ ROOT = "root"
 ACCIDENTS = "accidents"
 EMOTIONAL = "emotional"
 NATURAL = "natural"
-SUPERNATURAL = "supernatural"
 PACK_SPECIFIC = "pack_specific"
 
 # The categories inside Pack-specific, one per pack.
@@ -50,7 +49,6 @@ CATEGORY_IDS: Dict[str, int] = {
     ACCIDENTS: 0x9665080DAA6D0397,  # ts4m_DeathMenu_Category_Accidents
     EMOTIONAL: 0x889FFF9BBCCF2165,  # ts4m_DeathMenu_Category_Emotional
     NATURAL: 0xC95FF0817EEED182,  # ts4m_DeathMenu_Category_Natural
-    SUPERNATURAL: 0xCD5BBE5F5F90C5E7,  # ts4m_DeathMenu_Category_Supernatural
     PACK_SPECIFIC: 0x91C0C950F5CE5AC8,  # ts4m_DeathMenu_Category_PackSpecific
     SEASONS: 0x8CB24C92DC969AFB,  # ts4m_DeathMenu_Category_Seasons
     ECO_LIFESTYLE: 0xCD715DB49D53920F,  # ts4m_DeathMenu_Category_EcoLifestyle

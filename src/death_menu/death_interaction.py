@@ -67,7 +67,8 @@ class DeathMenuInteraction(ImmediateSuperInteraction):
         try:
             entry = inst.entry if inst is not None else entry
             context = inst.context if context is DEFAULT else context
-            if entry.target is not None and death_targets.find_target(context.sim, entry.target) is None:
+            # A required target disables the option instead, and this text would replace the one that says why.
+            if entry.target is not None and not entry.target.is_required and death_targets.find_target(context.sim, entry.target) is None:
                 return localization.localized_string(entry.target.missing_tooltip_key_id)
         except Exception:
             log.log(traceback.format_exc())
@@ -82,7 +83,7 @@ class DeathMenuInteraction(ImmediateSuperInteraction):
         # The game passes the parameters of the item, so only the death that needs the condition is disabled.
         entry = kwargs.get("entry")
         if entry is not None:
-            tooltip_key = death_conditions.unmet_tooltip_key(target, entry.conditions)
+            tooltip_key = _unmet_tooltip_key(target, entry)
             if tooltip_key is not None:
                 return _disabled_result(tooltip_key)
         return super()._test(target, context, **kwargs)
@@ -92,12 +93,24 @@ class DeathMenuInteraction(ImmediateSuperInteraction):
         try:
             # Both are chosen when the option is picked, because the Sim and the lot may have changed since the menu opened.
             target_object = _usable_object(self.target, self.entry)
-            interaction_id = death_variants.interaction_id_for(self.target, self.entry, target_object)
-            death_manager.request_death(self.target, interaction_id, target_object)
+            if target_object is None and self.entry.target is not None and self.entry.target.is_required:
+                log.log("Death {!r} not pushed: there is no usable object.".format(self.entry.death_id))
+            else:
+                interaction_id = death_variants.interaction_id_for(self.target, self.entry, target_object)
+                death_manager.request_death(self.target, interaction_id, target_object)
         except Exception:
             log.log(traceback.format_exc())
         result = yield from super()._run_interaction_gen(timeline)
         return result
+
+
+def _unmet_tooltip_key(sim: Any, entry: death_catalog.DeathEntry) -> Optional[int]:
+    """Return the tooltip key of the first thing the death lacks, its required object before its conditions, or None."""
+    if entry.target is not None and entry.target.is_required:
+        tooltip_key = death_targets.unmet_requirement_key(sim, entry.target)
+        if tooltip_key is not None:
+            return tooltip_key
+    return death_conditions.unmet_tooltip_key(sim, entry.conditions)
 
 
 def _disabled_result(tooltip_key: int) -> TestResult:

@@ -18,7 +18,8 @@ SWIMMING = "swimming"
 OUTDOORS = "outdoors"
 OUT_OF_WATER = "out_of_water"
 TEEN_OR_PRANKSTER = "teen_or_prankster"
-KNOWN_CONDITIONS: FrozenSet[str] = frozenset((SWIMMING, OUTDOORS, OUT_OF_WATER, TEEN_OR_PRANKSTER))
+DRAINED = "drained"
+KNOWN_CONDITIONS: FrozenSet[str] = frozenset((SWIMMING, OUTDOORS, OUT_OF_WATER, TEEN_OR_PRANKSTER, DRAINED))
 
 # Ids of the situations that a variant may name. Their checks live in death_variants.
 IN_OCEAN = "in_ocean"
@@ -48,6 +49,10 @@ class DeathTarget:
     unusable_state_ids: FrozenSet[int] = frozenset()
     # Whether the death is refused without the object, instead of running without its animation.
     is_required: bool = False
+    # An object that is not in this state value cannot be used.
+    required_state_id: Optional[int] = None
+    # Says what is wrong when the only objects that could be used are not in the required state.
+    wrong_state_tooltip_key_id: Optional[int] = None
     # Pairs of state value and interaction: the first state the found object is in replaces the entry's interaction.
     state_variants: Tuple[Tuple[int, int], ...] = ()
 

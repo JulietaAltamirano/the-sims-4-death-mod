@@ -48,6 +48,8 @@ def test_every_target_has_an_english_tooltip() -> None:
     for entry in listed_entries():
         if entry.target is not None:
             assert texts[entry.target.missing_tooltip_key_id].strip()
+            if entry.target.required_state_id is not None:
+                assert texts[entry.target.wrong_state_tooltip_key_id].strip()
 
 
 def test_fire_entry_matches_the_game_tuning() -> None:
@@ -172,11 +174,19 @@ def test_every_base_game_death_is_blocked_by_pregnancy() -> None:
     assert all(entry.blocked_by_pregnancy for entry in base_game.ENTRIES)
 
 
-def test_cowplant_is_not_in_the_catalog() -> None:
-    """When the entries are read, none runs death_Cowplant, which the menu cannot give its target."""
-    assert 13298 not in {entry.native_interaction_id for entry in base_game.ENTRIES}
+def test_cowplant_entry_needs_a_hungry_plant_and_a_drained_sim() -> None:
+    """When the entries are read, the cowplant is an Accidents death for teens and older that requires a hungry plant."""
+    cowplant = {entry.death_id: entry for entry in base_game.ENTRIES}["cowplant"]
 
-
-def test_no_base_game_death_is_supernatural() -> None:
-    """When the entries are read, none is in Supernatural, so the menu does not show that category."""
-    assert menu_categories.SUPERNATURAL not in {entry.category for entry in base_game.ENTRIES}
+    assert cowplant.name_key_id == 0xDFA779B2
+    assert cowplant.category == menu_categories.ACCIDENTS
+    assert cowplant.native_interaction_id == 13298
+    assert cowplant.ages == {"TEEN", "YOUNGADULT", "ADULT", "ELDER"}
+    assert cowplant.conditions == (death_catalog.DRAINED,)
+    assert cowplant.target == death_catalog.DeathTarget(
+        frozenset({14847, 392332, 402638}),
+        0x176CBFF1,
+        is_required=True,
+        required_state_id=15231,
+        wrong_state_tooltip_key_id=0x88FFC5F1,
+    )

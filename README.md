@@ -28,7 +28,7 @@ python build.py
 1. Open the cheat console (Ctrl+Shift+C) and run `testingcheats true`.
 2. Shift+Click the living Sim you are controlling and choose **Death...**, then a category and an option.
 
-The categories are Accidents, Emotional, Natural, Supernatural and Pack-specific. A category with no options is not shown.
+The categories are Accidents, Emotional, Natural and Pack-specific. A category with no options is not shown.
 
 The menu needs both files. If `DeathMenu.package` is missing, the log says so.
 Its texts are in English only for now, so with the game in another language the entries show without a name.
@@ -37,6 +37,7 @@ Its texts are in English only for now, so with the game in another language the 
 
 | Category | Death | Ages |
 | --- | --- | --- |
+| Accidents | Cowplant | Teen to elder |
 | Accidents | Drowning | Child to elder |
 | Accidents | Electrocution | Teen to elder |
 | Accidents | Fire | Child to elder |
@@ -74,10 +75,12 @@ Each submenu of Pack-specific is named after the pack its deaths need, and is no
 Picking a death kills the Sim without asking for confirmation. Save before using it if you want to keep the Sim.
 
 Some deaths happen with an object. With a usable one on the lot, the Sim goes to it and gets the game's full death. Without it the
-option stays enabled and its tooltip says what to place; the Sim still dies, but with no animation, Grim Reaper or gravestone.
+option stays enabled and its tooltip says what to place; the Sim still dies, but with no animation, Grim Reaper or gravestone. The
+cowplant is the exception: the game refuses its death without the plant, so the option is disabled instead.
 
 | Death | Object needed for the full death |
 | --- | --- |
+| Cowplant | A hungry cowplant that is not in use, and that the Sim can reach |
 | Vending machine | A vending machine that is not broken or in use, and that the Sim can reach |
 | Denizen pond | A "Luminary's Exotic Water Garden" (Get Famous) that is not in use, and that the Sim can reach |
 | Crow | An "Ascendant Crow" (Life & Death) that is not asleep or in use, and that the Sim can reach |
@@ -94,6 +97,7 @@ Some deaths are shown disabled, with a tooltip saying what is missing, until the
 
 | Death | The Sim needs to |
 | --- | --- |
+| Cowplant | Have a usable hungry cowplant on the lot and the Drained moodlet from a cowplant |
 | Drowning | Be swimming, in a pool or in the ocean |
 | Meteorite | Be outdoors |
 | Freezing, Overheating, Rabid rodent fever | Be out of the water |
@@ -118,9 +122,6 @@ Babies, infants and toddlers do not see **Death...** at all, and neither does a 
 
 A Sim whose pregnancy is showing does not see **Death...** either, because the game refuses these deaths from the first trimester
 on. Before the pregnancy shows, the menu works as usual.
-
-The cowplant death is not included. The game only runs it with a hungry cowplant as the target and on a Sim drained by it, and the
-menu cannot provide either one.
 
 ## Version and log
 

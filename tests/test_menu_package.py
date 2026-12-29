@@ -25,7 +25,6 @@ SUBMENU_CATEGORIES = {
     menu_categories.ACCIDENTS: ("death-menu-category-accidents.xml", ROOT_CATEGORY_ID),
     menu_categories.EMOTIONAL: ("death-menu-category-emotional.xml", ROOT_CATEGORY_ID),
     menu_categories.NATURAL: ("death-menu-category-natural.xml", ROOT_CATEGORY_ID),
-    menu_categories.SUPERNATURAL: ("death-menu-category-supernatural.xml", ROOT_CATEGORY_ID),
     menu_categories.PACK_SPECIFIC: ("death-menu-category-pack-specific.xml", ROOT_CATEGORY_ID),
 }
 
@@ -122,12 +121,12 @@ def test_menu_has_a_tuning_for_each_category_and_no_other() -> None:
 
 
 def test_main_categories_are_ordered_as_designed_in_ts4m_7() -> None:
-    """When the display priorities of the five main categories are read, they follow the TS4M-7 order, the first being highest."""
+    """When the display priorities of the four main categories are read, they follow the TS4M-7 order, the first being highest."""
     priorities = [
         int(read_values(read_tuning(SUBMENU_CATEGORIES[category][0]))["_display_priority"])
         for category in (
             menu_categories.ACCIDENTS, menu_categories.EMOTIONAL, menu_categories.NATURAL,
-            menu_categories.SUPERNATURAL, menu_categories.PACK_SPECIFIC,
+            menu_categories.PACK_SPECIFIC,
         )
     ]
 
@@ -163,7 +162,7 @@ def test_category_names_leave_the_ellipsis_to_the_game() -> None:
     names = [texts[int(read_values(read_tuning(file_name))["_display_name"], 0)] for file_name in category_files]
 
     assert names == [
-        "Death", "Accidents", "Emotional", "Natural", "Supernatural", "Pack-specific",
+        "Death", "Accidents", "Emotional", "Natural", "Pack-specific",
         "Seasons", "Eco Lifestyle", "Snowy Escape", "Cottage Living", "For Rent", "Spa Day", "Jungle Adventure",
         "My First Pet", "High School Years", "Lovestruck",
         "Get Famous", "Life & Death", "Royalty & Legacy", "StrangerVille", "Tiny Living",

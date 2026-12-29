@@ -12,12 +12,14 @@ NO_FIRE_AGES = ("BABY", "INFANT", "TODDLER")
 
 TEEN_DEATHS = ("fire", "electrocution", "drowning", "meteorite", "vending_machine", "hunger")
 ADULT_DEATHS = ("fire", "electrocution", "drowning", "meteorite", "vending_machine", "laughter", "anger", "embarrassment", "hunger")
+# Last, because the catalog keeps the order of the entries.
+COWPLANT = ("cowplant",)
 BASE_GAME_DEATHS_BY_AGE = (
     ("CHILD", ("fire", "drowning")),
-    ("TEEN", TEEN_DEATHS),
-    ("YOUNGADULT", ADULT_DEATHS),
-    ("ADULT", ADULT_DEATHS),
-    ("ELDER", ADULT_DEATHS + ("old_age", "elder_exhaustion")),
+    ("TEEN", TEEN_DEATHS + COWPLANT),
+    ("YOUNGADULT", ADULT_DEATHS + COWPLANT),
+    ("ADULT", ADULT_DEATHS + COWPLANT),
+    ("ELDER", ADULT_DEATHS + ("old_age", "elder_exhaustion") + COWPLANT),
 )
 
 
