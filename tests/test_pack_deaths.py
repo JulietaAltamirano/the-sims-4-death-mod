@@ -16,6 +16,7 @@ TEEN_OR_PRANKSTER = (death_catalog.TEEN_OR_PRANKSTER,)
 
 # Death id, name key, category, native interaction, ages, packs and conditions, as the TS4M-33 analysis defines them.
 PACK_DEATHS = (
+    ("pufferfish", 0xE83BB944, menu_categories.CITY_LIVING, 132535, CHILD_AND_OLDER, ("EP03",), NO_CONDITIONS),
     ("lightning", 0x31754570, menu_categories.SEASONS, 186301, TEEN_AND_OLDER, ("EP05",), NO_CONDITIONS),
     ("death_flower", 0x43D223F5, menu_categories.SEASONS, 190745, ELDER_ONLY, ("EP05",), NO_CONDITIONS),
     ("overheating", 0x782ABFEA, menu_categories.SEASONS, 183022, CHILD_AND_OLDER, ("EP05",), OUT_OF_WATER),
@@ -76,6 +77,13 @@ def test_pack_deaths_with_an_object_have_their_target() -> None:
     targets = {death_id: entry.target for death_id, entry in pack_entries().items() if entry.target is not None}
 
     assert targets == PACK_TARGETS
+
+
+def test_only_the_pufferfish_is_caused_by_a_meal() -> None:
+    """When the entries are read, the pufferfish death names its dish and its commodity, and no other death has a meal."""
+    meals = {death_id: entry.meal for death_id, entry in pack_entries().items() if entry.meal is not None}
+
+    assert meals == {"pufferfish": death_catalog.DeathMeal(frozenset({133527}), 135086, 0x9D59C5DD)}
 
 
 def test_broken_heart_has_the_food_sharing_variant() -> None:
