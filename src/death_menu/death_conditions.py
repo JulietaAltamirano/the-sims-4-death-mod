@@ -15,6 +15,8 @@ from death_menu import tuning_lookup
 # trait_TeenPranks_Prankster, which testSet_TeenPranks_AgeorTrait accepts in place of being a teen, in the tuning of build
 # 1.130.87.1020.
 PRANKSTER_TRAIT_ID = 292269
+# Buff_Drained and the two EP17 buffs that the buff test of death_Cowplant accepts, in the same tuning.
+DRAINED_BUFF_IDS = (12396, 420855, 420856)
 
 
 # Class responsibility: Describe one condition: how to check it on a Sim and which text tells the player that it is missing.
@@ -46,6 +48,13 @@ def _is_teen_or_prankster(sim: Any) -> bool:
     return trait is not None and bool(sim.sim_info.has_trait(trait))
 
 
+def _is_drained(sim: Any) -> bool:
+    """Check that the Sim was drained by a cowplant, as death_Cowplant asks."""
+    buffs = (tuning_lookup.loaded_tuning(sims4.resources.Types.BUFF, buff_id) for buff_id in DRAINED_BUFF_IDS)
+    # The buffs of a pack are not loaded without it.
+    return any(buff is not None and sim.has_buff(buff) for buff in buffs)
+
+
 def _is_outdoors(sim: Any) -> bool:
     """Check what the game's own is_outside location test checks."""
     # is_outside is None when the game cannot read the location, which counts as indoors.
@@ -57,6 +66,7 @@ CONDITIONS: Dict[str, Condition] = {
     death_catalog.OUTDOORS: Condition(_is_outdoors, 0x90139E20),  # DeathMenu_Tooltip_Outdoors
     death_catalog.OUT_OF_WATER: Condition(_is_out_of_water, 0xC8C103AB),  # DeathMenu_Tooltip_OutOfWater
     death_catalog.TEEN_OR_PRANKSTER: Condition(_is_teen_or_prankster, 0x7A4DFF52),  # DeathMenu_Tooltip_TeenOrPrankster
+    death_catalog.DRAINED: Condition(_is_drained, 0x33CC267F),  # DeathMenu_Tooltip_CowplantNotDrained
 }
 
 

@@ -110,4 +110,22 @@ ENTRIES: Tuple[DeathEntry, ...] = (
         # Narrower than the tuning, which allows teens and older: the game names this death for elders.
         ages=frozenset(("ELDER",)),
     ),
+    DeathEntry(
+        death_id="cowplant",
+        name_key_id=0xDFA779B2,  # DeathMenu_Death_Cowplant: "Cowplant"
+        category=menu_categories.SUPERNATURAL,
+        native_interaction_id=13298,  # death_Cowplant
+        # From the `sim_info` test in the test_globals of death_Cowplant, in the tuning of build 1.130.87.1020.
+        ages=frozenset(("TEEN", "YOUNGADULT", "ADULT", "ELDER")),
+        conditions=(death_catalog.DRAINED,),
+        target=DeathTarget(
+            # object_Cowplant and the two of EP17 that have death_Cowplant, in the same tuning.
+            object_ids=frozenset((14847, 392332, 402638)),
+            missing_tooltip_key_id=0x176CBFF1,  # DeathMenu_Tooltip_CowplantMissing
+            # The game refuses the death without the plant.
+            is_required=True,
+            required_state_id=15231,  # Hunger_3_Hungry
+            wrong_state_tooltip_key_id=0x88FFC5F1,  # DeathMenu_Tooltip_CowplantNotHungry
+        ),
+    ),
 )

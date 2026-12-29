@@ -16,6 +16,7 @@ SWIMMING_KEY = 0xE0AE878C
 OUTDOORS_KEY = 0x90139E20
 OUT_OF_WATER_KEY = 0xC8C103AB
 TEEN_OR_PRANKSTER_KEY = 0x7A4DFF52
+DRAINED_KEY = 0x33CC267F
 
 
 def make_sim(surface: Any = POOL_SURFACE, in_pool: bool = True, hidden: bool = False, is_outside: Any = True) -> SimpleNamespace:
@@ -106,6 +107,27 @@ def test_teen_or_prankster_needs_the_age_or_the_trait(
     sim_info = SimpleNamespace(age=SimpleNamespace(name=age_name), has_trait=lambda trait: trait in traits)
 
     assert death_conditions.unmet_tooltip_key(SimpleNamespace(sim_info=sim_info), (death_catalog.TEEN_OR_PRANKSTER,)) == key
+
+
+@pytest.mark.parametrize(
+    "buffs, loaded, key",
+    [
+        (("drained",), {12396: "drained"}, None),
+        (("reaped",), {12396: "drained", 420855: "reaped"}, None),
+        (("withered",), {420856: "withered"}, None),
+        ((), {12396: "drained"}, DRAINED_KEY),
+        ((), {}, DRAINED_KEY),
+    ],
+    ids=["drained", "first_ep17_buff", "second_ep17_buff", "no_buff", "buffs_not_loaded"],
+)
+def test_drained_needs_one_of_the_buffs_of_the_cowplant(
+    monkeypatch: pytest.MonkeyPatch, buffs: Tuple[str, ...], loaded: Dict[int, str], key: Any
+) -> None:
+    """When the Sim has any of the three buffs the death accepts, the condition holds; without them it does not."""
+    load_tunings(monkeypatch, loaded)
+    sim = SimpleNamespace(has_buff=lambda buff: buff in buffs)
+
+    assert death_conditions.unmet_tooltip_key(sim, (death_catalog.DRAINED,)) == key
 
 
 def test_no_conditions_leave_nothing_unmet() -> None:

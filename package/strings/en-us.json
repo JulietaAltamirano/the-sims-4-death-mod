@@ -60,5 +60,9 @@
     "0xCF864201": "For the full animation and a gravestone, there must be a calm \"The Mother\" plant the Sim can reach.",
     "0x848BAF57": "Tiny Living",
     "0xADA4BD6C": "Murphy bed",
-    "0x2702970F": "For the full animation and a gravestone, place a closed \"Murphy Bed\" the Sim can reach."
+    "0x2702970F": "For the full animation and a gravestone, place a closed \"Murphy Bed\" the Sim can reach.",
+    "0xDFA779B2": "Cowplant",
+    "0x176CBFF1": "Must have a cowplant the Sim can reach.",
+    "0x88FFC5F1": "The cowplant must be hungry.",
+    "0x33CC267F": "Must have the Drained moodlet from a cowplant."
 }

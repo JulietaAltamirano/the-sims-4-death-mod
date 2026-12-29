@@ -13,6 +13,8 @@
   Grim Reaper for this death.
 - "Murphy bed" option in Tiny Living, for teens and older. The Sim goes to a closed Murphy bed on the lot, with or without a
   love seat.
+- "Cowplant" option in Supernatural, for teens and older. A drained Sim goes to a hungry cowplant on the lot; the option is disabled,
+  with a tooltip saying why, without a cowplant the Sim can reach, a hungry one or the Drained moodlet.
 
 ## 0.6.0 - 2026-12-27
 
