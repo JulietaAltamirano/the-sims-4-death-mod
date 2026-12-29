@@ -11,6 +11,8 @@
 - "Secret passageway" option in Royalty & Legacy, for teens and older. The Sim goes to a secret passageway on the lot.
 - "Mother Plant" option in StrangerVille, for teens and older. The Sim goes to a calm Mother Plant on the lot. The game has no
   Grim Reaper for this death.
+- "Murphy bed" option in Tiny Living, for teens and older. The Sim goes to a closed Murphy bed on the lot, with or without a
+  love seat.
 
 ## 0.6.0 - 2026-12-27
 

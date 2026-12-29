@@ -46,6 +46,7 @@ SUBMENU_CATEGORIES[menu_categories.ROYALTY_AND_LEGACY] = (
     "death-menu-category-royalty-and-legacy.xml", PACK_SPECIFIC_ID
 )
 SUBMENU_CATEGORIES[menu_categories.STRANGERVILLE] = ("death-menu-category-strangerville.xml", PACK_SPECIFIC_ID)
+SUBMENU_CATEGORIES[menu_categories.TINY_LIVING] = ("death-menu-category-tiny-living.xml", PACK_SPECIFIC_ID)
 
 
 def read_tuning(file_name: str) -> ElementTree.Element:
@@ -165,7 +166,7 @@ def test_category_names_leave_the_ellipsis_to_the_game() -> None:
         "Death", "Accidents", "Emotional", "Natural", "Supernatural", "Pack-specific",
         "Seasons", "Eco Lifestyle", "Snowy Escape", "Cottage Living", "For Rent", "Spa Day", "Jungle Adventure",
         "My First Pet", "High School Years", "Lovestruck",
-        "Get Famous", "Life & Death", "Royalty & Legacy", "StrangerVille",
+        "Get Famous", "Life & Death", "Royalty & Legacy", "StrangerVille", "Tiny Living",
     ]
 
 
