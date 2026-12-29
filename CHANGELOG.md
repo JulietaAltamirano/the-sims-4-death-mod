@@ -8,6 +8,7 @@
   option has a tooltip saying what to place, and the Sim dies without the animation, the Grim Reaper or a gravestone.
 - "Denizen pond" option in Get Famous, for children and older. The Sim goes to a denizen pond on the lot.
 - "Crow" option in Life & Death, for teens and older. The Sim goes to an awake crow on the lot.
+- "Secret passageway" option in Royalty & Legacy, for teens and older. The Sim goes to a secret passageway on the lot.
 
 ## 0.6.0 - 2026-12-27
 

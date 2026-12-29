@@ -59,6 +59,7 @@ Its texts are in English only for now, so with the game in another language the 
 | Pack-specific > Life & Death | Crow | Teen to elder |
 | Pack-specific > Lovestruck | Broken heart | Young adult to elder |
 | Pack-specific > My First Pet | Rabid rodent fever | Teen to elder |
+| Pack-specific > Royalty & Legacy | Secret passageway | Teen to elder |
 | Pack-specific > Seasons | Death flower | Elder |
 | Pack-specific > Seasons | Freezing | Child to elder |
 | Pack-specific > Seasons | Lightning | Teen to elder |
@@ -78,6 +79,7 @@ option stays enabled and its tooltip says what to place; the Sim still dies, but
 | Vending machine | A vending machine that is not broken or in use, and that the Sim can reach |
 | Denizen pond | A "Luminary's Exotic Water Garden" that is not in use, and that the Sim can reach |
 | Crow | An "Ascendant Crow" (Life & Death) that is not asleep or in use, and that the Sim can reach |
+| Secret passageway | A "Secret Passageway Entrance" (Royalty & Legacy) that is not in use or killing another Sim, and that the Sim can reach |
 
 The object is chosen when the option is picked. If it stops being usable while the Sim walks to it, the Sim may live, and the option
 can be picked again.
