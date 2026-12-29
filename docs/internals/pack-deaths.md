@@ -82,6 +82,22 @@ Their `target_type` is `OBJECT`. The animations of all but `death_Elder_DeathInS
 - `death_DenizenDrown` and `death_ElderExhaustion_ResearchMachine_Seated` blacklist `trait_OccultVampire`.
 - `death_Elder_DeathInSleep` has the trait blacklist of `death_OldAge`. `SI_DeathInSleep_Start` (`420875`) continues into it.
 
+The ids of the table are object tuning ids, and the English name in the catalog is another one. Read from the game files of build
+`1.130.87.1020`:
+
+| Object tuning | English catalog name |
+| --- | --- |
+| `192062` | Luminary's Exotic Water Garden |
+| `382820` | Grim Standard Ascendant Crow |
+| `421273` (`animalObject_PetCrow_World`) | Grim Deluxe Ascendant Crow |
+| `474326` | Secret Passageway Entrance |
+| `201744` | The Mother |
+| `228102` | 'Now You See It, Now You Don't' Murphy Bed Loveseat Combo |
+| `228687` | 'Now You See It, Now You Don't' Murphy Bed |
+
+Confirmed in-game on 2026-12-29 in build `1.130.87.1020`: the only crow found in Build/Buy was the Grim Deluxe Ascendant Crow, and
+`death_PetCrow` runs on it.
+
 Confirmed in-game on 2026-12-28 in build `1.130.87.1020`, pushing each one on a Sim from a script, without its natural trigger.
 
 With the object as the target:
