@@ -57,6 +57,17 @@ class DeathTarget:
     state_variants: Tuple[Tuple[int, int], ...] = ()
 
 
+# Class responsibility: Describe the meal that a death happens at the end of.
+@dataclass(frozen=True)
+class DeathMeal:
+    # Every dish that can cause the death when a Sim eats it.
+    dish_ids: FrozenSet[int]
+    # The commodity whose lowest value makes the game start the death when the meal ends.
+    commodity_id: int
+    # Says what the Sim must be eating.
+    missing_tooltip_key_id: int
+
+
 # Class responsibility: Describe one death: how the menu shows it, how the game runs it and who can have it.
 @dataclass(frozen=True)
 class DeathEntry:
@@ -78,6 +89,8 @@ class DeathEntry:
     variants: Tuple[DeathVariant, ...] = ()
     # None for a death that happens without an object.
     target: Optional[DeathTarget] = None
+    # None for a death that no meal causes.
+    meal: Optional[DeathMeal] = None
 
 
 def build_catalog(entries: Iterable[DeathEntry]) -> Tuple[DeathEntry, ...]:
@@ -126,6 +139,8 @@ def _invalid_reason(entry: DeathEntry, used_ids: Set[str], used_name_keys: Set[i
         return "unknown situations: {}".format(", ".join(unknown_situations))
     if entry.target is not None and not entry.target.object_ids:
         return "its target has no object ids"
+    if entry.meal is not None and not entry.meal.dish_ids:
+        return "its meal has no dish ids"
     return None
 
 

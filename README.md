@@ -49,6 +49,7 @@ Its texts are in English only for now, so with the game in another language the 
 | Natural | Elder exhaustion | Elder |
 | Natural | Hunger | Teen to elder |
 | Natural | Old age | Elder |
+| Pack-specific > City Living | Pufferfish | Child to elder |
 | Pack-specific > Cottage Living | Killer chicken | Teen to elder |
 | Pack-specific > Cottage Living | Killer rabbit | Teen to elder |
 | Pack-specific > Eco Lifestyle | Flies | Teen to elder |
@@ -77,6 +78,11 @@ Picking a death kills the Sim without asking for confirmation. Save before using
 Some deaths happen with an object. With a usable one on the lot, the Sim goes to it and gets the game's full death. Without it the
 option stays enabled and its tooltip says what to place; the Sim still dies, but with no animation, Grim Reaper or gravestone. The
 cowplant is the exception: the game refuses its death without the plant, so the option is disabled instead.
+
+The pufferfish death depends on what the Sim is eating instead of on an object. If the Sim is eating a pufferfish dish (City Living),
+it stops eating and dies with the game's full death. Otherwise the option stays enabled and its
+tooltip says so; the Sim still dies, with no animation but with the Grim Reaper and a gravestone. A dish that the Sim is only about to
+eat does not count.
 
 | Death | Object needed for the full death |
 | --- | --- |

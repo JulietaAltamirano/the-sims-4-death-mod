@@ -82,14 +82,16 @@ def test_valid_entries_are_kept_in_their_order(messages: List[str]) -> None:
         ({"conditions": ("unregistered",)}, "unknown conditions: unregistered"),
         ({"variants": (death_catalog.DeathVariant("unregistered", 1),)}, "unknown situations: unregistered"),
         ({"target": death_catalog.DeathTarget(frozenset(), 0x9)}, "its target has no object ids"),
+        ({"meal": death_catalog.DeathMeal(frozenset(), 1, 0x9)}, "its meal has no dish ids"),
     ],
     ids=[
         "same_id", "same_name_key", "unknown_category", "root_category", "pack_specific_category", "no_ages", "unknown_age",
         "excludes_human", "unknown_condition", "unknown_situation", "target_without_ids",
+        "meal_without_dishes",
     ],
 )
 def test_invalid_entry_is_dropped_and_logged(messages: List[str], changes: Any, reason: str) -> None:
-    """When an entry repeats an id or key, or has a bad category, age, occult, condition, situation or target, only it is dropped."""
+    """When an entry repeats an id or key, or has a bad category, age, occult, condition, situation, target or meal, only it is dropped."""
     first = make_entry(death_id="first", name_key_id=0x1)
     invalid = make_entry(**dict({"death_id": "bad", "name_key_id": 0x2}, **changes))
     last = make_entry(death_id="last", name_key_id=0x3)

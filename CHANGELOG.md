@@ -15,6 +15,8 @@
   love seat.
 - "Cowplant" option in Accidents, for teens and older. A drained Sim goes to a hungry cowplant on the lot; the option is disabled,
   with a tooltip saying why, without a cowplant the Sim can reach, a hungry one or the Drained moodlet.
+- "Pufferfish" option in City Living, for children and older. A Sim eating a pufferfish dish stops eating and dies; any other one
+  dies without the animation.
 
 ## 0.6.0 - 2026-12-27
 

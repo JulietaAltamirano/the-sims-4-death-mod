@@ -52,6 +52,15 @@ def test_every_target_has_an_english_tooltip() -> None:
                 assert texts[entry.target.wrong_state_tooltip_key_id].strip()
 
 
+def test_every_meal_has_an_english_tooltip() -> None:
+    """When the string table is read, the tooltip key of each entry with a meal has a non-empty English text."""
+    texts = {int(key, 0): text for key, text in json.loads(STRINGS.read_text(encoding="utf-8")).items()}
+
+    for entry in listed_entries():
+        if entry.meal is not None:
+            assert texts[entry.meal.missing_tooltip_key_id].strip()
+
+
 def test_fire_entry_matches_the_game_tuning() -> None:
     """When the entries are read, fire is an Accidents death running death_Fire for the five ages the tuning allows."""
     fire = {entry.death_id: entry for entry in base_game.ENTRIES}["fire"]

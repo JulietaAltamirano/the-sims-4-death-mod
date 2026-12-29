@@ -10,6 +10,7 @@ NATURAL = "natural"
 PACK_SPECIFIC = "pack_specific"
 
 # The categories inside Pack-specific, one per pack.
+CITY_LIVING = "city_living"
 SEASONS = "seasons"
 ECO_LIFESTYLE = "eco_lifestyle"
 SNOWY_ESCAPE = "snowy_escape"
@@ -26,6 +27,7 @@ ROYALTY_AND_LEGACY = "royalty_and_legacy"
 STRANGERVILLE = "strangerville"
 TINY_LIVING = "tiny_living"
 PACK_CATEGORIES: Tuple[str, ...] = (
+    CITY_LIVING,
     SEASONS,
     ECO_LIFESTYLE,
     SNOWY_ESCAPE,
@@ -50,6 +52,7 @@ CATEGORY_IDS: Dict[str, int] = {
     EMOTIONAL: 0x889FFF9BBCCF2165,  # ts4m_DeathMenu_Category_Emotional
     NATURAL: 0xC95FF0817EEED182,  # ts4m_DeathMenu_Category_Natural
     PACK_SPECIFIC: 0x91C0C950F5CE5AC8,  # ts4m_DeathMenu_Category_PackSpecific
+    CITY_LIVING: 0xAC86C66DECF115C1,  # ts4m_DeathMenu_Category_CityLiving
     SEASONS: 0x8CB24C92DC969AFB,  # ts4m_DeathMenu_Category_Seasons
     ECO_LIFESTYLE: 0xCD715DB49D53920F,  # ts4m_DeathMenu_Category_EcoLifestyle
     SNOWY_ESCAPE: 0x933C537251944876,  # ts4m_DeathMenu_Category_SnowyEscape
