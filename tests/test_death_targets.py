@@ -111,3 +111,35 @@ def test_failure_to_read_the_lot_finds_no_target(monkeypatch: pytest.MonkeyPatch
 
     assert death_targets.find_target(SIM, TARGET) is None
     assert len(messages) == 1 and "no zone" in messages[0]
+
+
+HUNGRY_STATE_ID = 300
+HUNGRY_TARGET = death_catalog.DeathTarget(
+    frozenset({OBJECT_ID}), 0x1, required_state_id=HUNGRY_STATE_ID, wrong_state_tooltip_key_id=0x2
+)
+
+
+def test_closer_object_without_the_required_state_is_skipped(lot: List[Mock]) -> None:
+    """When the closest object is not in the required state and a farther one is, the farther one is chosen."""
+    hungry = make_object(distance=9, states=[HUNGRY_STATE_ID])
+    lot.extend((make_object(distance=2), hungry))
+
+    assert death_targets.find_target(SIM, HUNGRY_TARGET) is hungry
+
+
+@pytest.mark.parametrize(
+    "changes, key",
+    [
+        ([], 0x1),
+        ([{"reachable": False, "states": [HUNGRY_STATE_ID]}], 0x1),
+        ([{"reachable": False}], 0x1),
+        ([{}], 0x2),
+        ([{}, {"distance": 9, "states": [HUNGRY_STATE_ID]}], None),
+    ],
+    ids=["no_object", "unreachable_in_the_state", "unreachable_not_in_the_state", "wrong_state", "one_in_the_state"],
+)
+def test_unmet_requirement_says_what_is_wrong_with_the_objects(lot: List[Mock], changes: List[Any], key: Optional[int]) -> None:
+    """When no object can be used, the key is of the missing object, or of the state if only that fails; with one, there is none."""
+    lot.extend(make_object(**change) for change in changes)
+
+    assert death_targets.unmet_requirement_key(SIM, HUNGRY_TARGET) == key

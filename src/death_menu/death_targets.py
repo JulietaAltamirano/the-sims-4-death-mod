@@ -1,5 +1,6 @@
 """Find the object that a death happens with, the only place that looks for objects on the lot."""
 
+import dataclasses
 import traceback
 from typing import Any, List, Optional, Tuple
 
@@ -26,6 +27,17 @@ def find_target(sim: Any, target: death_catalog.DeathTarget) -> Optional[Any]:
     return None
 
 
+def unmet_requirement_key(sim: Any, target: death_catalog.DeathTarget) -> Optional[int]:
+    """Return the tooltip key that says why no object can be used, or None when one can."""
+    if find_target(sim, target) is not None:
+        return None
+    if target.required_state_id is not None:
+        # An object that only fails the state is there, so the player needs to hear about the state and not to place one.
+        if find_target(sim, dataclasses.replace(target, required_state_id=None)) is not None:
+            return target.wrong_state_tooltip_key_id
+    return target.missing_tooltip_key_id
+
+
 def _closest_first(sim: Any, target: death_catalog.DeathTarget) -> List[Any]:
     """Return the objects the death can run on, from the closest to the Sim to the farthest."""
     candidates: List[Tuple[float, Any]] = []
@@ -44,6 +56,8 @@ def _is_usable(sim: Any, candidate: Any, target: death_catalog.DeathTarget) -> b
     if not candidate.is_on_active_lot() or candidate.is_in_inventory() or candidate.self_or_part_in_use:
         return False
     if any(has_state(candidate, state_id) for state_id in target.unusable_state_ids):
+        return False
+    if target.required_state_id is not None and not has_state(candidate, target.required_state_id):
         return False
     # Last because it is the expensive check.
     return bool(candidate.is_connected(sim))
