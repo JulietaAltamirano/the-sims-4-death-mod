@@ -90,9 +90,10 @@ class DeathMenuInteraction(ImmediateSuperInteraction):
     def _run_interaction_gen(self, timeline: Any) -> Generator[Any, Any, Any]:
         """Run the native death of the picked entry."""
         try:
-            # Chosen when the option is picked, because the Sim may have moved since the menu opened.
-            interaction_id = death_variants.interaction_id_for(self.target, self.entry)
-            death_manager.request_death(self.target, interaction_id, _usable_object(self.target, self.entry))
+            # Both are chosen when the option is picked, because the Sim and the lot may have changed since the menu opened.
+            target_object = _usable_object(self.target, self.entry)
+            interaction_id = death_variants.interaction_id_for(self.target, self.entry, target_object)
+            death_manager.request_death(self.target, interaction_id, target_object)
         except Exception:
             log.log(traceback.format_exc())
         result = yield from super()._run_interaction_gen(timeline)

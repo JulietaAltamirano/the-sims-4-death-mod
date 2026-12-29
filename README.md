@@ -52,17 +52,22 @@ Its texts are in English only for now, so with the game in another language the 
 | Pack-specific > Cottage Living | Killer rabbit | Teen to elder |
 | Pack-specific > Eco Lifestyle | Flies | Teen to elder |
 | Pack-specific > For Rent | Mold | Teen to elder |
+| Pack-specific > Get Famous | Denizen pond | Child to elder |
 | Pack-specific > High School Years | Stink capsule | Teen to elder |
 | Pack-specific > High School Years | Urban myth | Teen to elder |
 | Pack-specific > Jungle Adventure | Poison | Teen to elder |
+| Pack-specific > Life & Death | Crow | Teen to elder |
 | Pack-specific > Lovestruck | Broken heart | Young adult to elder |
 | Pack-specific > My First Pet | Rabid rodent fever | Teen to elder |
+| Pack-specific > Royalty & Legacy | Secret passageway | Teen to elder |
 | Pack-specific > Seasons | Death flower | Elder |
 | Pack-specific > Seasons | Freezing | Child to elder |
 | Pack-specific > Seasons | Lightning | Teen to elder |
 | Pack-specific > Seasons | Overheating | Child to elder |
 | Pack-specific > Snowy Escape | Climbing fall | Teen to elder |
 | Pack-specific > Spa Day | Steam | Teen to elder |
+| Pack-specific > StrangerVille | Mother Plant | Teen to elder |
+| Pack-specific > Tiny Living | Murphy bed | Teen to elder |
 
 Each submenu of Pack-specific is named after the pack its deaths need, and is not shown without that pack.
 
@@ -74,6 +79,13 @@ option stays enabled and its tooltip says what to place; the Sim still dies, but
 | Death | Object needed for the full death |
 | --- | --- |
 | Vending machine | A vending machine that is not broken or in use, and that the Sim can reach |
+| Denizen pond | A "Luminary's Exotic Water Garden" (Get Famous) that is not in use, and that the Sim can reach |
+| Crow | An "Ascendant Crow" (Life & Death) that is not asleep or in use, and that the Sim can reach |
+| Secret passageway | A "Secret Passageway Entrance" (Royalty & Legacy) that is not in use or killing another Sim, and that the Sim can reach |
+| Mother Plant | A "The Mother" plant (StrangerVille) that is alive, calm, not fighting or in use, and that the Sim can reach |
+| Murphy bed | A "Murphy Bed" (Tiny Living), with or without a love seat, that is closed and not in use, and that the Sim can reach |
+
+The Mother Plant death never has a Grim Reaper, even with the plant, because the game does not provide one.
 
 The object is chosen when the option is picked. If it stops being usable while the Sim walks to it, the Sim may live, and the option
 can be picked again.
@@ -87,13 +99,14 @@ Some deaths are shown disabled, with a tooltip saying what is missing, until the
 | Freezing, Overheating, Rabid rodent fever | Be out of the water |
 | Stink capsule, Urban myth | Be a teen or have the Authentic Prankster trait |
 
-Some options run a different version of the death depending on the Sim's situation, as the game itself does:
+Some options run a different version of the death depending on the Sim's situation or the object, as the game itself does:
 
 | Death | Situation | What changes |
 | --- | --- | --- |
 | Broken heart | The Sim recently ate shared food alone and sad | The Sim chokes instead of collapsing |
 | Drowning | The Sim is swimming in the ocean | The game's ocean drowning runs |
 | Electrocution | The Sim is in the jungle of Jungle Adventure | The game's jungle electrocution runs, because it refuses the usual one there |
+| Murphy bed | The bed the Sim uses has a love seat | The game's death for that bed runs |
 
 The menu only offers the deaths the Sim's age allows, as the game's own tuning for each death sets them, with these exceptions:
 

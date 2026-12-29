@@ -48,6 +48,8 @@ class DeathTarget:
     unusable_state_ids: FrozenSet[int] = frozenset()
     # Whether the death is refused without the object, instead of running without its animation.
     is_required: bool = False
+    # Pairs of state value and interaction: the first state the found object is in replaces the entry's interaction.
+    state_variants: Tuple[Tuple[int, int], ...] = ()
 
 
 # Class responsibility: Describe one death: how the menu shows it, how the game runs it and who can have it.

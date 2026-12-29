@@ -117,7 +117,7 @@ def test_picked_entry_requests_the_interaction_its_situation_needs(
 
     run_to_end(interaction._run_interaction_gen(None))
 
-    interaction_id_for.assert_called_once_with(interaction.target, interaction.entry)
+    interaction_id_for.assert_called_once_with(interaction.target, interaction.entry, None)
     request_death.assert_called_once_with(interaction.target, 456, None)
 
 

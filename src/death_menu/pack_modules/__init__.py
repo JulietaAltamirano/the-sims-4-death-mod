@@ -9,7 +9,24 @@ from death_menu.death_catalog import DeathEntry
 
 
 # The modules of this folder, in the order their deaths are loaded. Each one defines an ENTRIES tuple.
-MODULE_NAMES: Tuple[str, ...] = ("base_game", "ep05", "ep09", "ep10", "ep11", "ep12", "ep15", "ep16", "gp02", "gp06", "sp14")
+MODULE_NAMES: Tuple[str, ...] = (
+    "base_game",
+    "ep05",
+    "ep06",
+    "ep09",
+    "ep10",
+    "ep11",
+    "ep12",
+    "ep15",
+    "ep16",
+    "ep17",
+    "ep21",
+    "gp02",
+    "gp06",
+    "gp07",
+    "sp14",
+    "sp16",
+)
 
 
 def load_entries() -> Tuple[DeathEntry, ...]:

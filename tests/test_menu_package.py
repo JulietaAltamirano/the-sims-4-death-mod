@@ -40,6 +40,13 @@ SUBMENU_CATEGORIES[menu_categories.JUNGLE_ADVENTURE] = ("death-menu-category-jun
 SUBMENU_CATEGORIES[menu_categories.MY_FIRST_PET] = ("death-menu-category-my-first-pet.xml", PACK_SPECIFIC_ID)
 SUBMENU_CATEGORIES[menu_categories.HIGH_SCHOOL_YEARS] = ("death-menu-category-high-school-years.xml", PACK_SPECIFIC_ID)
 SUBMENU_CATEGORIES[menu_categories.LOVESTRUCK] = ("death-menu-category-lovestruck.xml", PACK_SPECIFIC_ID)
+SUBMENU_CATEGORIES[menu_categories.GET_FAMOUS] = ("death-menu-category-get-famous.xml", PACK_SPECIFIC_ID)
+SUBMENU_CATEGORIES[menu_categories.LIFE_AND_DEATH] = ("death-menu-category-life-and-death.xml", PACK_SPECIFIC_ID)
+SUBMENU_CATEGORIES[menu_categories.ROYALTY_AND_LEGACY] = (
+    "death-menu-category-royalty-and-legacy.xml", PACK_SPECIFIC_ID
+)
+SUBMENU_CATEGORIES[menu_categories.STRANGERVILLE] = ("death-menu-category-strangerville.xml", PACK_SPECIFIC_ID)
+SUBMENU_CATEGORIES[menu_categories.TINY_LIVING] = ("death-menu-category-tiny-living.xml", PACK_SPECIFIC_ID)
 
 
 def read_tuning(file_name: str) -> ElementTree.Element:
@@ -159,6 +166,7 @@ def test_category_names_leave_the_ellipsis_to_the_game() -> None:
         "Death", "Accidents", "Emotional", "Natural", "Supernatural", "Pack-specific",
         "Seasons", "Eco Lifestyle", "Snowy Escape", "Cottage Living", "For Rent", "Spa Day", "Jungle Adventure",
         "My First Pet", "High School Years", "Lovestruck",
+        "Get Famous", "Life & Death", "Royalty & Legacy", "StrangerVille", "Tiny Living",
     ]
 
 
