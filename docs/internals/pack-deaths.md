@@ -144,8 +144,12 @@ Death in sleep:
   `murphyBed_PutDownFail` (`230863`), requires `murphy_Bed_LoveSeat_Values_Enabled` (`228917`). `murphyBed_PutDown_NoLoveseat` (`231076`),
   which leads to `death_MurphyBed_NoLoveseat` through `231078`, requires any other value.
 - `loot_Death_Pufferfish_DeathChance` (`134979`) starts the pufferfish death by setting `commodity_Death_Pufferfish` (`135086`) to its
-  minimum, by chance. Confirmed in-game on 2026-12-28: setting it to -1 while the Sim eats the dish makes the game start
-  `death_Pufferfish_SeatedAtSurface` when the meal ends, and the whole death runs.
+  minimum, by chance. At -1 the commodity adds `buff_Death_Pufferfish_CancelPutDown` (`134978`), and with that buff the dish's
+  `generic_consume_food` (`13433`) exits naturally. Confirmed in-game on 2026-12-28: setting it to -1 while the Sim eats the dish makes
+  the game start `death_Pufferfish_SeatedAtSurface`, and the whole death runs.
+- Confirmed in-game on 2026-12-29 in build `1.130.87.1020`: while a Sim eats the pufferfish dish (`133527`), at a table or standing,
+  `sim.si_state` holds a `generic_consume_food` whose target has that id as `guid64`; a meal that is only queued is not there. Setting
+  the commodity then ends the meal before the dish is finished, and the whole death runs.
 - `si_Touching_GiveGift_FlowerArrangement_ScentDeathFlower` (`187645`) continues into `death_ElderExhaustion_DeathFlower` on the Sim that
   receives the flower. If that Sim is a `TEEN`, `YOUNGADULT` or `ADULT` and not a ghost, it continues into
   `flowerArrangement_ScentResponse_DeathFlower` (`186879`) instead, which is not a death.
