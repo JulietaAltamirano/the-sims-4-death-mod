@@ -9,6 +9,8 @@
 - "Denizen pond" option in Get Famous, for children and older. The Sim goes to a denizen pond on the lot.
 - "Crow" option in Life & Death, for teens and older. The Sim goes to an awake crow on the lot.
 - "Secret passageway" option in Royalty & Legacy, for teens and older. The Sim goes to a secret passageway on the lot.
+- "Mother Plant" option in StrangerVille, for teens and older. The Sim goes to a calm Mother Plant on the lot. The game has no
+  Grim Reaper for this death.
 
 ## 0.6.0 - 2026-12-27
 

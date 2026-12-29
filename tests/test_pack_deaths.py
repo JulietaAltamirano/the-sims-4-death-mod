@@ -33,6 +33,7 @@ PACK_DEATHS = (
     ("denizen_pond", 0xAA53D71E, menu_categories.GET_FAMOUS, 199283, CHILD_AND_OLDER, ("EP06",), NO_CONDITIONS),
     ("crow", 0x5B7D6743, menu_categories.LIFE_AND_DEATH, 375454, TEEN_AND_OLDER, ("EP17",), NO_CONDITIONS),
     ("secret_passageway", 0x77A836B3, menu_categories.ROYALTY_AND_LEGACY, 474922, TEEN_AND_OLDER, ("EP21",), NO_CONDITIONS),
+    ("mother_plant", 0xB8B4A1BE, menu_categories.STRANGERVILLE, 204098, TEEN_AND_OLDER, ("GP07",), NO_CONDITIONS),
 )
 
 # The object each death with one happens on, as the TS4M-100 analysis defines them.
@@ -40,6 +41,7 @@ PACK_TARGETS = {
     "denizen_pond": death_catalog.DeathTarget(frozenset({192062}), 0x913B12E9),
     "crow": death_catalog.DeathTarget(frozenset({382820, 421273}), 0x461B0D96, frozenset({381843})),
     "secret_passageway": death_catalog.DeathTarget(frozenset({474326}), 0xF3071496, frozenset({475157})),
+    "mother_plant": death_catalog.DeathTarget(frozenset({201744}), 0xCF864201, frozenset({204485, 204713, 204718})),
 }
 
 

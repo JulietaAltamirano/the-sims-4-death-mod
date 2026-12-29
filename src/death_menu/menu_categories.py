@@ -24,6 +24,7 @@ LOVESTRUCK = "lovestruck"
 GET_FAMOUS = "get_famous"
 LIFE_AND_DEATH = "life_and_death"
 ROYALTY_AND_LEGACY = "royalty_and_legacy"
+STRANGERVILLE = "strangerville"
 PACK_CATEGORIES: Tuple[str, ...] = (
     SEASONS,
     ECO_LIFESTYLE,
@@ -38,6 +39,7 @@ PACK_CATEGORIES: Tuple[str, ...] = (
     GET_FAMOUS,
     LIFE_AND_DEATH,
     ROYALTY_AND_LEGACY,
+    STRANGERVILLE,
 )
 
 # FNV-1 64 of the lowercase tuning name with the high bit set, as for the other ids of the mod.
@@ -61,4 +63,5 @@ CATEGORY_IDS: Dict[str, int] = {
     GET_FAMOUS: 0xFCAFAABBD056917E,  # ts4m_DeathMenu_Category_GetFamous
     LIFE_AND_DEATH: 0xEC504E769725BD9E,  # ts4m_DeathMenu_Category_LifeAndDeath
     ROYALTY_AND_LEGACY: 0xEDABA4FB2CC4EE8D,  # ts4m_DeathMenu_Category_RoyaltyAndLegacy
+    STRANGERVILLE: 0x82241887E17174DB,  # ts4m_DeathMenu_Category_StrangerVille
 }

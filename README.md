@@ -66,6 +66,7 @@ Its texts are in English only for now, so with the game in another language the 
 | Pack-specific > Seasons | Overheating | Child to elder |
 | Pack-specific > Snowy Escape | Climbing fall | Teen to elder |
 | Pack-specific > Spa Day | Steam | Teen to elder |
+| Pack-specific > StrangerVille | Mother Plant | Teen to elder |
 
 Each submenu of Pack-specific is named after the pack its deaths need, and is not shown without that pack.
 
@@ -80,6 +81,9 @@ option stays enabled and its tooltip says what to place; the Sim still dies, but
 | Denizen pond | A "Luminary's Exotic Water Garden" that is not in use, and that the Sim can reach |
 | Crow | An "Ascendant Crow" (Life & Death) that is not asleep or in use, and that the Sim can reach |
 | Secret passageway | A "Secret Passageway Entrance" (Royalty & Legacy) that is not in use or killing another Sim, and that the Sim can reach |
+| Mother Plant | A "The Mother" plant (StrangerVille) that is alive, calm, not fighting or in use, and that the Sim can reach |
+
+The Mother Plant death never has a Grim Reaper, even with the plant, because the game does not provide one.
 
 The object is chosen when the option is picked. If it stops being usable while the Sim walks to it, the Sim may live, and the option
 can be picked again.
