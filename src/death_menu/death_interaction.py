@@ -15,6 +15,7 @@ from death_menu import age_restrictions
 from death_menu import death_catalog
 from death_menu import death_conditions
 from death_menu import death_manager
+from death_menu import death_meal
 from death_menu import death_targets
 from death_menu import death_variants
 from death_menu import localization
@@ -62,14 +63,14 @@ class DeathMenuInteraction(ImmediateSuperInteraction):
     def get_display_tooltip(
         cls, inst: Any, override: Any = None, context: Any = DEFAULT, entry: Any = None, **interaction_parameters: Any
     ) -> Any:
-        """Return the tooltip of an enabled option: what to place when its death has no usable object, or else None."""
+        """Return the tooltip of an enabled option: what its death lacks to run with its animation, or else None."""
         # The game builds the whole pie menu around this call, so an error here must not reach it.
         try:
             entry = inst.entry if inst is not None else entry
             context = inst.context if context is DEFAULT else context
-            # A required target disables the option instead, and this text would replace the one that says why.
-            if entry.target is not None and not entry.target.is_required and death_targets.find_target(context.sim, entry.target) is None:
-                return localization.localized_string(entry.target.missing_tooltip_key_id)
+            tooltip_key = _missing_tooltip_key(context.sim, entry)
+            if tooltip_key is not None:
+                return localization.localized_string(tooltip_key)
         except Exception:
             log.log(traceback.format_exc())
         return None
@@ -91,17 +92,35 @@ class DeathMenuInteraction(ImmediateSuperInteraction):
     def _run_interaction_gen(self, timeline: Any) -> Generator[Any, Any, Any]:
         """Run the native death of the picked entry."""
         try:
-            # Both are chosen when the option is picked, because the Sim and the lot may have changed since the menu opened.
-            target_object = _usable_object(self.target, self.entry)
-            if target_object is None and self.entry.target is not None and self.entry.target.is_required:
-                log.log("Death {!r} not pushed: there is no usable object.".format(self.entry.death_id))
-            else:
-                interaction_id = death_variants.interaction_id_for(self.target, self.entry, target_object)
-                death_manager.request_death(self.target, interaction_id, target_object)
+            _run_death(self.target, self.entry)
         except Exception:
             log.log(traceback.format_exc())
         result = yield from super()._run_interaction_gen(timeline)
         return result
+
+
+def _run_death(sim: Any, entry: death_catalog.DeathEntry) -> None:
+    """Start the death through the meal the Sim is eating, or else push it on its object, if any."""
+    # Everything is read when the option is picked, because the Sim and the lot may have changed since the menu opened.
+    if entry.meal is not None and death_meal.is_eating(sim, entry.meal):
+        death_meal.make_deadly(sim, entry.meal)
+        return
+    target_object = _usable_object(sim, entry)
+    if target_object is None and entry.target is not None and entry.target.is_required:
+        log.log("Death {!r} not pushed: there is no usable object.".format(entry.death_id))
+        return
+    interaction_id = death_variants.interaction_id_for(sim, entry, target_object)
+    death_manager.request_death(sim, interaction_id, target_object)
+
+
+def _missing_tooltip_key(sim: Any, entry: death_catalog.DeathEntry) -> Optional[int]:
+    """Return the key of the text that says what the death lacks to run with its animation, or None when it lacks nothing."""
+    if entry.meal is not None and not death_meal.is_eating(sim, entry.meal):
+        return entry.meal.missing_tooltip_key_id
+    # A required target disables the option instead, and this text would replace the one that says why.
+    if entry.target is not None and not entry.target.is_required and death_targets.find_target(sim, entry.target) is None:
+        return entry.target.missing_tooltip_key_id
+    return None
 
 
 def _unmet_tooltip_key(sim: Any, entry: death_catalog.DeathEntry) -> Optional[int]:
