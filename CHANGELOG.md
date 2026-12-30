@@ -6,6 +6,8 @@
 
 - "Sun" option in Vampires, for vampires that are teens or older. It is disabled while the Sim swims.
 - "Spellcaster overload" option in Realm of Magic, for spellcasters that are teens or older.
+- "Emotional starvation" option in Enchanted by Nature, for fairies that are teens or older. It is disabled while the Sim
+  swims or has the Mundane Calling moodlet.
 
 ### Changed
 

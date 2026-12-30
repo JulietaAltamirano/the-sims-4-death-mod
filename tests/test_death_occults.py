@@ -44,12 +44,14 @@ EXCLUSIONS = {
     "rodent_fever": (),
     "sun": (),
     "spellcaster_overload": (),
+    "emotional_starvation": (),
 }
 
 # Death id and the only occult that sees it. A death that is not listed requires none.
 REQUIRED_OCCULTS = {
     "sun": VAMPIRE,
     "spellcaster_overload": death_catalog.SPELLCASTER,
+    "emotional_starvation": death_catalog.FAIRY,
 }
 
 
