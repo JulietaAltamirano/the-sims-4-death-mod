@@ -40,7 +40,7 @@ PACK_DEATHS = (
     ("sun", 0x612FF60C, menu_categories.VAMPIRES, 151542, TEEN_AND_OLDER, ("GP04",), OUT_OF_WATER),
     ("spellcaster_overload", 0x8F24C2C6, menu_categories.REALM_OF_MAGIC, 216969, TEEN_AND_OLDER, ("GP08",), NO_CONDITIONS),
     ("emotional_starvation", 0x2478F413, menu_categories.ENCHANTED_BY_NATURE, 444409, TEEN_AND_OLDER, ("EP19",),
-     (death_catalog.OUT_OF_WATER, death_catalog.NO_MUNDANE_CALLING)),
+     (death_catalog.NOT_SWIMMING, death_catalog.NO_MUNDANE_CALLING)),
 )
 
 # The object each death with one happens on, as the TS4M-100 analysis defines them.

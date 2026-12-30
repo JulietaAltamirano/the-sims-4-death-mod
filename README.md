@@ -107,9 +107,10 @@ Some deaths are shown disabled, with a tooltip saying what is missing, until the
 | Death | The Sim needs to |
 | --- | --- |
 | Cowplant | Have a usable hungry cowplant on the lot and the Drained moodlet from a cowplant |
-| Drowning | Be swimming, in a pool or in the ocean. A vampire must be in the ocean |
+| Drowning | Be swimming, in a pool or in the ocean, not on a water scooter, canoe or float. A vampire must be in the ocean |
 | Meteorite | Be outdoors |
-| Emotional starvation, Freezing, Overheating, Rabid rodent fever, Sun | Be out of the water |
+| Emotional starvation, Hunger | Not be swimming or on a water scooter |
+| Freezing, Overheating, Rabid rodent fever, Sun | Be out of the water |
 | Anger, Embarrassment, Emotional starvation, Laughter | Not have the Mundane Calling moodlet |
 | Laughter | Not have the Cringe or Shady trait |
 | Stink capsule, Urban myth | Be a teen or have the Authentic Prankster trait |

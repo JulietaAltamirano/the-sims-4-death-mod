@@ -44,17 +44,24 @@ def test_every_tooltip_has_an_english_text() -> None:
 
 
 @pytest.mark.parametrize(
-    "sim, key",
+    "posture, swimming_key, not_swimming_key",
     [
-        (make_sim(), None),
-        (make_sim(surface="ground", in_pool=False), SWIMMING_KEY),
-        (make_sim(in_pool=False), None),
+        ("swim", None, OUT_OF_WATER_KEY),
+        ("water_scooter", SWIMMING_KEY, OUT_OF_WATER_KEY),
+        ("canoe", SWIMMING_KEY, None),
+        ("float", SWIMMING_KEY, None),
+        ("stand", SWIMMING_KEY, None),
     ],
-    ids=["in_a_pool", "on_land", "in_the_ocean"],
 )
-def test_swimming_needs_the_pool_surface(sim: SimpleNamespace, key: Any) -> None:
-    """When the Sim swims in a pool or in the ocean, the condition holds; on land it does not."""
-    assert death_conditions.unmet_tooltip_key(sim, (death_catalog.SWIMMING,)) == key
+def test_swimming_conditions_follow_the_posture(
+    monkeypatch: pytest.MonkeyPatch, posture: str, swimming_key: Any, not_swimming_key: Any
+) -> None:
+    """When the Sim swims, only SWIMMING holds; on a scooter neither does; on a canoe, a float or land only NOT_SWIMMING does."""
+    load_tunings(monkeypatch, {39398: "swim", 199821: "water_scooter"})
+    sim = SimpleNamespace(posture_state=SimpleNamespace(aspects=[SimpleNamespace(posture_type=posture)]))
+
+    assert death_conditions.unmet_tooltip_key(sim, (death_catalog.SWIMMING,)) == swimming_key
+    assert death_conditions.unmet_tooltip_key(sim, (death_catalog.NOT_SWIMMING,)) == not_swimming_key
 
 
 @pytest.mark.parametrize(
@@ -197,7 +204,7 @@ def test_no_conditions_leave_nothing_unmet() -> None:
 
 def test_first_unmet_condition_gives_the_tooltip() -> None:
     """When two conditions do not hold, the tooltip key of the first one is returned."""
-    sim = make_sim(surface="ground", in_pool=False, is_outside=False)
+    sim = make_sim(is_outside=False)
 
     assert death_conditions.unmet_tooltip_key(sim, (death_catalog.OUTDOORS, death_catalog.SWIMMING)) == OUTDOORS_KEY
 

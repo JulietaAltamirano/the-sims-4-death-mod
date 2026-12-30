@@ -24,6 +24,9 @@ MUNDANE_CALLING_BUFF_ID = 441510
 # trait_Cringe of EP15 and trait_Shady of EP18, which death_Laughter refuses, in the same tuning.
 CRINGE_TRAIT_ID = 341153
 SHADY_TRAIT_ID = 396064
+# posture_Swim and posture_WaterScooter, which some deaths require or prohibit, in the same tuning.
+SWIM_POSTURE_ID = 39398
+WATER_SCOOTER_POSTURE_ID = 199821
 
 
 # Class responsibility: Describe one condition: how to check it on a Sim and which text tells the player that it is missing.
@@ -34,15 +37,25 @@ class Condition:
 
 
 def _is_swimming(sim: Any) -> bool:
-    """Check that the Sim is swimming, in a pool or in the ocean."""
-    # Both use the pool surface, which is what the game's own swim_location test calls being in the water.
-    return sim.routing_surface.type == SurfaceType.SURFACETYPE_POOL
+    """Check that the Sim is swimming, in a pool or in the ocean, and not on a water scooter, a canoe or a float."""
+    return _is_in_posture(sim, SWIM_POSTURE_ID)
+
+
+def _is_not_swimming(sim: Any) -> bool:
+    """Check that the Sim is neither swimming nor on a water scooter, with which the game refuses some deaths."""
+    return not _is_in_posture(sim, SWIM_POSTURE_ID, WATER_SCOOTER_POSTURE_ID)
+
+
+def _is_in_posture(sim: Any, *posture_ids: int) -> bool:
+    """Check what the game's own posture test checks: whether the Sim has any of the postures."""
+    postures = [tuning_lookup.loaded_tuning(sims4.resources.Types.POSTURE, posture_id) for posture_id in posture_ids]
+    return any(aspect.posture_type in postures for aspect in sim.posture_state.aspects)
 
 
 def _is_out_of_water(sim: Any) -> bool:
-    """Check that the Sim is not swimming, in a pool or in the ocean."""
-    # The game measures the water depth instead, which it refuses in a pool too.
-    return not _is_swimming(sim)
+    """Check that the Sim is not on the water: swimming, or on a water scooter, a canoe or a float."""
+    # The game measures the water depth instead, which it refuses in a pool too. All of these use the pool surface.
+    return sim.routing_surface.type != SurfaceType.SURFACETYPE_POOL
 
 
 def _is_teen_or_prankster(sim: Any) -> bool:
@@ -97,6 +110,7 @@ def _is_outdoors(sim: Any) -> bool:
 
 CONDITIONS: Dict[str, Condition] = {
     death_catalog.SWIMMING: Condition(_is_swimming, 0xE0AE878C),  # DeathMenu_Tooltip_Swimming
+    death_catalog.NOT_SWIMMING: Condition(_is_not_swimming, 0xC8C103AB),  # DeathMenu_Tooltip_OutOfWater
     death_catalog.OUTDOORS: Condition(_is_outdoors, 0x90139E20),  # DeathMenu_Tooltip_Outdoors
     death_catalog.OUT_OF_WATER: Condition(_is_out_of_water, 0xC8C103AB),  # DeathMenu_Tooltip_OutOfWater
     death_catalog.TEEN_OR_PRANKSTER: Condition(_is_teen_or_prankster, 0x7A4DFF52),  # DeathMenu_Tooltip_TeenOrPrankster

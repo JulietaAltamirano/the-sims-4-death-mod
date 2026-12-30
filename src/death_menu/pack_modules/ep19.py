@@ -18,7 +18,7 @@ ENTRIES: Tuple[DeathEntry, ...] = (
         # None of the tests of the death asks for the occult; only what causes it is limited to it.
         required_occult=death_catalog.FAIRY,
         required_packs=("EP19",),
-        # death_EmotionalStarvation is refused in the water and with the Mundane Calling moodlet.
-        conditions=(death_catalog.OUT_OF_WATER, death_catalog.NO_MUNDANE_CALLING),
+        # death_EmotionalStarvation is refused while swimming or on a water scooter, and with the Mundane Calling moodlet.
+        conditions=(death_catalog.NOT_SWIMMING, death_catalog.NO_MUNDANE_CALLING),
     ),
 )

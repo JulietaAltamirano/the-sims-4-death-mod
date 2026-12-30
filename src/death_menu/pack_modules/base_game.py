@@ -104,6 +104,8 @@ ENTRIES: Tuple[DeathEntry, ...] = (
         ages=frozenset(("TEEN", "YOUNGADULT", "ADULT", "ELDER")),
         # The death accepts them, but what causes it never happens to them.
         excluded_occults=frozenset((death_catalog.VAMPIRE, death_catalog.FAIRY)),
+        # death_Hunger is refused while swimming or on a water scooter.
+        conditions=(death_catalog.NOT_SWIMMING,),
     ),
     DeathEntry(
         death_id="old_age",

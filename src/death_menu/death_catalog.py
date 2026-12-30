@@ -15,6 +15,7 @@ AGE_NAMES: FrozenSet[str] = frozenset(
 
 # Ids of the extra checks that an entry may name. The checks themselves read the game, so they live in death_conditions.
 SWIMMING = "swimming"
+NOT_SWIMMING = "not_swimming"
 OUTDOORS = "outdoors"
 OUT_OF_WATER = "out_of_water"
 TEEN_OR_PRANKSTER = "teen_or_prankster"
@@ -23,9 +24,18 @@ VAMPIRE_IN_OCEAN = "vampire_in_ocean"
 NO_MUNDANE_CALLING = "no_mundane_calling"
 NO_CRINGE = "no_cringe"
 NO_SHADY = "no_shady"
-KNOWN_CONDITIONS: FrozenSet[str] = frozenset(
-    (SWIMMING, OUTDOORS, OUT_OF_WATER, TEEN_OR_PRANKSTER, DRAINED, VAMPIRE_IN_OCEAN, NO_MUNDANE_CALLING, NO_CRINGE, NO_SHADY)
-)
+KNOWN_CONDITIONS: FrozenSet[str] = frozenset((
+    SWIMMING,
+    NOT_SWIMMING,
+    OUTDOORS,
+    OUT_OF_WATER,
+    TEEN_OR_PRANKSTER,
+    DRAINED,
+    VAMPIRE_IN_OCEAN,
+    NO_MUNDANE_CALLING,
+    NO_CRINGE,
+    NO_SHADY,
+))
 
 # Ids of the situations that a variant may name. Their checks live in death_variants.
 IN_OCEAN = "in_ocean"
