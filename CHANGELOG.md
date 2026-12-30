@@ -2,6 +2,13 @@
 
 ## 0.8.0 - Unreleased
 
+### Added
+
+- "Sun" option in Vampires, for vampires that are teens or older. It is disabled while the Sim swims.
+- "Spellcaster overload" option in Realm of Magic, for spellcasters that are teens or older.
+- "Emotional starvation" option in Enchanted by Nature, for fairies that are teens or older. It is disabled while the Sim
+  swims or has the Mundane Calling moodlet.
+
 ### Changed
 
 - The "Death..." menu is not offered on a Sim that the game does not allow to die, such as a werewolf with Immortal Wolf or a

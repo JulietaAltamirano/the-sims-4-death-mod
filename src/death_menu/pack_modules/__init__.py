@@ -21,10 +21,13 @@ MODULE_NAMES: Tuple[str, ...] = (
     "ep15",
     "ep16",
     "ep17",
+    "ep19",
     "ep21",
     "gp02",
+    "gp04",
     "gp06",
     "gp07",
+    "gp08",
     "sp14",
     "sp16",
 )

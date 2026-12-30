@@ -14,7 +14,7 @@ NO_CONDITIONS = ()
 OUT_OF_WATER = (death_catalog.OUT_OF_WATER,)
 TEEN_OR_PRANKSTER = (death_catalog.TEEN_OR_PRANKSTER,)
 
-# Death id, name key, category, native interaction, ages, packs and conditions, as the TS4M-33 analysis defines them.
+# Death id, name key, category, native interaction, ages, packs and conditions, as the TS4M-33 and TS4M-34 analyses define them.
 PACK_DEATHS = (
     ("pufferfish", 0xE83BB944, menu_categories.CITY_LIVING, 132535, CHILD_AND_OLDER, ("EP03",), NO_CONDITIONS),
     ("lightning", 0x31754570, menu_categories.SEASONS, 186301, TEEN_AND_OLDER, ("EP05",), NO_CONDITIONS),
@@ -37,6 +37,10 @@ PACK_DEATHS = (
     ("secret_passageway", 0x77A836B3, menu_categories.ROYALTY_AND_LEGACY, 474922, TEEN_AND_OLDER, ("EP21",), NO_CONDITIONS),
     ("mother_plant", 0xB8B4A1BE, menu_categories.STRANGERVILLE, 204098, TEEN_AND_OLDER, ("GP07",), NO_CONDITIONS),
     ("murphy_bed", 0xADA4BD6C, menu_categories.TINY_LIVING, 231080, TEEN_AND_OLDER, ("SP16",), NO_CONDITIONS),
+    ("sun", 0x612FF60C, menu_categories.VAMPIRES, 151542, TEEN_AND_OLDER, ("GP04",), OUT_OF_WATER),
+    ("spellcaster_overload", 0x8F24C2C6, menu_categories.REALM_OF_MAGIC, 216969, TEEN_AND_OLDER, ("GP08",), NO_CONDITIONS),
+    ("emotional_starvation", 0x2478F413, menu_categories.ENCHANTED_BY_NATURE, 444409, TEEN_AND_OLDER, ("EP19",),
+     (death_catalog.OUT_OF_WATER, death_catalog.NO_MUNDANE_CALLING)),
 )
 
 # The object each death with one happens on, as the TS4M-100 analysis defines them.

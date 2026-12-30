@@ -58,6 +58,14 @@ Confirmed in-game on 2026-12-26 and 2026-12-27 in build `1.130.87.1020`:
 - Pushed that way, `death_ClimbingRoute` and `death_AnimalObjects_Chicken_DeadOnGround` play on the ground, with no climbing route or
   chicken. `death_AnimalObjects_KillerRabbit_debug` plays its animation with no rabbit visible.
 
+Confirmed in-game on 2026-12-30 in build `1.130.87.1020`:
+
+- `death_Vampire_Sun` on a vampire, `death_WitchOverload` on a spellcaster and `death_EmotionalStarvation` on a fairy, pushed with no
+  target from a pie menu option, without their natural trigger, each run the whole death: the Grim Reaper arrives, the Sim becomes a
+  ghost, and a gravestone or urn is created. The family tree shows the cause, also after saving and reloading.
+- `death_Vampire_Sun` pushed that way also runs at night and indoors.
+- A Sim on a water scooter, a canoe or a float has the routing surface `SURFACETYPE_POOL`, like a swimming Sim.
+
 ## Deaths with a target object
 
 Their `target_type` is `OBJECT`. The animations of all but `death_Elder_DeathInSleep` name that object in `target_name`.

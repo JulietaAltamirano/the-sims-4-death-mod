@@ -53,6 +53,7 @@ Its texts are in English only for now, so with the game in another language the 
 | Pack-specific > Cottage Living | Killer chicken | Teen to elder |
 | Pack-specific > Cottage Living | Killer rabbit | Teen to elder |
 | Pack-specific > Eco Lifestyle | Flies | Teen to elder |
+| Pack-specific > Enchanted by Nature | Emotional starvation | Teen to elder |
 | Pack-specific > For Rent | Mold | Teen to elder |
 | Pack-specific > Get Famous | Denizen pond | Child to elder |
 | Pack-specific > High School Years | Stink capsule | Teen to elder |
@@ -61,6 +62,7 @@ Its texts are in English only for now, so with the game in another language the 
 | Pack-specific > Life & Death | Crow | Teen to elder |
 | Pack-specific > Lovestruck | Broken heart | Young adult to elder |
 | Pack-specific > My First Pet | Rabid rodent fever | Teen to elder |
+| Pack-specific > Realm of Magic | Spellcaster overload | Teen to elder |
 | Pack-specific > Royalty & Legacy | Secret passageway | Teen to elder |
 | Pack-specific > Seasons | Death flower | Elder |
 | Pack-specific > Seasons | Freezing | Child to elder |
@@ -70,6 +72,7 @@ Its texts are in English only for now, so with the game in another language the 
 | Pack-specific > Spa Day | Steam | Teen to elder |
 | Pack-specific > StrangerVille | Mother Plant | Teen to elder |
 | Pack-specific > Tiny Living | Murphy bed | Teen to elder |
+| Pack-specific > Vampires | Sun | Teen to elder |
 
 Each submenu of Pack-specific is named after the pack its deaths need, and is not shown without that pack.
 
@@ -106,8 +109,8 @@ Some deaths are shown disabled, with a tooltip saying what is missing, until the
 | Cowplant | Have a usable hungry cowplant on the lot and the Drained moodlet from a cowplant |
 | Drowning | Be swimming, in a pool or in the ocean. A vampire must be in the ocean |
 | Meteorite | Be outdoors |
-| Freezing, Overheating, Rabid rodent fever | Be out of the water |
-| Anger, Embarrassment, Laughter | Not have the Mundane Calling moodlet |
+| Emotional starvation, Freezing, Overheating, Rabid rodent fever, Sun | Be out of the water |
+| Anger, Embarrassment, Emotional starvation, Laughter | Not have the Mundane Calling moodlet |
 | Stink capsule, Urban myth | Be a teen or have the Authentic Prankster trait |
 
 Some options run a different version of the death depending on the Sim's situation or the object, as the game itself does:
@@ -124,6 +127,7 @@ The menu only offers the deaths the Sim's age allows, as the game's own tuning f
 - Old age and elder exhaustion are offered to elders only, although the tuning allows them from teen on.
 - Death flower is offered to elders only and steam from teen on, although the tuning allows teens and children respectively. At those
   ages the game does not finish the death: the Sim does not become a ghost, and the family tree does not show it.
+- Sun is offered from teen on, although the tuning allows children, whose ghost the game does not give for this death.
 
 Babies, infants and toddlers do not see **Death...** at all, and neither does a sleeping Sim.
 
@@ -137,12 +141,20 @@ The menu also leaves out the deaths that the game does not give to the Sim's occ
 | --- | --- |
 | Vampire | Anger, Broken heart, Death flower, Denizen pond, Elder exhaustion, Embarrassment, Freezing, Hunger, Laughter, Mold, Old age, Overheating, Pufferfish, Steam, Urban myth |
 | Mermaid | Denizen pond, Drowning, Pufferfish |
-| Werewolf | An33131ger |
+| Werewolf | Anger |
 | Fairy | Hunger |
 | PlantSim | Mold |
 | Sim that drank a Potion of Immortality | Old age |
 
-Spellcasters, aliens and other Sims get the same deaths as a human.
+Spellcasters, aliens and other Sims get the same deaths as a human, apart from the ones below.
+
+Some deaths are offered to one occult only, and no other Sim sees them or their submenu:
+
+| Sim | Its own death |
+| --- | --- |
+| Vampire | Sun |
+| Spellcaster | Spellcaster overload |
+| Fairy | Emotional starvation |
 
 ## Version and log
 
