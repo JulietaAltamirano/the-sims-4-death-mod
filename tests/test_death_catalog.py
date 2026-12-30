@@ -34,6 +34,7 @@ def test_optional_fields_default_to_no_restrictions() -> None:
 
     assert entry.required_packs == ()
     assert entry.excluded_occults == frozenset()
+    assert entry.required_occult is None
     assert entry.conditions == ()
     assert entry.blocked_by_pregnancy is True
     assert entry.target is None
@@ -78,7 +79,8 @@ def test_valid_entries_are_kept_in_their_order(messages: List[str]) -> None:
         ({"category": menu_categories.PACK_SPECIFIC}, "is not one that holds deaths"),
         ({"ages": frozenset()}, "it has no ages"),
         ({"ages": frozenset({"ADULT", "GIANT"})}, "unknown ages: GIANT"),
-        ({"excluded_occults": frozenset({"VAMPIRE", "HUMAN"})}, "it excludes HUMAN"),
+        ({"excluded_occults": frozenset({death_catalog.VAMPIRE, "human"})}, "unknown occults: human"),
+        ({"required_occult": "alien"}, "unknown occults: alien"),
         ({"conditions": ("unregistered",)}, "unknown conditions: unregistered"),
         ({"variants": (death_catalog.DeathVariant("unregistered", 1),)}, "unknown situations: unregistered"),
         ({"target": death_catalog.DeathTarget(frozenset(), 0x9)}, "its target has no object ids"),
@@ -86,7 +88,7 @@ def test_valid_entries_are_kept_in_their_order(messages: List[str]) -> None:
     ],
     ids=[
         "same_id", "same_name_key", "unknown_category", "root_category", "pack_specific_category", "no_ages", "unknown_age",
-        "excludes_human", "unknown_condition", "unknown_situation", "target_without_ids",
+        "unknown_excluded_occult", "unknown_required_occult", "unknown_condition", "unknown_situation", "target_without_ids",
         "meal_without_dishes",
     ],
 )
@@ -129,6 +131,14 @@ def test_item_that_is_not_an_entry_is_dropped_and_logged(messages: List[str]) ->
 
     assert death_catalog.build_catalog(["not an entry", entry]) == (entry,)
     assert len(messages) == 1 and "'not an entry'" in messages[0] and "AttributeError" in messages[0]
+
+
+def test_entry_with_known_occults_is_kept(messages: List[str]) -> None:
+    """When an entry excludes and requires known occults, it is kept and nothing is logged."""
+    entry = make_entry(excluded_occults=death_catalog.KNOWN_OCCULTS, required_occult=death_catalog.FAIRY)
+
+    assert death_catalog.build_catalog([entry]) == (entry,)
+    assert messages == []
 
 
 def test_condition_is_accepted_once_registered(monkeypatch: pytest.MonkeyPatch, messages: List[str]) -> None:

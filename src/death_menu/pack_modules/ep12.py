@@ -26,6 +26,8 @@ ENTRIES: Tuple[DeathEntry, ...] = (
         native_interaction_id=284362,  # death_UrbanMyth
         # From the tests of death_UrbanMyth, in the tuning of build 1.130.87.1020.
         ages=frozenset(("TEEN", "YOUNGADULT", "ADULT", "ELDER")),
+        # The death accepts vampires, but the prank that leads to it never gives them its buff.
+        excluded_occults=frozenset((death_catalog.VAMPIRE,)),
         required_packs=("EP12",),
         # Narrower than death_UrbanMyth: the game only starts the prank behind it for teens and Authentic Pranksters.
         conditions=(death_catalog.TEEN_OR_PRANKSTER,),

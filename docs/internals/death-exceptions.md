@@ -42,10 +42,30 @@ with a `death_info`, without the four of the Reaper career, which have no such t
 - `trait_Humanoid_Robots_MainTrait` is accepted by the vending machine (`249705`), the three of the Murphy bed, the two of the killer rabbit
   and the three made for it: `220401`, `229340` and `500600`. These three require the trait, have the death type `NONE` and set the
   Sim's LOD to minimum.
-- A Sim with `buff_FairyJourney_Mortal` (`441510`, EP19) is refused laughter, anger, embarrassment and emotional starvation.
+- A Sim with `buff_FairyJourney_Mortal` (`441510`, EP19) is refused laughter, anger, embarrassment and emotional starvation. The
+  buff is a moodlet the player can see, "Mundane Calling", and lasts up to one day.
+- `death_Laughter` also refuses two traits that are not occult: Cringe (`341153`, EP15) and Shady (`396064`, EP18).
 - No death blacklists the traits of spellcasters, aliens, PlantSims or fairies.
 - `death_Vampire_Sun`, `death_WitchOverload` and `death_EmotionalStarvation` do not require their occult: none of their tests looks at
   it. Only what causes them is limited to it.
+
+## Occult traits
+
+Read on 2026-12-29 from the tuning of build `1.130.87.1020`. Not checked in-game.
+
+- Every full occult has its main trait at any age. From teen on it also has a second one, such as `trait_OccultVampire_Manifested`. A
+  test that looks at the second one only matters for a death that starts at teen or later, so both give the same result there.
+- The beast form is a trait, `trait_OccultWerewolf_WereForm` (`276222`), that the Sim has only while it is in that form.
+
+## Occult Sims and the deaths of other causes
+
+Read on 2026-12-29 from the tuning of build `1.130.87.1020` and the code of build `1.130.60.1030`. Not checked in-game.
+
+- **Vampires can drown in the ocean.** `commodity_Vampire_SunExposure` (`151449`) tries the sun death first, and then `223188`, which
+  continues into `Death_Drowning_Ocean` in the ocean. In a pool it continues into `death_Drown`, which refuses vampires.
+- **Vampires do not die of the urban myth.** That death needs the buff `285103`. The prank `285097` is the only thing that gives it, and
+  both outcomes that do have weight 0 when a vampire would receive it. The exception is a vampire with one of the two EP17 buffs that
+  also allow it (`420855`, `420856`).
 
 ## Causes that occults do not have
 

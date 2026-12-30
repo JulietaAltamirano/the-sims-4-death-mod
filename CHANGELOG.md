@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.8.0 - Unreleased
+
+### Changed
+
+- The "Death..." menu is not offered on a Sim that the game does not allow to die, such as a werewolf with Immortal Wolf or a
+  pregnant Sim, even before the pregnancy shows.
+- The "Death..." menu is not offered on a servo.
+- Vampires, mermaids, werewolves, fairies, PlantSims and Sims that drank a Potion of Immortality are no longer offered the deaths
+  that do not happen to them.
+- "Drowning" is disabled on a vampire unless it swims in the ocean.
+- "Anger", "Embarrassment" and "Laughter" are disabled on a Sim with the Mundane Calling moodlet.
+
 ## 0.7.0 - 2026-12-29
 
 ### Added

@@ -34,8 +34,11 @@ ENTRIES: Tuple[DeathEntry, ...] = (
         native_interaction_id=103463,  # death_Drown
         # From the `sim_info` test in the test_globals of death_Drown, in the tuning of build 1.130.87.1020.
         ages=frozenset(("CHILD", "TEEN", "YOUNGADULT", "ADULT", "ELDER")),
+        # The tests of the death refuse mermaids.
+        excluded_occults=frozenset((death_catalog.MERMAID,)),
         # death_Drown requires the Sim to be swimming in a pool, and Death_Drowning_Ocean in the ocean.
-        conditions=(death_catalog.SWIMMING,),
+        # Vampires can only drown in the ocean.
+        conditions=(death_catalog.SWIMMING, death_catalog.VAMPIRE_IN_OCEAN),
         variants=(DeathVariant(death_catalog.IN_OCEAN, 211504),),
     ),
     DeathEntry(
@@ -69,6 +72,8 @@ ENTRIES: Tuple[DeathEntry, ...] = (
         native_interaction_id=9297,  # death_Laughter
         # From the `sim_info` test in the test_globals of death_Laughter, in the tuning of build 1.130.87.1020.
         ages=frozenset(("YOUNGADULT", "ADULT", "ELDER")),
+        excluded_occults=frozenset((death_catalog.VAMPIRE,)),
+        conditions=(death_catalog.NO_MUNDANE_CALLING,),
     ),
     DeathEntry(
         death_id="anger",
@@ -77,6 +82,8 @@ ENTRIES: Tuple[DeathEntry, ...] = (
         native_interaction_id=9252,  # death_Anger
         # From the `sim_info` test in the test_globals of death_Anger, in the tuning of build 1.130.87.1020.
         ages=frozenset(("YOUNGADULT", "ADULT", "ELDER")),
+        excluded_occults=frozenset((death_catalog.VAMPIRE, death_catalog.WEREWOLF)),
+        conditions=(death_catalog.NO_MUNDANE_CALLING,),
     ),
     DeathEntry(
         death_id="embarrassment",
@@ -85,6 +92,8 @@ ENTRIES: Tuple[DeathEntry, ...] = (
         native_interaction_id=32314,  # death_Embarrassment
         # From the `sim_info` test in the test_globals of death_Embarrassment, in the tuning of build 1.130.87.1020.
         ages=frozenset(("YOUNGADULT", "ADULT", "ELDER")),
+        excluded_occults=frozenset((death_catalog.VAMPIRE,)),
+        conditions=(death_catalog.NO_MUNDANE_CALLING,),
     ),
     DeathEntry(
         death_id="hunger",
@@ -93,6 +102,8 @@ ENTRIES: Tuple[DeathEntry, ...] = (
         native_interaction_id=13299,  # death_Hunger
         # From the `sim_info` test in the test_globals of death_Hunger, in the tuning of build 1.130.87.1020.
         ages=frozenset(("TEEN", "YOUNGADULT", "ADULT", "ELDER")),
+        # The death accepts them, but what causes it never happens to them.
+        excluded_occults=frozenset((death_catalog.VAMPIRE, death_catalog.FAIRY)),
     ),
     DeathEntry(
         death_id="old_age",
@@ -101,6 +112,7 @@ ENTRIES: Tuple[DeathEntry, ...] = (
         native_interaction_id=13300,  # death_OldAge
         # Narrower than the tuning, which allows teens and older: the game only pushes this death on elders.
         ages=frozenset(("ELDER",)),
+        excluded_occults=frozenset((death_catalog.VAMPIRE, death_catalog.POTION_OF_IMMORTALITY)),
     ),
     DeathEntry(
         death_id="elder_exhaustion",
@@ -109,6 +121,7 @@ ENTRIES: Tuple[DeathEntry, ...] = (
         native_interaction_id=9316,  # death_ElderExhaustion
         # Narrower than the tuning, which allows teens and older: the game names this death for elders.
         ages=frozenset(("ELDER",)),
+        excluded_occults=frozenset((death_catalog.VAMPIRE,)),
     ),
     DeathEntry(
         death_id="cowplant",

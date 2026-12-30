@@ -26,13 +26,14 @@ def test_offered_option_also_runs_the_base_tests(death_interaction: ModuleType) 
         (make_sim(), PIE_MENU, False),
         (make_sim(is_dead=True), PIE_MENU, True),
         (make_sim(is_ghost=True), PIE_MENU, True),
+        (make_sim(is_death_disabled=True), PIE_MENU, True),
     ],
-    ids=["another_sim", "dead", "ghost"],
+    ids=["another_sim", "dead", "ghost", "death_disabled"],
 )
 def test_hidden_option_fails_without_tooltip(
     death_interaction: ModuleType, sim: SimpleNamespace, source: str, targets_itself: bool
 ) -> None:
-    """When the target is another Sim, or the Sim is dead or a ghost, it fails without a tooltip."""
+    """When the target is another Sim, or the Sim is dead, a ghost or not allowed to die, it fails without a tooltip."""
     target = sim if targets_itself else make_sim()
 
     result = death_interaction.DeathMenuInteraction._test(target, make_context(sim, source))

@@ -15,22 +15,25 @@ DEATH_ID = 123
 
 def test_living_sim_is_not_rejected() -> None:
     """When the Sim is alive, not a ghost and not dying, no rejection reason is returned."""
-    assert death_manager.rejection_reason(is_dead=False, is_ghost=False, is_dying=False) is None
+    assert death_manager.rejection_reason(is_dead=False, is_ghost=False, is_dying=False, is_death_disabled=False) is None
 
 
 @pytest.mark.parametrize(
-    "is_dead, is_ghost, is_dying",
+    "is_dead, is_ghost, is_dying, is_death_disabled",
     [
-        (True, False, False),
-        (False, True, False),
-        (False, False, True),
-        (True, True, True),
+        (True, False, False, False),
+        (False, True, False, False),
+        (False, False, True, False),
+        (False, False, False, True),
+        (True, True, True, True),
     ],
-    ids=["dead", "ghost", "dying", "every_state"],
+    ids=["dead", "ghost", "dying", "death_disabled", "every_state"],
 )
-def test_sim_that_cannot_die_is_rejected(is_dead: bool, is_ghost: bool, is_dying: bool) -> None:
-    """When the Sim is dead, a ghost, dying, or all of them, a non-empty rejection reason is returned."""
-    assert death_manager.rejection_reason(is_dead=is_dead, is_ghost=is_ghost, is_dying=is_dying)
+def test_sim_that_cannot_die_is_rejected(is_dead: bool, is_ghost: bool, is_dying: bool, is_death_disabled: bool) -> None:
+    """When the Sim is dead, a ghost, dying, not allowed to die, or all of them, a non-empty rejection reason is returned."""
+    assert death_manager.rejection_reason(
+        is_dead=is_dead, is_ghost=is_ghost, is_dying=is_dying, is_death_disabled=is_death_disabled
+    )
 
 
 @pytest.mark.parametrize(
@@ -75,7 +78,7 @@ def native_death(monkeypatch: pytest.MonkeyPatch) -> object:
 def make_sim(is_dead: bool = False, is_ghost: bool = False, push_result: object = True) -> SimpleNamespace:
     """Build a fake Sim with the given life state, whose push returns the given result."""
     return SimpleNamespace(
-        sim_info=SimpleNamespace(is_dead=is_dead, is_ghost=is_ghost),
+        sim_info=SimpleNamespace(is_dead=is_dead, is_ghost=is_ghost, is_death_disabled=lambda: False),
         push_super_affordance=Mock(return_value=push_result),
     )
 

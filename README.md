@@ -104,9 +104,10 @@ Some deaths are shown disabled, with a tooltip saying what is missing, until the
 | Death | The Sim needs to |
 | --- | --- |
 | Cowplant | Have a usable hungry cowplant on the lot and the Drained moodlet from a cowplant |
-| Drowning | Be swimming, in a pool or in the ocean |
+| Drowning | Be swimming, in a pool or in the ocean. A vampire must be in the ocean |
 | Meteorite | Be outdoors |
 | Freezing, Overheating, Rabid rodent fever | Be out of the water |
+| Anger, Embarrassment, Laughter | Not have the Mundane Calling moodlet |
 | Stink capsule, Urban myth | Be a teen or have the Authentic Prankster trait |
 
 Some options run a different version of the death depending on the Sim's situation or the object, as the game itself does:
@@ -126,8 +127,22 @@ The menu only offers the deaths the Sim's age allows, as the game's own tuning f
 
 Babies, infants and toddlers do not see **Death...** at all, and neither does a sleeping Sim.
 
-A Sim whose pregnancy is showing does not see **Death...** either, because the game refuses these deaths from the first trimester
-on. Before the pregnancy shows, the menu works as usual.
+A Sim that the game does not allow to die does not see **Death...** either. This includes a pregnant Sim, even before the pregnancy
+shows, a werewolf with Immortal Wolf, skeletons, imaginary friends and special characters such as the Grim Reaper. The same applies to
+a Sim with a trait from another mod that prevents death. Servos do not see it.
+
+The menu also leaves out the deaths that the game does not give to the Sim's occult, or that nothing in the game would cause to it:
+
+| Sim | Does not get |
+| --- | --- |
+| Vampire | Anger, Broken heart, Death flower, Denizen pond, Elder exhaustion, Embarrassment, Freezing, Hunger, Laughter, Mold, Old age, Overheating, Pufferfish, Steam, Urban myth |
+| Mermaid | Denizen pond, Drowning, Pufferfish |
+| Werewolf | An33131ger |
+| Fairy | Hunger |
+| PlantSim | Mold |
+| Sim that drank a Potion of Immortality | Old age |
+
+Spellcasters, aliens and other Sims get the same deaths as a human.
 
 ## Version and log
 
