@@ -107,7 +107,6 @@ Some deaths are shown disabled, with a tooltip saying what is missing, until the
 | Drowning | Be swimming, in a pool or in the ocean. A vampire must be in the ocean |
 | Meteorite | Be outdoors |
 | Freezing, Overheating, Rabid rodent fever | Be out of the water |
-| Freezing, Overheating | Not be in Beast Form |
 | Anger, Embarrassment, Laughter | Not have the Mundane Calling moodlet |
 | Stink capsule, Urban myth | Be a teen or have the Authentic Prankster trait |
 
@@ -138,7 +137,7 @@ The menu also leaves out the deaths that the game does not give to the Sim's occ
 | --- | --- |
 | Vampire | Anger, Broken heart, Death flower, Denizen pond, Elder exhaustion, Embarrassment, Freezing, Hunger, Laughter, Mold, Old age, Overheating, Pufferfish, Steam, Urban myth |
 | Mermaid | Denizen pond, Drowning, Pufferfish |
-| Werewolf | Anger |
+| Werewolf | An33131ger |
 | Fairy | Hunger |
 | PlantSim | Mold |
 | Sim that drank a Potion of Immortality | Old age |

@@ -19,8 +19,6 @@ from death_menu import tuning_lookup
 PRANKSTER_TRAIT_ID = 292269
 # Buff_Drained and the two EP17 buffs that the buff test of death_Cowplant accepts, in the same tuning.
 DRAINED_BUFF_IDS = (12396, 420855, 420856)
-# trait_OccultWerewolf_WereForm, which a werewolf has only while in beast form, in the same tuning.
-BEAST_FORM_TRAIT_ID = 276222
 # buff_FairyJourney_Mortal, the "Mundane Calling" moodlet, in the same tuning.
 MUNDANE_CALLING_BUFF_ID = 441510
 
@@ -67,13 +65,6 @@ def _is_in_ocean_if_vampire(sim: Any) -> bool:
     return death_catalog.VAMPIRE not in occult_compatibility.occults_of(sim.sim_info) or death_variants.is_in_ocean(sim)
 
 
-def _is_not_in_beast_form(sim: Any) -> bool:
-    """Check that the Sim is not in beast form, which makes it immune to the temperature."""
-    trait = tuning_lookup.loaded_tuning(sims4.resources.Types.TRAIT, BEAST_FORM_TRAIT_ID)
-    # The trait comes with a pack, so without it no Sim has it.
-    return trait is None or not sim.sim_info.has_trait(trait)
-
-
 def _has_no_mundane_calling(sim: Any) -> bool:
     """Check that the Sim does not have the Mundane Calling moodlet, with which the game refuses emotional deaths."""
     buff = tuning_lookup.loaded_tuning(sims4.resources.Types.BUFF, MUNDANE_CALLING_BUFF_ID)
@@ -93,7 +84,6 @@ CONDITIONS: Dict[str, Condition] = {
     death_catalog.TEEN_OR_PRANKSTER: Condition(_is_teen_or_prankster, 0x7A4DFF52),  # DeathMenu_Tooltip_TeenOrPrankster
     death_catalog.DRAINED: Condition(_is_drained, 0x33CC267F),  # DeathMenu_Tooltip_CowplantNotDrained
     death_catalog.VAMPIRE_IN_OCEAN: Condition(_is_in_ocean_if_vampire, 0xC9B59F10),  # DeathMenu_Tooltip_VampireInOcean
-    death_catalog.NOT_IN_BEAST_FORM: Condition(_is_not_in_beast_form, 0x58E431D2),  # DeathMenu_Tooltip_NotInBeastForm
     death_catalog.NO_MUNDANE_CALLING: Condition(_has_no_mundane_calling, 0x659201FC),  # DeathMenu_Tooltip_NoMundaneCalling
 }
 
