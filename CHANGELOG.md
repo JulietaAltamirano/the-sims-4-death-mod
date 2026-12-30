@@ -22,6 +22,8 @@
 - "Hunger" is disabled while the Sim swims or is on a water scooter.
 - "Anger", "Embarrassment" and "Laughter" are disabled on a Sim with the Mundane Calling moodlet.
 - "Laughter" is disabled on a Sim with the Cringe or Shady trait.
+- "Laughter" is disabled on a Sim with the Shocked Giggles moodlet, "Anger" on a Sim with Werebies, and "Freezing" and
+  "Overheating" on a Sim with the Adventure Awaits! moodlet.
 - A death that the game refuses to the Sim at that moment is disabled, with a tooltip, instead of doing nothing when picked.
 
 ## 0.7.0 - 2026-12-29

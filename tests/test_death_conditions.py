@@ -21,6 +21,9 @@ VAMPIRE_IN_OCEAN_KEY = 0xC9B59F10
 MUNDANE_CALLING_KEY = 0x659201FC
 CRINGE_KEY = 0xD234C93C
 SHADY_KEY = 0xA64BE7C9
+SHOCKED_GIGGLES_KEY = 0x3D6C656B
+WEREBIES_KEY = 0x835BE5D6
+ADVENTURE_AWAITS_KEY = 0x0F353F67
 
 
 def make_sim(surface: Any = POOL_SURFACE, in_pool: bool = True, hidden: bool = False, is_outside: Any = True) -> SimpleNamespace:
@@ -193,6 +196,31 @@ def test_laughter_needs_a_sim_without_the_personality_trait(
     """When the Sim has the Cringe or Shady trait, its condition does not hold; otherwise, or without the pack, it does."""
     load_tunings(monkeypatch, {trait_id: "trait"} if is_loaded else {})
     sim = SimpleNamespace(sim_info=SimpleNamespace(has_trait=lambda trait: has_trait and trait == "trait"))
+
+    assert death_conditions.unmet_tooltip_key(sim, (condition_id,)) == (key if is_refused else None)
+
+
+@pytest.mark.parametrize(
+    "condition_id, buff_id, key",
+    [
+        (death_catalog.NO_SHOCKED_GIGGLES, 372275, SHOCKED_GIGGLES_KEY),
+        (death_catalog.NO_WEREBIES, 288320, WEREBIES_KEY),
+        (death_catalog.NO_WEREBIES, 288321, WEREBIES_KEY),
+        (death_catalog.NO_ADVENTURE_AWAITS, 478659, ADVENTURE_AWAITS_KEY),
+    ],
+    ids=["shocked_giggles", "first_werebies", "second_werebies", "adventure_awaits"],
+)
+@pytest.mark.parametrize(
+    "has_buff, is_loaded, is_refused",
+    [(True, True, True), (False, True, False), (True, False, False)],
+    ids=["with_the_moodlet", "without_the_moodlet", "buff_not_loaded"],
+)
+def test_death_needs_a_sim_without_the_preventing_moodlet(
+    monkeypatch: pytest.MonkeyPatch, condition_id: str, buff_id: int, key: int, has_buff: bool, is_loaded: bool, is_refused: bool
+) -> None:
+    """When the Sim has a moodlet that prevents the death, its condition does not hold; otherwise, or without the pack, it does."""
+    load_tunings(monkeypatch, {buff_id: "buff"} if is_loaded else {})
+    sim = SimpleNamespace(has_buff=lambda buff: has_buff and buff == "buff")
 
     assert death_conditions.unmet_tooltip_key(sim, (condition_id,)) == (key if is_refused else None)
 

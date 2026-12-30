@@ -24,6 +24,11 @@ MUNDANE_CALLING_BUFF_ID = 441510
 # trait_Cringe of EP15 and trait_Shady of EP18, which death_Laughter refuses, in the same tuning.
 CRINGE_TRAIT_ID = 341153
 SHADY_TRAIT_ID = 396064
+# The buffs that the tests of some deaths refuse, in the same tuning: Shocked Giggles refuses laughter, the two Werebies buffs anger,
+# and Adventure Awaits! overheating and freezing.
+SHOCKED_GIGGLES_BUFF_ID = 372275
+WEREBIES_BUFF_IDS = (288320, 288321)
+ADVENTURE_AWAITS_BUFF_ID = 478659
 # posture_Swim and posture_WaterScooter, which some deaths require or prohibit, in the same tuning.
 SWIM_POSTURE_ID = 39398
 WATER_SCOOTER_POSTURE_ID = 199821
@@ -68,7 +73,12 @@ def _is_teen_or_prankster(sim: Any) -> bool:
 
 def _is_drained(sim: Any) -> bool:
     """Check that the Sim was drained by a cowplant, as death_Cowplant asks."""
-    buffs = (tuning_lookup.loaded_tuning(sims4.resources.Types.BUFF, buff_id) for buff_id in DRAINED_BUFF_IDS)
+    return _has_any_buff(sim, *DRAINED_BUFF_IDS)
+
+
+def _has_any_buff(sim: Any, *buff_ids: int) -> bool:
+    """Check that the Sim has at least one of the buffs with the ids."""
+    buffs = (tuning_lookup.loaded_tuning(sims4.resources.Types.BUFF, buff_id) for buff_id in buff_ids)
     # The buffs of a pack are not loaded without it.
     return any(buff is not None and sim.has_buff(buff) for buff in buffs)
 
@@ -81,8 +91,22 @@ def _is_in_ocean_if_vampire(sim: Any) -> bool:
 
 def _has_no_mundane_calling(sim: Any) -> bool:
     """Check that the Sim does not have the Mundane Calling moodlet, with which the game refuses emotional deaths."""
-    buff = tuning_lookup.loaded_tuning(sims4.resources.Types.BUFF, MUNDANE_CALLING_BUFF_ID)
-    return buff is None or not sim.has_buff(buff)
+    return not _has_any_buff(sim, MUNDANE_CALLING_BUFF_ID)
+
+
+def _has_no_shocked_giggles(sim: Any) -> bool:
+    """Check that the Sim does not have the Shocked Giggles moodlet, with which the game refuses the death by laughter."""
+    return not _has_any_buff(sim, SHOCKED_GIGGLES_BUFF_ID)
+
+
+def _has_no_werebies(sim: Any) -> bool:
+    """Check that the Sim does not have Werebies, with which the game refuses the death by anger."""
+    return not _has_any_buff(sim, *WEREBIES_BUFF_IDS)
+
+
+def _has_no_adventure_awaits(sim: Any) -> bool:
+    """Check that the Sim does not have Adventure Awaits!, with which the game refuses the deaths by temperature."""
+    return not _has_any_buff(sim, ADVENTURE_AWAITS_BUFF_ID)
 
 
 def _has_no_cringe_trait(sim: Any) -> bool:
@@ -119,6 +143,9 @@ CONDITIONS: Dict[str, Condition] = {
     death_catalog.NO_MUNDANE_CALLING: Condition(_has_no_mundane_calling, 0x659201FC),  # DeathMenu_Tooltip_NoMundaneCalling
     death_catalog.NO_CRINGE: Condition(_has_no_cringe_trait, 0xD234C93C),  # DeathMenu_Tooltip_NoCringe
     death_catalog.NO_SHADY: Condition(_has_no_shady_trait, 0xA64BE7C9),  # DeathMenu_Tooltip_NoShady
+    death_catalog.NO_SHOCKED_GIGGLES: Condition(_has_no_shocked_giggles, 0x3D6C656B),  # DeathMenu_Tooltip_NoShockedGiggles
+    death_catalog.NO_WEREBIES: Condition(_has_no_werebies, 0x835BE5D6),  # DeathMenu_Tooltip_NoWerebies
+    death_catalog.NO_ADVENTURE_AWAITS: Condition(_has_no_adventure_awaits, 0x0F353F67),  # DeathMenu_Tooltip_NoAdventureAwaits
 }
 
 

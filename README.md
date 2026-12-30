@@ -113,6 +113,9 @@ Some deaths are shown disabled, with a tooltip saying what is missing, until the
 | Freezing, Overheating, Rabid rodent fever, Sun | Be out of the water |
 | Anger, Embarrassment, Emotional starvation, Laughter | Not have the Mundane Calling moodlet |
 | Laughter | Not have the Cringe or Shady trait |
+| Laughter | Not have the Shocked Giggles moodlet |
+| Anger | Not have Werebies |
+| Freezing, Overheating | Not have the Adventure Awaits! moodlet |
 | Stink capsule, Urban myth | Be a teen or have the Authentic Prankster trait |
 
 The mod also asks the game whether it would accept each death. A death it refuses for a reason that is not in this table is shown
