@@ -38,10 +38,13 @@ class FakeImmediateSuperInteraction:
         return "base run result"
 
 
-def make_sim(is_dead: bool = False, is_ghost: bool = False, age_name: str = "ADULT") -> SimpleNamespace:
+def make_sim(
+    is_dead: bool = False, is_ghost: bool = False, age_name: str = "ADULT", is_death_disabled: bool = False
+) -> SimpleNamespace:
     """Build a fake Sim with the given life state and the name of its age."""
     age = SimpleNamespace(name=age_name)
-    return SimpleNamespace(sim_info=SimpleNamespace(is_dead=is_dead, is_ghost=is_ghost, age=age))
+    sim_info = SimpleNamespace(is_dead=is_dead, is_ghost=is_ghost, age=age, is_death_disabled=lambda: is_death_disabled)
+    return SimpleNamespace(sim_info=sim_info)
 
 
 def make_context(sim: SimpleNamespace, source: str = PIE_MENU) -> SimpleNamespace:

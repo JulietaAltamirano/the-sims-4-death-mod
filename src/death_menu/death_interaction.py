@@ -165,6 +165,7 @@ def _is_offered(target: Any, context: Any) -> bool:
             is_dead=sim_info.is_dead,
             is_ghost=sim_info.is_ghost,
             is_dying=death_manager.is_dying(context.sim),
+            is_death_disabled=sim_info.is_death_disabled(),
         )
     except Exception:
         # The game would catch this too, but only reports it to a logger the player cannot read.

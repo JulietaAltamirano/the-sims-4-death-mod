@@ -126,8 +126,9 @@ The menu only offers the deaths the Sim's age allows, as the game's own tuning f
 
 Babies, infants and toddlers do not see **Death...** at all, and neither does a sleeping Sim.
 
-A Sim whose pregnancy is showing does not see **Death...** either, because the game refuses these deaths from the first trimester
-on. Before the pregnancy shows, the menu works as usual.
+A Sim that the game does not allow to die does not see **Death...** either. This includes a pregnant Sim, even before the pregnancy
+shows, a werewolf with Immortal Wolf, skeletons, imaginary friends and special characters such as the Grim Reaper. The same applies to
+a Sim with a trait from another mod that prevents death.
 
 ## Version and log
 

@@ -12,7 +12,7 @@ from interactions.utils.death import get_death_interaction
 from death_menu import log
 
 
-def rejection_reason(*, is_dead: bool, is_ghost: bool, is_dying: bool) -> Optional[str]:
+def rejection_reason(*, is_dead: bool, is_ghost: bool, is_dying: bool, is_death_disabled: bool) -> Optional[str]:
     """Return None when the Sim can die, otherwise a short reason for the log."""
     if is_dead:
         return "The Sim is already dead."
@@ -22,6 +22,9 @@ def rejection_reason(*, is_dead: bool, is_ghost: bool, is_dying: bool) -> Option
     # Checked so that a second request cannot start while the first death is still running.
     if is_dying:
         return "The Sim is already dying."
+    # A trait such as Immortal Wolf makes the game refuse every death, so the option would do nothing.
+    if is_death_disabled:
+        return "The Sim is not allowed to die."
     return None
 
 
@@ -35,7 +38,12 @@ def request_death(sim: Any, native_interaction_id: int, target_object: Any = Non
     # The game would catch an error too, but only reports it to a logger the player cannot read.
     try:
         sim_info = sim.sim_info
-        reason = rejection_reason(is_dead=sim_info.is_dead, is_ghost=sim_info.is_ghost, is_dying=is_dying(sim))
+        reason = rejection_reason(
+            is_dead=sim_info.is_dead,
+            is_ghost=sim_info.is_ghost,
+            is_dying=is_dying(sim),
+            is_death_disabled=sim_info.is_death_disabled(),
+        )
         if reason is not None:
             log.log("Death {} rejected for {!r}: {}".format(native_interaction_id, sim_info, reason))
             return False
