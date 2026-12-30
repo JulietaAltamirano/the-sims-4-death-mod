@@ -70,6 +70,7 @@ Its texts are in English only for now, so with the game in another language the 
 | Pack-specific > Spa Day | Steam | Teen to elder |
 | Pack-specific > StrangerVille | Mother Plant | Teen to elder |
 | Pack-specific > Tiny Living | Murphy bed | Teen to elder |
+| Pack-specific > Vampires | Sun | Teen to elder |
 
 Each submenu of Pack-specific is named after the pack its deaths need, and is not shown without that pack.
 
@@ -106,7 +107,7 @@ Some deaths are shown disabled, with a tooltip saying what is missing, until the
 | Cowplant | Have a usable hungry cowplant on the lot and the Drained moodlet from a cowplant |
 | Drowning | Be swimming, in a pool or in the ocean. A vampire must be in the ocean |
 | Meteorite | Be outdoors |
-| Freezing, Overheating, Rabid rodent fever | Be out of the water |
+| Freezing, Overheating, Rabid rodent fever, Sun | Be out of the water |
 | Anger, Embarrassment, Laughter | Not have the Mundane Calling moodlet |
 | Stink capsule, Urban myth | Be a teen or have the Authentic Prankster trait |
 
@@ -124,6 +125,7 @@ The menu only offers the deaths the Sim's age allows, as the game's own tuning f
 - Old age and elder exhaustion are offered to elders only, although the tuning allows them from teen on.
 - Death flower is offered to elders only and steam from teen on, although the tuning allows teens and children respectively. At those
   ages the game does not finish the death: the Sim does not become a ghost, and the family tree does not show it.
+- Sun is offered from teen on, although the tuning allows children, whose ghost the game does not give for this death.
 
 Babies, infants and toddlers do not see **Death...** at all, and neither does a sleeping Sim.
 
@@ -143,6 +145,12 @@ The menu also leaves out the deaths that the game does not give to the Sim's occ
 | Sim that drank a Potion of Immortality | Old age |
 
 Spellcasters, aliens and other Sims get the same deaths as a human.
+
+Some deaths are offered to one occult only, and no other Sim sees them or their submenu:
+
+| Sim | Its own death |
+| --- | --- |
+| Vampire | Sun |
 
 ## Version and log
 

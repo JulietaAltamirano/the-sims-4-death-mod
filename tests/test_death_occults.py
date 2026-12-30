@@ -42,6 +42,12 @@ EXCLUSIONS = {
     "steam": (VAMPIRE,),
     "poison": (),
     "rodent_fever": (),
+    "sun": (),
+}
+
+# Death id and the only occult that sees it. A death that is not listed requires none.
+REQUIRED_OCCULTS = {
+    "sun": VAMPIRE,
 }
 
 
@@ -52,8 +58,8 @@ def test_every_death_is_in_the_table() -> None:
 
 @pytest.mark.parametrize("death_id", list(EXCLUSIONS))
 def test_death_excludes_the_occults_of_the_table(death_id: str) -> None:
-    """When the entry of a death is read, it excludes exactly the occults of the table and requires none."""
+    """When the entry of a death is read, it excludes and requires exactly the occults of the tables."""
     entry = {entry.death_id: entry for entry in pack_modules.load_entries()}[death_id]
 
     assert entry.excluded_occults == frozenset(EXCLUSIONS[death_id])
-    assert entry.required_occult is None
+    assert entry.required_occult == REQUIRED_OCCULTS.get(death_id)

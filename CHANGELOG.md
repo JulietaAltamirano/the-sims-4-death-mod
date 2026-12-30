@@ -2,6 +2,10 @@
 
 ## 0.8.0 - Unreleased
 
+### Added
+
+- "Sun" option in Vampires, for vampires that are teens or older. It is disabled while the Sim swims.
+
 ### Changed
 
 - The "Death..." menu is not offered on a Sim that the game does not allow to die, such as a werewolf with Immortal Wolf or a
