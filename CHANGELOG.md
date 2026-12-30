@@ -1,5 +1,7 @@
 # Changelog
 
+## 0.8.0 - Unreleased
+
 ## 0.7.0 - 2026-12-29
 
 ### Added
