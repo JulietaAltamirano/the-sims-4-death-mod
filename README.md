@@ -130,6 +130,19 @@ A Sim that the game does not allow to die does not see **Death...** either. This
 shows, a werewolf with Immortal Wolf, skeletons, imaginary friends and special characters such as the Grim Reaper. The same applies to
 a Sim with a trait from another mod that prevents death. Servos do not see it.
 
+The menu also leaves out the deaths that the game does not give to the Sim's occult, or that nothing in the game would cause to it:
+
+| Sim | Does not get |
+| --- | --- |
+| Vampire | Anger, Broken heart, Death flower, Denizen pond, Elder exhaustion, Embarrassment, Freezing, Hunger, Laughter, Mold, Old age, Overheating, Pufferfish, Steam, Urban myth |
+| Mermaid | Denizen pond, Drowning, Pufferfish |
+| Werewolf | Anger |
+| Fairy | Hunger |
+| PlantSim | Mold |
+| Sim that drank a Potion of Immortality | Old age |
+
+Spellcasters, aliens and other Sims get the same deaths as a human.
+
 ## Version and log
 
 Open the in-game console and run `deathmenu.version` to display the installed mod version.

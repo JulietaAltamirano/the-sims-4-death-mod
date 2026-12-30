@@ -15,6 +15,7 @@ ENTRIES: Tuple[DeathEntry, ...] = (
         native_interaction_id=377381,  # death_BrokenHeart
         # From the tests of death_BrokenHeart, in the tuning of build 1.130.87.1020.
         ages=frozenset(("YOUNGADULT", "ADULT", "ELDER")),
+        excluded_occults=frozenset((death_catalog.VAMPIRE,)),
         required_packs=("EP16",),
         # death_BrokenHeart is refused after eating shared food alone and sad, and the game then uses death_BrokenHeart_FoodSharing.
         variants=(DeathVariant(death_catalog.HAS_FOOD_SHARING_BUFF, 377382),),

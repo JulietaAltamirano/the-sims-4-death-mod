@@ -26,6 +26,7 @@ ENTRIES: Tuple[DeathEntry, ...] = (
         # Narrower than the tuning, which allows teens and older: the ghost trait of this death is only for elders, and without it the
         # Sim does not become a ghost and the family tree does not show the death.
         ages=frozenset(("ELDER",)),
+        excluded_occults=frozenset((death_catalog.VAMPIRE,)),
         required_packs=("EP05",),
     ),
     DeathEntry(
@@ -35,6 +36,8 @@ ENTRIES: Tuple[DeathEntry, ...] = (
         native_interaction_id=183022,  # death_Overheat
         # From the tests of death_Overheat, in the tuning of build 1.130.87.1020.
         ages=frozenset(("CHILD", "TEEN", "YOUNGADULT", "ADULT", "ELDER")),
+        # The death accepts them, but what causes it never happens to them.
+        excluded_occults=frozenset((death_catalog.VAMPIRE,)),
         required_packs=("EP05",),
         # death_Overheat requires the Sim not to be in swimmable water. It also requires it to be awake,
         # which needs no condition: the menu is not offered on a sleeping Sim.
@@ -47,6 +50,8 @@ ENTRIES: Tuple[DeathEntry, ...] = (
         native_interaction_id=182162,  # death_Frozen
         # From the tests of death_Frozen, in the tuning of build 1.130.87.1020.
         ages=frozenset(("CHILD", "TEEN", "YOUNGADULT", "ADULT", "ELDER")),
+        # The death accepts them, but what causes it never happens to them.
+        excluded_occults=frozenset((death_catalog.VAMPIRE,)),
         # The base game ships this interaction too, so only the pack filter keeps it to EP05.
         required_packs=("EP05",),
         # death_Frozen requires the Sim not to be in swimmable water. It also requires it to be awake,

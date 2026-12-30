@@ -7,6 +7,8 @@
 - The "Death..." menu is not offered on a Sim that the game does not allow to die, such as a werewolf with Immortal Wolf or a
   pregnant Sim, even before the pregnancy shows.
 - The "Death..." menu is not offered on a servo.
+- Vampires, mermaids, werewolves, fairies, PlantSims and Sims that drank a Potion of Immortality are no longer offered the deaths
+  that do not happen to them.
 
 ## 0.7.0 - 2026-12-29
 
