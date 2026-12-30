@@ -27,6 +27,7 @@ ROYALTY_AND_LEGACY = "royalty_and_legacy"
 STRANGERVILLE = "strangerville"
 TINY_LIVING = "tiny_living"
 VAMPIRES = "vampires"
+REALM_OF_MAGIC = "realm_of_magic"
 PACK_CATEGORIES: Tuple[str, ...] = (
     CITY_LIVING,
     SEASONS,
@@ -45,6 +46,7 @@ PACK_CATEGORIES: Tuple[str, ...] = (
     STRANGERVILLE,
     TINY_LIVING,
     VAMPIRES,
+    REALM_OF_MAGIC,
 )
 
 # FNV-1 64 of the lowercase tuning name with the high bit set, as for the other ids of the mod.
@@ -71,4 +73,5 @@ CATEGORY_IDS: Dict[str, int] = {
     STRANGERVILLE: 0x82241887E17174DB,  # ts4m_DeathMenu_Category_StrangerVille
     TINY_LIVING: 0xA633BAED1B4A460E,  # ts4m_DeathMenu_Category_TinyLiving
     VAMPIRES: 0x96BA8A53B84D09EE,  # ts4m_DeathMenu_Category_Vampires
+    REALM_OF_MAGIC: 0xBFF755A07AB8A470,  # ts4m_DeathMenu_Category_RealmOfMagic
 }

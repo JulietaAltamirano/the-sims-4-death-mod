@@ -61,6 +61,7 @@ Its texts are in English only for now, so with the game in another language the 
 | Pack-specific > Life & Death | Crow | Teen to elder |
 | Pack-specific > Lovestruck | Broken heart | Young adult to elder |
 | Pack-specific > My First Pet | Rabid rodent fever | Teen to elder |
+| Pack-specific > Realm of Magic | Spellcaster overload | Teen to elder |
 | Pack-specific > Royalty & Legacy | Secret passageway | Teen to elder |
 | Pack-specific > Seasons | Death flower | Elder |
 | Pack-specific > Seasons | Freezing | Child to elder |
@@ -144,13 +145,14 @@ The menu also leaves out the deaths that the game does not give to the Sim's occ
 | PlantSim | Mold |
 | Sim that drank a Potion of Immortality | Old age |
 
-Spellcasters, aliens and other Sims get the same deaths as a human.
+Spellcasters, aliens and other Sims get the same deaths as a human, apart from the ones below.
 
 Some deaths are offered to one occult only, and no other Sim sees them or their submenu:
 
 | Sim | Its own death |
 | --- | --- |
 | Vampire | Sun |
+| Spellcaster | Spellcaster overload |
 
 ## Version and log
 

@@ -5,6 +5,7 @@
 ### Added
 
 - "Sun" option in Vampires, for vampires that are teens or older. It is disabled while the Sim swims.
+- "Spellcaster overload" option in Realm of Magic, for spellcasters that are teens or older.
 
 ### Changed
 
