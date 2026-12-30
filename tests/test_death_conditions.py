@@ -18,6 +18,8 @@ OUT_OF_WATER_KEY = 0xC8C103AB
 TEEN_OR_PRANKSTER_KEY = 0x7A4DFF52
 DRAINED_KEY = 0x33CC267F
 VAMPIRE_IN_OCEAN_KEY = 0xC9B59F10
+BEAST_FORM_KEY = 0x58E431D2
+MUNDANE_CALLING_KEY = 0x659201FC
 
 
 def make_sim(surface: Any = POOL_SURFACE, in_pool: bool = True, hidden: bool = False, is_outside: Any = True) -> SimpleNamespace:
@@ -150,6 +152,36 @@ def test_vampire_in_ocean_holds_back_only_vampires_out_of_the_ocean(
     sim.sim_info = None
 
     assert death_conditions.unmet_tooltip_key(sim, (death_catalog.VAMPIRE_IN_OCEAN,)) == key
+
+
+@pytest.mark.parametrize(
+    "traits, loaded, key",
+    [(("beast",), {276222: "beast"}, BEAST_FORM_KEY), ((), {276222: "beast"}, None), ((), {}, None)],
+    ids=["in_beast_form", "not_in_beast_form", "trait_not_loaded"],
+)
+def test_not_in_beast_form_needs_a_sim_without_the_trait(
+    monkeypatch: pytest.MonkeyPatch, traits: Tuple[str, ...], loaded: Dict[int, str], key: Any
+) -> None:
+    """When the Sim is in beast form, the condition does not hold; otherwise, or without the pack, it does."""
+    load_tunings(monkeypatch, loaded)
+    sim_info = SimpleNamespace(has_trait=lambda trait: trait in traits)
+
+    assert death_conditions.unmet_tooltip_key(SimpleNamespace(sim_info=sim_info), (death_catalog.NOT_IN_BEAST_FORM,)) == key
+
+
+@pytest.mark.parametrize(
+    "buffs, loaded, key",
+    [(("mortal",), {441510: "mortal"}, MUNDANE_CALLING_KEY), ((), {441510: "mortal"}, None), ((), {}, None)],
+    ids=["with_the_moodlet", "without_the_moodlet", "buff_not_loaded"],
+)
+def test_no_mundane_calling_needs_a_sim_without_the_moodlet(
+    monkeypatch: pytest.MonkeyPatch, buffs: Tuple[str, ...], loaded: Dict[int, str], key: Any
+) -> None:
+    """When the Sim has Mundane Calling, the condition does not hold; otherwise, or without the pack, it does."""
+    load_tunings(monkeypatch, loaded)
+    sim = SimpleNamespace(has_buff=lambda buff: buff in buffs)
+
+    assert death_conditions.unmet_tooltip_key(sim, (death_catalog.NO_MUNDANE_CALLING,)) == key
 
 
 def test_no_conditions_leave_nothing_unmet() -> None:

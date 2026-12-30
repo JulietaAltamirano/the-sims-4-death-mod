@@ -107,6 +107,8 @@ Some deaths are shown disabled, with a tooltip saying what is missing, until the
 | Drowning | Be swimming, in a pool or in the ocean. A vampire must be in the ocean |
 | Meteorite | Be outdoors |
 | Freezing, Overheating, Rabid rodent fever | Be out of the water |
+| Freezing, Overheating | Not be in Beast Form |
+| Anger, Embarrassment, Laughter | Not have the Mundane Calling moodlet |
 | Stink capsule, Urban myth | Be a teen or have the Authentic Prankster trait |
 
 Some options run a different version of the death depending on the Sim's situation or the object, as the game itself does:

@@ -10,6 +10,8 @@
 - Vampires, mermaids, werewolves, fairies, PlantSims and Sims that drank a Potion of Immortality are no longer offered the deaths
   that do not happen to them.
 - "Drowning" is disabled on a vampire unless it swims in the ocean.
+- "Freezing" and "Overheating" are disabled on a werewolf in beast form, and "Anger", "Embarrassment" and "Laughter" on a Sim with
+  the Mundane Calling moodlet.
 
 ## 0.7.0 - 2026-12-29
 
