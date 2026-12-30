@@ -27,6 +27,20 @@ IN_JUNGLE = "in_jungle"
 HAS_FOOD_SHARING_BUFF = "has_food_sharing_buff"
 KNOWN_SITUATIONS: FrozenSet[str] = frozenset((IN_OCEAN, IN_JUNGLE, HAS_FOOD_SHARING_BUFF))
 
+# Names of the occults that an entry may exclude or require. Their traits are read by occult_compatibility. Servos, PlantSims and the
+# Potion of Immortality are not occults, but the game refuses deaths to them the same way.
+VAMPIRE = "vampire"
+MERMAID = "mermaid"
+SPELLCASTER = "spellcaster"
+WEREWOLF = "werewolf"
+FAIRY = "fairy"
+SERVO = "servo"
+PLANT_SIM = "plant_sim"
+POTION_OF_IMMORTALITY = "potion_of_immortality"
+KNOWN_OCCULTS: FrozenSet[str] = frozenset(
+    (VAMPIRE, MERMAID, SPELLCASTER, WEREWOLF, FAIRY, SERVO, PLANT_SIM, POTION_OF_IMMORTALITY)
+)
+
 # Set when the load-complete callback runs, so that the menu reads one catalog instead of rebuilding it for every Sim.
 _active_catalog: Tuple["DeathEntry", ...] = ()
 
@@ -82,6 +96,8 @@ class DeathEntry:
     required_packs: Tuple[str, ...] = ()
     # An exclusion list, so that an occult added by a patch is not blocked by mistake.
     excluded_occults: FrozenSet[str] = frozenset()
+    # Only Sims of this occult see the death; None for a death that does not depend on one.
+    required_occult: Optional[str] = None
     conditions: Tuple[str, ...] = ()
     # Whether the death's tuning has testSet_PregnantDisallow, which refuses it from the first trimester on.
     blocked_by_pregnancy: bool = True
@@ -128,9 +144,9 @@ def _invalid_reason(entry: DeathEntry, used_ids: Set[str], used_name_keys: Set[i
         return "it has no ages"
     if not entry.ages <= AGE_NAMES:
         return "unknown ages: {}".format(", ".join(sorted(entry.ages - AGE_NAMES)))
-    # HUMAN means no occult, so excluding it would exclude every Sim that has none.
-    if "HUMAN" in entry.excluded_occults:
-        return "it excludes HUMAN"
+    named_occults = entry.excluded_occults if entry.required_occult is None else entry.excluded_occults | {entry.required_occult}
+    if not named_occults <= KNOWN_OCCULTS:
+        return "unknown occults: {}".format(", ".join(sorted(named_occults - KNOWN_OCCULTS)))
     unknown_conditions = [condition for condition in entry.conditions if condition not in KNOWN_CONDITIONS]
     if unknown_conditions:
         return "unknown conditions: {}".format(", ".join(unknown_conditions))
