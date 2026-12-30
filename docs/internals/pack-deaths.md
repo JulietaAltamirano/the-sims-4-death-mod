@@ -37,7 +37,8 @@ Their `target_type` is `ACTOR`, and none of their tests looks at an object. "Def
 | `death_RodentDisease` | `181916` | SP14 | `RodentDisease` | Default | Not in swimmable water |
 
 - "Awake" is a blacklist of `MoodBuff_Hidden_Asleep` (`27147`). "Not in swimmable water" is a negated `wading_interval_test` with
-  `swim_here`. `478659` is `buff_Getaway_Hidden_ActivityCategory_Outdoor` (EP20).
+  `swim_here`. `478659` is `buff_Getaway_Hidden_ActivityCategory_Outdoor` (EP20). Despite its name it has `visible` set to `True`: the
+  player sees it as the moodlet "Adventure Awaits!".
 - `death_Vampire_Sun` prohibits `posture_Swim`, `posture_floating`, `posture_WaterScooter` and `posture_IslandCanoe`.
 - `381333` is `buff_Death_BrokenHeart_DepressedFoodSharing`, and `441510` is `buff_FairyJourney_Mortal`.
 - When a death is defined by the base game too, the row describes the base game's copy, which is the one loaded: its source pack in-game
