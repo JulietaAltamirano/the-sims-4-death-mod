@@ -137,7 +137,7 @@ The menu also leaves out the deaths that the game does not give to the Sim's occ
 | --- | --- |
 | Vampire | Anger, Broken heart, Death flower, Denizen pond, Elder exhaustion, Embarrassment, Freezing, Hunger, Laughter, Mold, Old age, Overheating, Pufferfish, Steam, Urban myth |
 | Mermaid | Denizen pond, Drowning, Pufferfish |
-| Werewolf | An33131ger |
+| Werewolf | Anger |
 | Fairy | Hunger |
 | PlantSim | Mold |
 | Sim that drank a Potion of Immortality | Old age |
