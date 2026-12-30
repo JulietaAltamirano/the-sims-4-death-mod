@@ -113,6 +113,9 @@ Some deaths are shown disabled, with a tooltip saying what is missing, until the
 | Anger, Embarrassment, Emotional starvation, Laughter | Not have the Mundane Calling moodlet |
 | Stink capsule, Urban myth | Be a teen or have the Authentic Prankster trait |
 
+The mod also asks the game whether it would accept each death. A death it refuses for a reason that is not in this table is shown
+disabled, with the tooltip "The game does not allow this death right now.", and `DeathMenu.log` says why.
+
 Some options run a different version of the death depending on the Sim's situation or the object, as the game itself does:
 
 | Death | Situation | What changes |

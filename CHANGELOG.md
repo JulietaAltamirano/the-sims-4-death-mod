@@ -18,6 +18,7 @@
   that do not happen to them.
 - "Drowning" is disabled on a vampire unless it swims in the ocean.
 - "Anger", "Embarrassment" and "Laughter" are disabled on a Sim with the Mundane Calling moodlet.
+- A death that the game refuses to the Sim at that moment is disabled, with a tooltip, instead of doing nothing when picked.
 
 ## 0.7.0 - 2026-12-29
 
