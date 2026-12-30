@@ -19,6 +19,8 @@ TEEN_OR_PRANKSTER_KEY = 0x7A4DFF52
 DRAINED_KEY = 0x33CC267F
 VAMPIRE_IN_OCEAN_KEY = 0xC9B59F10
 MUNDANE_CALLING_KEY = 0x659201FC
+CRINGE_KEY = 0xD234C93C
+SHADY_KEY = 0xA64BE7C9
 
 
 def make_sim(surface: Any = POOL_SURFACE, in_pool: bool = True, hidden: bool = False, is_outside: Any = True) -> SimpleNamespace:
@@ -166,6 +168,26 @@ def test_no_mundane_calling_needs_a_sim_without_the_moodlet(
     sim = SimpleNamespace(has_buff=lambda buff: buff in buffs)
 
     assert death_conditions.unmet_tooltip_key(sim, (death_catalog.NO_MUNDANE_CALLING,)) == key
+
+
+@pytest.mark.parametrize(
+    "condition_id, trait_id, key",
+    [(death_catalog.NO_CRINGE, 341153, CRINGE_KEY), (death_catalog.NO_SHADY, 396064, SHADY_KEY)],
+    ids=["cringe", "shady"],
+)
+@pytest.mark.parametrize(
+    "has_trait, is_loaded, is_refused",
+    [(True, True, True), (False, True, False), (True, False, False)],
+    ids=["with_the_trait", "without_the_trait", "trait_not_loaded"],
+)
+def test_laughter_needs_a_sim_without_the_personality_trait(
+    monkeypatch: pytest.MonkeyPatch, condition_id: str, trait_id: int, key: int, has_trait: bool, is_loaded: bool, is_refused: bool
+) -> None:
+    """When the Sim has the Cringe or Shady trait, its condition does not hold; otherwise, or without the pack, it does."""
+    load_tunings(monkeypatch, {trait_id: "trait"} if is_loaded else {})
+    sim = SimpleNamespace(sim_info=SimpleNamespace(has_trait=lambda trait: has_trait and trait == "trait"))
+
+    assert death_conditions.unmet_tooltip_key(sim, (condition_id,)) == (key if is_refused else None)
 
 
 def test_no_conditions_leave_nothing_unmet() -> None:

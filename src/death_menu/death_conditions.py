@@ -21,6 +21,9 @@ PRANKSTER_TRAIT_ID = 292269
 DRAINED_BUFF_IDS = (12396, 420855, 420856)
 # buff_FairyJourney_Mortal, the "Mundane Calling" moodlet, in the same tuning.
 MUNDANE_CALLING_BUFF_ID = 441510
+# trait_Cringe of EP15 and trait_Shady of EP18, which death_Laughter refuses, in the same tuning.
+CRINGE_TRAIT_ID = 341153
+SHADY_TRAIT_ID = 396064
 
 
 # Class responsibility: Describe one condition: how to check it on a Sim and which text tells the player that it is missing.
@@ -47,9 +50,7 @@ def _is_teen_or_prankster(sim: Any) -> bool:
     # Their death interactions do not test this, only what causes them does.
     if sim.sim_info.age.name == "TEEN":
         return True
-    trait = tuning_lookup.loaded_tuning(sims4.resources.Types.TRAIT, PRANKSTER_TRAIT_ID)
-    # The trait comes with a pack, so without it no Sim has it.
-    return trait is not None and bool(sim.sim_info.has_trait(trait))
+    return _has_trait(sim, PRANKSTER_TRAIT_ID)
 
 
 def _is_drained(sim: Any) -> bool:
@@ -71,6 +72,23 @@ def _has_no_mundane_calling(sim: Any) -> bool:
     return buff is None or not sim.has_buff(buff)
 
 
+def _has_no_cringe_trait(sim: Any) -> bool:
+    """Check that the Sim does not have the Cringe trait, with which the game refuses the death by laughter."""
+    return not _has_trait(sim, CRINGE_TRAIT_ID)
+
+
+def _has_no_shady_trait(sim: Any) -> bool:
+    """Check that the Sim does not have the Shady trait, with which the game refuses the death by laughter."""
+    return not _has_trait(sim, SHADY_TRAIT_ID)
+
+
+def _has_trait(sim: Any, trait_id: int) -> bool:
+    """Check that the Sim has the trait with the id."""
+    trait = tuning_lookup.loaded_tuning(sims4.resources.Types.TRAIT, trait_id)
+    # The trait comes with a pack, so without it no Sim has it.
+    return trait is not None and bool(sim.sim_info.has_trait(trait))
+
+
 def _is_outdoors(sim: Any) -> bool:
     """Check what the game's own is_outside location test checks."""
     # is_outside is None when the game cannot read the location, which counts as indoors.
@@ -85,6 +103,8 @@ CONDITIONS: Dict[str, Condition] = {
     death_catalog.DRAINED: Condition(_is_drained, 0x33CC267F),  # DeathMenu_Tooltip_CowplantNotDrained
     death_catalog.VAMPIRE_IN_OCEAN: Condition(_is_in_ocean_if_vampire, 0xC9B59F10),  # DeathMenu_Tooltip_VampireInOcean
     death_catalog.NO_MUNDANE_CALLING: Condition(_has_no_mundane_calling, 0x659201FC),  # DeathMenu_Tooltip_NoMundaneCalling
+    death_catalog.NO_CRINGE: Condition(_has_no_cringe_trait, 0xD234C93C),  # DeathMenu_Tooltip_NoCringe
+    death_catalog.NO_SHADY: Condition(_has_no_shady_trait, 0xA64BE7C9),  # DeathMenu_Tooltip_NoShady
 }
 
 
