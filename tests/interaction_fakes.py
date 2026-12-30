@@ -43,7 +43,9 @@ def make_sim(
 ) -> SimpleNamespace:
     """Build a fake Sim with the given life state and the name of its age."""
     age = SimpleNamespace(name=age_name)
-    sim_info = SimpleNamespace(is_dead=is_dead, is_ghost=is_ghost, age=age, is_death_disabled=lambda: is_death_disabled)
+    sim_info = SimpleNamespace(
+        is_dead=is_dead, is_ghost=is_ghost, age=age, is_death_disabled=lambda: is_death_disabled, has_trait=lambda _: False
+    )
     return SimpleNamespace(sim_info=sim_info)
 
 

@@ -40,6 +40,14 @@ def test_no_menu_item_is_offered_to_a_sim_that_pregnancy_blocks(
     assert list(death_interaction.DeathMenuInteraction.potential_interactions(make_sim(), "context")) == []
 
 
+def test_no_menu_item_is_offered_to_a_servo(death_interaction: ModuleType, monkeypatch: pytest.MonkeyPatch) -> None:
+    """When the Sim is a servo, no menu item is offered, so "Death..." is not shown."""
+    monkeypatch.setattr(death_catalog, "_active_catalog", (make_entry(),))
+    monkeypatch.setattr(death_interaction.occult_compatibility, "occults_of", lambda _: frozenset({death_catalog.SERVO}))
+
+    assert list(death_interaction.DeathMenuInteraction.potential_interactions(make_sim(), "context")) == []
+
+
 def test_no_menu_item_is_offered_to_a_toddler(death_interaction: ModuleType, monkeypatch: pytest.MonkeyPatch) -> None:
     """When no entry allows the toddler age, a toddler is offered no menu item, so "Death..." is not shown."""
     monkeypatch.setattr(death_catalog, "_active_catalog", (make_entry(ages=("CHILD", "ADULT")),))

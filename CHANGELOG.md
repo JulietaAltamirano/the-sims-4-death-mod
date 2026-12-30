@@ -6,6 +6,7 @@
 
 - The "Death..." menu is not offered on a Sim that the game does not allow to die, such as a werewolf with Immortal Wolf or a
   pregnant Sim, even before the pregnancy shows.
+- The "Death..." menu is not offered on a servo.
 
 ## 0.7.0 - 2026-12-29
 

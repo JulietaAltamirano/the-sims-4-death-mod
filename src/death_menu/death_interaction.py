@@ -22,6 +22,7 @@ from death_menu import localization
 from death_menu import log
 from death_menu import menu_categories
 from death_menu import menu_rules
+from death_menu import occult_compatibility
 from death_menu import pregnancy_restrictions
 
 
@@ -34,14 +35,15 @@ class DeathMenuInteraction(ImmediateSuperInteraction):
 
     @classmethod
     def potential_interactions(cls, target: Any, context: Any, **kwargs: Any) -> Generator[Any, None, None]:
-        """Offer one menu item per catalog entry the target's age and pregnancy allow; the visibility test runs on each."""
+        """Offer one menu item per catalog entry the target's age, pregnancy and occult allow; the visibility test runs on each."""
         age_name = _age_name(target)
         if age_name is None:
             return
-        # An entry that age or pregnancy rule out is left out, not failed in _test, so "Death..." disappears when none is left.
+        # An entry that age, pregnancy or occult rule out is left out, not failed in _test, so "Death..." disappears when none is left.
         entries = age_restrictions.entries_for_age(death_catalog.active_entries(), age_name)
         pregnancy_blocks = pregnancy_restrictions.pregnancy_blocks_death(target.sim_info)
-        for entry in pregnancy_restrictions.entries_for_pregnancy(entries, pregnancy_blocks):
+        entries = pregnancy_restrictions.entries_for_pregnancy(entries, pregnancy_blocks)
+        for entry in occult_compatibility.entries_for_occults(entries, occult_compatibility.occults_of(target.sim_info)):
             yield AffordanceObjectPair(cls, target, cls, None, entry=entry, **kwargs)
 
     @flexmethod

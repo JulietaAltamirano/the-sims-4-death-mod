@@ -128,7 +128,7 @@ Babies, infants and toddlers do not see **Death...** at all, and neither does a 
 
 A Sim that the game does not allow to die does not see **Death...** either. This includes a pregnant Sim, even before the pregnancy
 shows, a werewolf with Immortal Wolf, skeletons, imaginary friends and special characters such as the Grim Reaper. The same applies to
-a Sim with a trait from another mod that prevents death.
+a Sim with a trait from another mod that prevents death. Servos do not see it.
 
 ## Version and log
 
