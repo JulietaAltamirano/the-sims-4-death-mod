@@ -8,7 +8,9 @@ import sims4.resources
 from routing import SurfaceType
 
 from death_menu import death_catalog
+from death_menu import death_variants
 from death_menu import log
+from death_menu import occult_compatibility
 from death_menu import tuning_lookup
 
 
@@ -55,6 +57,12 @@ def _is_drained(sim: Any) -> bool:
     return any(buff is not None and sim.has_buff(buff) for buff in buffs)
 
 
+def _is_in_ocean_if_vampire(sim: Any) -> bool:
+    """Check that the Sim is not a vampire, or swims in the ocean."""
+    # death_Drown refuses vampires, while Death_Drowning_Ocean does not.
+    return death_catalog.VAMPIRE not in occult_compatibility.occults_of(sim.sim_info) or death_variants.is_in_ocean(sim)
+
+
 def _is_outdoors(sim: Any) -> bool:
     """Check what the game's own is_outside location test checks."""
     # is_outside is None when the game cannot read the location, which counts as indoors.
@@ -67,6 +75,7 @@ CONDITIONS: Dict[str, Condition] = {
     death_catalog.OUT_OF_WATER: Condition(_is_out_of_water, 0xC8C103AB),  # DeathMenu_Tooltip_OutOfWater
     death_catalog.TEEN_OR_PRANKSTER: Condition(_is_teen_or_prankster, 0x7A4DFF52),  # DeathMenu_Tooltip_TeenOrPrankster
     death_catalog.DRAINED: Condition(_is_drained, 0x33CC267F),  # DeathMenu_Tooltip_CowplantNotDrained
+    death_catalog.VAMPIRE_IN_OCEAN: Condition(_is_in_ocean_if_vampire, 0xC9B59F10),  # DeathMenu_Tooltip_VampireInOcean
 }
 
 

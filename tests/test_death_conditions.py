@@ -17,6 +17,7 @@ OUTDOORS_KEY = 0x90139E20
 OUT_OF_WATER_KEY = 0xC8C103AB
 TEEN_OR_PRANKSTER_KEY = 0x7A4DFF52
 DRAINED_KEY = 0x33CC267F
+VAMPIRE_IN_OCEAN_KEY = 0xC9B59F10
 
 
 def make_sim(surface: Any = POOL_SURFACE, in_pool: bool = True, hidden: bool = False, is_outside: Any = True) -> SimpleNamespace:
@@ -128,6 +129,27 @@ def test_drained_needs_one_of_the_buffs_of_the_cowplant(
     sim = SimpleNamespace(has_buff=lambda buff: buff in buffs)
 
     assert death_conditions.unmet_tooltip_key(sim, (death_catalog.DRAINED,)) == key
+
+
+@pytest.mark.parametrize(
+    "sim, is_vampire, key",
+    [
+        (make_sim(surface="ground", in_pool=False), True, VAMPIRE_IN_OCEAN_KEY),
+        (make_sim(), True, VAMPIRE_IN_OCEAN_KEY),
+        (make_sim(in_pool=False), True, None),
+        (make_sim(), False, None),
+    ],
+    ids=["vampire_on_land", "vampire_in_a_pool", "vampire_in_the_ocean", "other_sim_in_a_pool"],
+)
+def test_vampire_in_ocean_holds_back_only_vampires_out_of_the_ocean(
+    monkeypatch: pytest.MonkeyPatch, sim: SimpleNamespace, is_vampire: bool, key: Any
+) -> None:
+    """When a vampire is out of the ocean, the condition does not hold; in the ocean, or for another Sim, it does."""
+    occults = frozenset({death_catalog.VAMPIRE}) if is_vampire else frozenset()
+    monkeypatch.setattr(death_conditions.occult_compatibility, "occults_of", lambda _: occults)
+    sim.sim_info = None
+
+    assert death_conditions.unmet_tooltip_key(sim, (death_catalog.VAMPIRE_IN_OCEAN,)) == key
 
 
 def test_no_conditions_leave_nothing_unmet() -> None:

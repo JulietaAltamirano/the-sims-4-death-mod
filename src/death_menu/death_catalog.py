@@ -19,7 +19,10 @@ OUTDOORS = "outdoors"
 OUT_OF_WATER = "out_of_water"
 TEEN_OR_PRANKSTER = "teen_or_prankster"
 DRAINED = "drained"
-KNOWN_CONDITIONS: FrozenSet[str] = frozenset((SWIMMING, OUTDOORS, OUT_OF_WATER, TEEN_OR_PRANKSTER, DRAINED))
+VAMPIRE_IN_OCEAN = "vampire_in_ocean"
+KNOWN_CONDITIONS: FrozenSet[str] = frozenset(
+    (SWIMMING, OUTDOORS, OUT_OF_WATER, TEEN_OR_PRANKSTER, DRAINED, VAMPIRE_IN_OCEAN)
+)
 
 # Ids of the situations that a variant may name. Their checks live in death_variants.
 IN_OCEAN = "in_ocean"

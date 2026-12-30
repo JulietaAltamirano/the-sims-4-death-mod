@@ -19,7 +19,7 @@ JUNGLE_REGION_ID = 173593
 FOOD_SHARING_BUFF_ID = 381333
 
 
-def _is_in_ocean(sim: Any) -> bool:
+def is_in_ocean(sim: Any) -> bool:
     """Check what the game's own swim_in_ocean test checks."""
     # A pool uses the same surface type, so the pool flag tells them apart.
     return sim.routing_surface.type == SurfaceType.SURFACETYPE_POOL and not sim.in_pool
@@ -39,7 +39,7 @@ def _has_food_sharing_buff(sim: Any) -> bool:
 
 
 SITUATION_CHECKS: Dict[str, Callable[[Any], bool]] = {
-    death_catalog.IN_OCEAN: _is_in_ocean,
+    death_catalog.IN_OCEAN: is_in_ocean,
     death_catalog.IN_JUNGLE: _is_in_jungle,
     death_catalog.HAS_FOOD_SHARING_BUFF: _has_food_sharing_buff,
 }

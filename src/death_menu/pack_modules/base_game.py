@@ -34,10 +34,11 @@ ENTRIES: Tuple[DeathEntry, ...] = (
         native_interaction_id=103463,  # death_Drown
         # From the `sim_info` test in the test_globals of death_Drown, in the tuning of build 1.130.87.1020.
         ages=frozenset(("CHILD", "TEEN", "YOUNGADULT", "ADULT", "ELDER")),
-        # The tests of the death refuse mermaids. Vampires have their own condition.
+        # The tests of the death refuse mermaids.
         excluded_occults=frozenset((death_catalog.MERMAID,)),
         # death_Drown requires the Sim to be swimming in a pool, and Death_Drowning_Ocean in the ocean.
-        conditions=(death_catalog.SWIMMING,),
+        # Vampires can only drown in the ocean.
+        conditions=(death_catalog.SWIMMING, death_catalog.VAMPIRE_IN_OCEAN),
         variants=(DeathVariant(death_catalog.IN_OCEAN, 211504),),
     ),
     DeathEntry(

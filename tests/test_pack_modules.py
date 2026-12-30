@@ -90,7 +90,7 @@ def test_drowning_entry_needs_a_swimming_sim() -> None:
     assert drowning.category == menu_categories.ACCIDENTS
     assert drowning.native_interaction_id == 103463
     assert drowning.ages == {"CHILD", "TEEN", "YOUNGADULT", "ADULT", "ELDER"}
-    assert drowning.conditions == (death_catalog.SWIMMING,)
+    assert drowning.conditions == (death_catalog.SWIMMING, death_catalog.VAMPIRE_IN_OCEAN)
     assert drowning.variants == (death_catalog.DeathVariant(death_catalog.IN_OCEAN, 211504),)
 
 
