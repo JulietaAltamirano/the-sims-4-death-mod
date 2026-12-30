@@ -138,6 +138,8 @@ A Sim that the game does not allow to die does not see **Death...** either. This
 shows, a werewolf with Immortal Wolf, skeletons, imaginary friends and special characters such as the Grim Reaper. The same applies to
 a Sim with a trait from another mod that prevents death. Servos do not see it.
 
+During an eviction (For Rent), neither the tenant nor the property owner sees it, because the game refuses every death until it ends.
+
 The menu also leaves out the deaths that the game does not give to the Sim's occult, or that nothing in the game would cause to it:
 
 | Sim | Does not get |

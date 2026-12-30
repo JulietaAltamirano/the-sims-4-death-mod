@@ -12,7 +12,13 @@ from death_menu import log
 from death_menu import tuning_lookup
 
 
-def rejection_reason(*, is_dead: bool, is_ghost: bool, is_dying: bool, is_death_disabled: bool) -> Optional[str]:
+# buff_Death_WontDoDeathInteractions, which the roles of an eviction give and every death refuses, in the tuning of build 1.130.87.1020.
+NO_DEATHS_BUFF_ID = 360603
+
+
+def rejection_reason(
+    *, is_dead: bool, is_ghost: bool, is_dying: bool, is_death_disabled: bool, has_no_deaths_buff: bool
+) -> Optional[str]:
     """Return None when the Sim can die, otherwise a short reason for the log."""
     if is_dead:
         return "The Sim is already dead."
@@ -25,12 +31,21 @@ def rejection_reason(*, is_dead: bool, is_ghost: bool, is_dying: bool, is_death_
     # A trait such as Immortal Wolf makes the game refuse every death, so the option would do nothing.
     if is_death_disabled:
         return "The Sim is not allowed to die."
+    if has_no_deaths_buff:
+        return "The Sim has a buff that refuses every death."
     return None
 
 
 def is_dying(sim: Any) -> bool:
     """Return whether the Sim has a death interaction queued or running."""
     return get_death_interaction(sim) is not None
+
+
+def has_no_deaths_buff(sim: Any) -> bool:
+    """Return whether the Sim has the buff with which the game refuses every death."""
+    buff = tuning_lookup.loaded_tuning(sims4.resources.Types.BUFF, NO_DEATHS_BUFF_ID)
+    # A buff that is not loaded is one that no Sim can have.
+    return buff is not None and bool(sim.has_buff(buff))
 
 
 def game_refusal_reason(sim: Any, native_interaction_id: int, target_object: Any = None) -> Optional[str]:
@@ -60,6 +75,7 @@ def request_death(sim: Any, native_interaction_id: int, target_object: Any = Non
             is_ghost=sim_info.is_ghost,
             is_dying=is_dying(sim),
             is_death_disabled=sim_info.is_death_disabled(),
+            has_no_deaths_buff=has_no_deaths_buff(sim),
         )
         if reason is not None:
             log.log("Death {} rejected for {!r}: {}".format(native_interaction_id, sim_info, reason))
