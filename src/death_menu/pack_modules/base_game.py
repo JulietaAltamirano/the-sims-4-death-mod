@@ -88,7 +88,7 @@ ENTRIES: Tuple[DeathEntry, ...] = (
         # From the `sim_info` test in the test_globals of death_Anger, in the tuning of build 1.130.87.1020.
         ages=frozenset(("YOUNGADULT", "ADULT", "ELDER")),
         excluded_occults=frozenset((death_catalog.VAMPIRE, death_catalog.WEREWOLF)),
-        conditions=(death_catalog.NO_MUNDANE_CALLING, death_catalog.NO_WEREBIES),
+        conditions=(death_catalog.NO_MUNDANE_CALLING, death_catalog.NO_WEREBIES, death_catalog.NO_ANGER_BOMB),
     ),
     DeathEntry(
         death_id="embarrassment",

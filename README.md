@@ -115,6 +115,7 @@ Some deaths are shown disabled, with a tooltip saying what is missing, until the
 | Laughter | Not have the Cringe or Shady trait |
 | Laughter | Not have the Shocked Giggles moodlet |
 | Anger | Not have Werebies |
+| Anger | Not have an Anger Bomb, nor have had one in about the last three Sim hours |
 | Freezing, Overheating | Not have the Adventure Awaits! moodlet |
 | Stink capsule, Urban myth | Be a teen or have the Authentic Prankster trait |
 

@@ -26,6 +26,7 @@ NO_CRINGE = "no_cringe"
 NO_SHADY = "no_shady"
 NO_SHOCKED_GIGGLES = "no_shocked_giggles"
 NO_WEREBIES = "no_werebies"
+NO_ANGER_BOMB = "no_anger_bomb"
 NO_ADVENTURE_AWAITS = "no_adventure_awaits"
 KNOWN_CONDITIONS: FrozenSet[str] = frozenset((
     SWIMMING,
@@ -40,6 +41,7 @@ KNOWN_CONDITIONS: FrozenSet[str] = frozenset((
     NO_SHADY,
     NO_SHOCKED_GIGGLES,
     NO_WEREBIES,
+    NO_ANGER_BOMB,
     NO_ADVENTURE_AWAITS,
 ))
 

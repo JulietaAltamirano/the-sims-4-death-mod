@@ -29,6 +29,8 @@ SHADY_TRAIT_ID = 396064
 SHOCKED_GIGGLES_BUFF_ID = 372275
 WEREBIES_BUFF_IDS = (288320, 288321)
 ADVENTURE_AWAITS_BUFF_ID = 478659
+# commodity_Fame_Quirk_EmotionBomb_Anger of EP06, which death_Anger asks to be 0, in the same tuning.
+ANGER_BOMB_STATISTIC_ID = 200818
 # posture_Swim and posture_WaterScooter, which some deaths require or prohibit, in the same tuning.
 SWIM_POSTURE_ID = 39398
 WATER_SCOOTER_POSTURE_ID = 199821
@@ -104,6 +106,17 @@ def _has_no_werebies(sim: Any) -> bool:
     return not _has_any_buff(sim, *WEREBIES_BUFF_IDS)
 
 
+def _has_no_anger_bomb(sim: Any) -> bool:
+    """Check what the game asks of the Anger Bomb statistic to run the death by anger: that it is 0 or missing."""
+    # It outlasts the Anger Bomb moodlet, so the statistic is read instead of the buff.
+    statistic = tuning_lookup.loaded_tuning(sims4.resources.Types.STATISTIC, ANGER_BOMB_STATISTIC_ID)
+    if statistic is None:
+        return True
+    tracker = sim.sim_info.get_tracker(statistic)
+    instance = None if tracker is None else tracker.get_statistic(statistic)
+    return instance is None or instance.get_user_value() == 0
+
+
 def _has_no_adventure_awaits(sim: Any) -> bool:
     """Check that the Sim does not have Adventure Awaits!, with which the game refuses the deaths by temperature."""
     return not _has_any_buff(sim, ADVENTURE_AWAITS_BUFF_ID)
@@ -145,6 +158,7 @@ CONDITIONS: Dict[str, Condition] = {
     death_catalog.NO_SHADY: Condition(_has_no_shady_trait, 0xA64BE7C9),  # DeathMenu_Tooltip_NoShady
     death_catalog.NO_SHOCKED_GIGGLES: Condition(_has_no_shocked_giggles, 0x3D6C656B),  # DeathMenu_Tooltip_NoShockedGiggles
     death_catalog.NO_WEREBIES: Condition(_has_no_werebies, 0x835BE5D6),  # DeathMenu_Tooltip_NoWerebies
+    death_catalog.NO_ANGER_BOMB: Condition(_has_no_anger_bomb, 0x3DC44C13),  # DeathMenu_Tooltip_NoAngerBomb
     death_catalog.NO_ADVENTURE_AWAITS: Condition(_has_no_adventure_awaits, 0x0F353F67),  # DeathMenu_Tooltip_NoAdventureAwaits
 }
 

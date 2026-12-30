@@ -24,6 +24,7 @@ SHADY_KEY = 0xA64BE7C9
 SHOCKED_GIGGLES_KEY = 0x3D6C656B
 WEREBIES_KEY = 0x835BE5D6
 ADVENTURE_AWAITS_KEY = 0x0F353F67
+ANGER_BOMB_KEY = 0x3DC44C13
 
 
 def make_sim(surface: Any = POOL_SURFACE, in_pool: bool = True, hidden: bool = False, is_outside: Any = True) -> SimpleNamespace:
@@ -223,6 +224,23 @@ def test_death_needs_a_sim_without_the_preventing_moodlet(
     sim = SimpleNamespace(has_buff=lambda buff: has_buff and buff == "buff")
 
     assert death_conditions.unmet_tooltip_key(sim, (condition_id,)) == (key if is_refused else None)
+
+
+@pytest.mark.parametrize(
+    "value, is_loaded, key",
+    [(180, True, ANGER_BOMB_KEY), (1, True, ANGER_BOMB_KEY), (0, True, None), (None, True, None), (180, False, None)],
+    ids=["just_given", "about_to_end", "at_zero", "without_the_statistic", "statistic_not_loaded"],
+)
+def test_anger_needs_a_sim_without_an_anger_bomb(
+    monkeypatch: pytest.MonkeyPatch, value: Any, is_loaded: bool, key: Any
+) -> None:
+    """When the Anger Bomb statistic is over 0, the condition does not hold; at 0, without it or without the pack, it does."""
+    load_tunings(monkeypatch, {200818: "anger_bomb"} if is_loaded else {})
+    instance = None if value is None else SimpleNamespace(get_user_value=lambda: value)
+    tracker = SimpleNamespace(get_statistic=lambda statistic: instance)
+    sim = SimpleNamespace(sim_info=SimpleNamespace(get_tracker=lambda statistic: tracker))
+
+    assert death_conditions.unmet_tooltip_key(sim, (death_catalog.NO_ANGER_BOMB,)) == key
 
 
 def test_no_conditions_leave_nothing_unmet() -> None:
