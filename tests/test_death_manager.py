@@ -163,3 +163,54 @@ def test_error_while_pushing_is_logged_and_not_raised(native_death: object, mess
     assert death_manager.request_death(sim, DEATH_ID) is False
 
     assert "RuntimeError: push failed" in messages[0]
+
+
+def make_refusal(reason: str) -> Mock:
+    """Build a fake failed test result of the game with the given reason."""
+    result = Mock(name="TestResult")
+    result.__bool__ = Mock(return_value=False)
+    result.reason = reason
+    return result
+
+
+def test_death_the_game_accepts_has_no_refusal_reason(native_death: object, messages: List[str]) -> None:
+    """When the game's test passes, there is no reason, the test gets the push's arguments and nothing is pushed."""
+    sim = make_sim()
+    sim.test_super_affordance = Mock(return_value=True)
+    target_object = Mock(name="object")
+
+    assert death_manager.game_refusal_reason(sim, DEATH_ID, target_object) is None
+
+    context_class = death_manager.InteractionContext
+    context_class.assert_called_once_with(sim, context_class.SOURCE_PIE_MENU, death_manager.Priority.Critical)
+    sim.test_super_affordance.assert_called_once_with(native_death, target_object, context_class.return_value)
+    sim.push_super_affordance.assert_not_called()
+    assert messages == []
+
+
+def test_death_the_game_refuses_returns_its_reason(native_death: object, messages: List[str]) -> None:
+    """When the game's test fails, its reason is returned."""
+    sim = make_sim()
+    sim.test_super_affordance = Mock(return_value=make_refusal("Death is disabled."))
+
+    assert death_manager.game_refusal_reason(sim, DEATH_ID) == "Death is disabled."
+
+
+def test_death_that_is_not_loaded_is_refused(native_death: object, messages: List[str]) -> None:
+    """When the game has no interaction with the given id, a reason is returned and no test is run."""
+    sim = make_sim()
+    sim.test_super_affordance = Mock()
+
+    assert death_manager.game_refusal_reason(sim, DEATH_ID + 1) == "The interaction is not loaded."
+
+    sim.test_super_affordance.assert_not_called()
+
+
+def test_error_while_asking_the_game_is_logged_and_does_not_refuse(native_death: object, messages: List[str]) -> None:
+    """When the game's test raises an error, the traceback is logged and no reason is returned."""
+    sim = make_sim()
+    sim.test_super_affordance = Mock(side_effect=RuntimeError("test failed"))
+
+    assert death_manager.game_refusal_reason(sim, DEATH_ID) is None
+
+    assert "RuntimeError: test failed" in messages[0]
