@@ -2,7 +2,7 @@ import ast
 import json
 import xml.etree.ElementTree as ElementTree
 from pathlib import Path
-from typing import Dict
+from typing import Dict, List
 
 import pytest
 
@@ -73,7 +73,7 @@ def write_sources(source_dir: Path, category_tunables: str) -> None:
 
 
 def test_sources_give_every_resource_the_game_needs() -> None:
-    """When the mod's sources are built, they give the interaction, every category with its SimData, and the English table."""
+    """When the mod's sources are built, they give the interaction, every category with its SimData, and the English and Spanish tables."""
     resources = menu_package.build_menu_resources(SOURCES)
 
     keys = {(resource.type_id, resource.instance_id) for resource in resources if resource.type_id != STRING_TABLE_TYPE}
@@ -81,7 +81,7 @@ def test_sources_give_every_resource_the_game_needs() -> None:
     assert keys == {(0xE882D22F, interaction_registry.INTERACTION_ID)} | {
         (resource_type, category_id) for category_id in category_ids for resource_type in (CATEGORY_TYPE, SIMDATA_TYPE)
     }
-    assert [resource.instance_id >> 56 for resource in resources if resource.type_id == STRING_TABLE_TYPE] == [0]
+    assert [resource.instance_id >> 56 for resource in resources if resource.type_id == STRING_TABLE_TYPE] == [0x00, 0x13]
 
 
 def test_interaction_tuning_uses_the_script_class_as_a_cheat() -> None:
@@ -147,19 +147,43 @@ def test_pack_categories_are_inside_pack_specific_with_equal_priority() -> None:
         assert "_display_priority" not in read_values(read_tuning(file_name)), file_name
 
 
-def test_category_names_leave_the_ellipsis_to_the_game() -> None:
-    """When the English names of the categories are read, none has an ellipsis, because the game's menu already adds one."""
-    texts = {int(key, 0): text for key, text in json.loads((SOURCES / "strings" / "en-us.json").read_text(encoding="utf-8")).items()}
+@pytest.mark.parametrize(
+    "language, expected",
+    [
+        ("en-us", [
+            "Death", "Accidents", "Emotional", "Natural", "Pack-specific",
+            "City Living", "Seasons", "Eco Lifestyle", "Snowy Escape", "Cottage Living", "For Rent", "Spa Day", "Jungle Adventure",
+            "My First Pet", "High School Years", "Lovestruck",
+            "Get Famous", "Life & Death", "Royalty & Legacy", "StrangerVille", "Tiny Living",
+            "Vampires", "Realm of Magic", "Enchanted by Nature",
+        ]),
+        ("es-es", [
+            "Muerte", "Accidentes", "Emocionales", "Naturales", "De packs",
+            "Urbanitas", "Las Cuatro Estaciones", "Vida Ecológica", "Escapada en la Nieve", "Vida en el Pueblo", "Se Alquila",
+            "Día de Spa", "Aventura en la Selva", "Mi Primera Mascota", "Años High School", "¡Viva el Amor!",
+            "¡Rumbo a la Fama!", "Vida y Más Allá", "Dinastías y Linajes", "StrangerVille", "Minicasas",
+            "Vampiros", "El Reino de la Magia", "Naturaleza Encantada",
+        ]),
+    ],
+    ids=["english", "spanish"],
+)
+def test_category_names_leave_the_ellipsis_to_the_game(language: str, expected: List[str]) -> None:
+    """When the names of the categories are read in a language, none has an ellipsis, because the game's menu already adds one."""
+    strings_path = SOURCES / "strings" / (language + ".json")
+    texts = {int(key, 0): text for key, text in json.loads(strings_path.read_text(encoding="utf-8")).items()}
     category_files = ["death-menu-category.xml"] + [file_name for file_name, _ in SUBMENU_CATEGORIES.values()]
     names = [texts[int(read_values(read_tuning(file_name))["_display_name"], 0)] for file_name in category_files]
 
-    assert names == [
-        "Death", "Accidents", "Emotional", "Natural", "Pack-specific",
-        "City Living", "Seasons", "Eco Lifestyle", "Snowy Escape", "Cottage Living", "For Rent", "Spa Day", "Jungle Adventure",
-        "My First Pet", "High School Years", "Lovestruck",
-        "Get Famous", "Life & Death", "Royalty & Legacy", "StrangerVille", "Tiny Living",
-        "Vampires", "Realm of Magic", "Enchanted by Nature",
-    ]
+    assert names == expected
+
+
+def test_spanish_table_keeps_accents_and_opening_marks() -> None:
+    """When the mod's sources are built, the Spanish table holds its accents, "ñ" and "¡" in UTF-8."""
+    resources = menu_package.build_menu_resources(SOURCES)
+    spanish = [resource for resource in resources if resource.type_id == STRING_TABLE_TYPE and resource.instance_id >> 56 == 0x13]
+
+    for text in ("Electrocución", "Años High School", "Vergüenza", "¡Viva el Amor!"):
+        assert text.encode("utf-8") in spanish[0].data, text
 
 
 def test_omitted_category_tunables_take_the_game_defaults(tmp_path: Path) -> None:
