@@ -74,5 +74,12 @@
     "0x4F7AE5F5": "Realm of Magic",
     "0x8F24C2C6": "Spellcaster overload",
     "0x53B44E44": "Enchanted by Nature",
-    "0x2478F413": "Emotional starvation"
+    "0x2478F413": "Emotional starvation",
+    "0x25E27FD4": "The game does not allow this death right now.",
+    "0xD234C93C": "Cannot have the Cringe trait.",
+    "0xA64BE7C9": "Cannot have the Shady trait.",
+    "0x3D6C656B": "Cannot have the Shocked Giggles moodlet.",
+    "0x835BE5D6": "Cannot have Werebies.",
+    "0x0F353F67": "Cannot have the Adventure Awaits! moodlet.",
+    "0x3DC44C13": "Cannot have an Anger Bomb, or have had one recently."
 }

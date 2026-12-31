@@ -10,6 +10,8 @@ Read on 2026-12-16 from the code of build `1.130.60.1030`:
   `InteractionContext(sim, InteractionContext.SOURCE_PIE_MENU, Priority.Critical)` and calls
   `sim.push_super_affordance(death_interaction, None, context)`. A failed push is falsy, and `result.test_result.reason` carries
   the reason when the test refused it (`simulation/interactions/utils/death_interactions.py`).
+- `sim.test_super_affordance(death_interaction, target, context)` runs the test of that push and returns its `TestResult` without
+  queueing anything (`simulation/sims/sim.py`, read on 2026-12-30 from the bytecode).
 - `DeathSuperInteraction.__init__` sets the priority to `Priority.Critical`, whatever the context asks for.
 - A Sim is dying while `get_death_interaction(sim)` (`simulation/interactions/utils/death.py`) is not `None`.
 - `DeathSuperInteraction` sets that marker on the Sim in `on_added_to_queue`, which `InteractionQueue.append` calls, and removes it in

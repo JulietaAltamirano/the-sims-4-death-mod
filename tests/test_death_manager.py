@@ -15,24 +15,33 @@ DEATH_ID = 123
 
 def test_living_sim_is_not_rejected() -> None:
     """When the Sim is alive, not a ghost and not dying, no rejection reason is returned."""
-    assert death_manager.rejection_reason(is_dead=False, is_ghost=False, is_dying=False, is_death_disabled=False) is None
+    assert death_manager.rejection_reason(
+        is_dead=False, is_ghost=False, is_dying=False, is_death_disabled=False, has_no_deaths_buff=False
+    ) is None
 
 
 @pytest.mark.parametrize(
-    "is_dead, is_ghost, is_dying, is_death_disabled",
+    "is_dead, is_ghost, is_dying, is_death_disabled, has_no_deaths_buff",
     [
-        (True, False, False, False),
-        (False, True, False, False),
-        (False, False, True, False),
-        (False, False, False, True),
-        (True, True, True, True),
+        (True, False, False, False, False),
+        (False, True, False, False, False),
+        (False, False, True, False, False),
+        (False, False, False, True, False),
+        (False, False, False, False, True),
+        (True, True, True, True, True),
     ],
-    ids=["dead", "ghost", "dying", "death_disabled", "every_state"],
+    ids=["dead", "ghost", "dying", "death_disabled", "no_deaths_buff", "every_state"],
 )
-def test_sim_that_cannot_die_is_rejected(is_dead: bool, is_ghost: bool, is_dying: bool, is_death_disabled: bool) -> None:
-    """When the Sim is dead, a ghost, dying, not allowed to die, or all of them, a non-empty rejection reason is returned."""
+def test_sim_that_cannot_die_is_rejected(
+    is_dead: bool, is_ghost: bool, is_dying: bool, is_death_disabled: bool, has_no_deaths_buff: bool
+) -> None:
+    """When the Sim is dead, a ghost, dying, not allowed to die, in an eviction, or all of them, a rejection reason is returned."""
     assert death_manager.rejection_reason(
-        is_dead=is_dead, is_ghost=is_ghost, is_dying=is_dying, is_death_disabled=is_death_disabled
+        is_dead=is_dead,
+        is_ghost=is_ghost,
+        is_dying=is_dying,
+        is_death_disabled=is_death_disabled,
+        has_no_deaths_buff=has_no_deaths_buff,
     )
 
 
@@ -80,6 +89,7 @@ def make_sim(is_dead: bool = False, is_ghost: bool = False, push_result: object 
     return SimpleNamespace(
         sim_info=SimpleNamespace(is_dead=is_dead, is_ghost=is_ghost, is_death_disabled=lambda: False),
         push_super_affordance=Mock(return_value=push_result),
+        has_buff=lambda _: False,
     )
 
 
@@ -163,3 +173,67 @@ def test_error_while_pushing_is_logged_and_not_raised(native_death: object, mess
     assert death_manager.request_death(sim, DEATH_ID) is False
 
     assert "RuntimeError: push failed" in messages[0]
+
+
+def make_refusal(reason: str) -> Mock:
+    """Build a fake failed test result of the game with the given reason."""
+    result = Mock(name="TestResult")
+    result.__bool__ = Mock(return_value=False)
+    result.reason = reason
+    return result
+
+
+def test_death_the_game_accepts_has_no_refusal_reason(native_death: object, messages: List[str]) -> None:
+    """When the game's test passes, there is no reason, the test gets the push's arguments and nothing is pushed."""
+    sim = make_sim()
+    sim.test_super_affordance = Mock(return_value=True)
+    target_object = Mock(name="object")
+
+    assert death_manager.game_refusal_reason(sim, DEATH_ID, target_object) is None
+
+    context_class = death_manager.InteractionContext
+    context_class.assert_called_once_with(sim, context_class.SOURCE_PIE_MENU, death_manager.Priority.Critical)
+    sim.test_super_affordance.assert_called_once_with(native_death, target_object, context_class.return_value)
+    sim.push_super_affordance.assert_not_called()
+    assert messages == []
+
+
+def test_death_the_game_refuses_returns_its_reason(native_death: object, messages: List[str]) -> None:
+    """When the game's test fails, its reason is returned."""
+    sim = make_sim()
+    sim.test_super_affordance = Mock(return_value=make_refusal("Death is disabled."))
+
+    assert death_manager.game_refusal_reason(sim, DEATH_ID) == "Death is disabled."
+
+
+def test_death_that_is_not_loaded_is_refused(native_death: object, messages: List[str]) -> None:
+    """When the game has no interaction with the given id, a reason is returned and no test is run."""
+    sim = make_sim()
+    sim.test_super_affordance = Mock()
+
+    assert death_manager.game_refusal_reason(sim, DEATH_ID + 1) == "The interaction is not loaded."
+
+    sim.test_super_affordance.assert_not_called()
+
+
+def test_error_while_asking_the_game_is_logged_and_does_not_refuse(native_death: object, messages: List[str]) -> None:
+    """When the game's test raises an error, the traceback is logged and no reason is returned."""
+    sim = make_sim()
+    sim.test_super_affordance = Mock(side_effect=RuntimeError("test failed"))
+
+    assert death_manager.game_refusal_reason(sim, DEATH_ID) is None
+
+    assert "RuntimeError: test failed" in messages[0]
+
+
+@pytest.mark.parametrize("has_buff", [True, False], ids=["with_the_buff", "without_it"])
+def test_no_deaths_buff_is_read_from_the_sim(native_death: object, has_buff: bool) -> None:
+    """When the buff is loaded, the answer is whether the Sim has it."""
+    services.get_instance_manager(None).types[("interaction", death_manager.NO_DEATHS_BUFF_ID)] = object()
+
+    assert death_manager.has_no_deaths_buff(SimpleNamespace(has_buff=lambda _: has_buff)) is has_buff
+
+
+def test_no_deaths_buff_that_is_not_loaded_is_not_on_the_sim(native_death: object) -> None:
+    """When the game has not loaded the buff, no Sim has it."""
+    assert death_manager.has_no_deaths_buff(SimpleNamespace(has_buff=lambda _: True)) is False

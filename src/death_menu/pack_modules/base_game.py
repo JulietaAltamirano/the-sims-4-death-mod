@@ -73,7 +73,12 @@ ENTRIES: Tuple[DeathEntry, ...] = (
         # From the `sim_info` test in the test_globals of death_Laughter, in the tuning of build 1.130.87.1020.
         ages=frozenset(("YOUNGADULT", "ADULT", "ELDER")),
         excluded_occults=frozenset((death_catalog.VAMPIRE,)),
-        conditions=(death_catalog.NO_MUNDANE_CALLING,),
+        conditions=(
+            death_catalog.NO_MUNDANE_CALLING,
+            death_catalog.NO_CRINGE,
+            death_catalog.NO_SHADY,
+            death_catalog.NO_SHOCKED_GIGGLES,
+        ),
     ),
     DeathEntry(
         death_id="anger",
@@ -83,7 +88,7 @@ ENTRIES: Tuple[DeathEntry, ...] = (
         # From the `sim_info` test in the test_globals of death_Anger, in the tuning of build 1.130.87.1020.
         ages=frozenset(("YOUNGADULT", "ADULT", "ELDER")),
         excluded_occults=frozenset((death_catalog.VAMPIRE, death_catalog.WEREWOLF)),
-        conditions=(death_catalog.NO_MUNDANE_CALLING,),
+        conditions=(death_catalog.NO_MUNDANE_CALLING, death_catalog.NO_WEREBIES, death_catalog.NO_ANGER_BOMB),
     ),
     DeathEntry(
         death_id="embarrassment",
@@ -104,6 +109,8 @@ ENTRIES: Tuple[DeathEntry, ...] = (
         ages=frozenset(("TEEN", "YOUNGADULT", "ADULT", "ELDER")),
         # The death accepts them, but what causes it never happens to them.
         excluded_occults=frozenset((death_catalog.VAMPIRE, death_catalog.FAIRY)),
+        # death_Hunger is refused while swimming or on a water scooter.
+        conditions=(death_catalog.NOT_SWIMMING,),
     ),
     DeathEntry(
         death_id="old_age",

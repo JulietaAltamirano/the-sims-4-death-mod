@@ -107,11 +107,20 @@ Some deaths are shown disabled, with a tooltip saying what is missing, until the
 | Death | The Sim needs to |
 | --- | --- |
 | Cowplant | Have a usable hungry cowplant on the lot and the Drained moodlet from a cowplant |
-| Drowning | Be swimming, in a pool or in the ocean. A vampire must be in the ocean |
+| Drowning | Be swimming, in a pool or in the ocean, not on a water scooter, canoe or float. A vampire must be in the ocean |
 | Meteorite | Be outdoors |
-| Emotional starvation, Freezing, Overheating, Rabid rodent fever, Sun | Be out of the water |
+| Emotional starvation, Hunger | Not be swimming or on a water scooter |
+| Freezing, Overheating, Rabid rodent fever, Sun | Be out of the water |
 | Anger, Embarrassment, Emotional starvation, Laughter | Not have the Mundane Calling moodlet |
+| Laughter | Not have the Cringe or Shady trait |
+| Laughter | Not have the Shocked Giggles moodlet |
+| Anger | Not have Werebies |
+| Anger | Not have an Anger Bomb, nor have had one in about the last three Sim hours |
+| Freezing, Overheating | Not have the Adventure Awaits! moodlet |
 | Stink capsule, Urban myth | Be a teen or have the Authentic Prankster trait |
+
+The mod also asks the game whether it would accept each death. A death it refuses for a reason that is not in this table is shown
+disabled, with the tooltip "The game does not allow this death right now.", and `DeathMenu.log` says why.
 
 Some options run a different version of the death depending on the Sim's situation or the object, as the game itself does:
 
@@ -134,6 +143,8 @@ Babies, infants and toddlers do not see **Death...** at all, and neither does a 
 A Sim that the game does not allow to die does not see **Death...** either. This includes a pregnant Sim, even before the pregnancy
 shows, a werewolf with Immortal Wolf, skeletons, imaginary friends and special characters such as the Grim Reaper. The same applies to
 a Sim with a trait from another mod that prevents death. Servos do not see it.
+
+During an eviction (For Rent), neither the tenant nor the property owner sees it, because the game refuses every death until it ends.
 
 The menu also leaves out the deaths that the game does not give to the Sim's occult, or that nothing in the game would cause to it:
 

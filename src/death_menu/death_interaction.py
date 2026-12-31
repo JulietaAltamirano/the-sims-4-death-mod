@@ -26,6 +26,10 @@ from death_menu import occult_compatibility
 from death_menu import pregnancy_restrictions
 
 
+# DeathMenu_Tooltip_GameRefuses, for a refusal that no condition of the mod explains.
+GAME_REFUSES_TOOLTIP_KEY = 0x25E27FD4
+
+
 # Class responsibility: Offer the catalog deaths to the controlled Sim and run the one that is picked.
 class DeathMenuInteraction(ImmediateSuperInteraction):
     def __init__(self, aop: Any, context: Any, entry: Optional[death_catalog.DeathEntry] = None, **kwargs: Any) -> None:
@@ -79,7 +83,7 @@ class DeathMenuInteraction(ImmediateSuperInteraction):
 
     @classmethod
     def _test(cls, target: Any, context: Any, **kwargs: Any) -> TestResult:
-        """Hide the death unless the menu is offered, disable it if a condition is unmet, then run the game's own tests."""
+        """Hide the death unless the menu is offered, and disable it if a condition is unmet or the game refuses it."""
         if not _is_offered(target, context):
             # A failure without a tooltip hides the option instead of showing it disabled.
             return TestResult(False, "The Death menu is not offered here.")
@@ -89,7 +93,11 @@ class DeathMenuInteraction(ImmediateSuperInteraction):
             tooltip_key = _unmet_tooltip_key(target, entry)
             if tooltip_key is not None:
                 return _disabled_result(tooltip_key)
-        return super()._test(target, context, **kwargs)
+        result = super()._test(target, context, **kwargs)
+        # Asked last, so that the player reads the mod's own tooltip whenever there is one.
+        if entry is not None and result and _is_refused_by_game(target, entry):
+            return _disabled_result(GAME_REFUSES_TOOLTIP_KEY)
+        return result
 
     def _run_interaction_gen(self, timeline: Any) -> Generator[Any, Any, Any]:
         """Run the native death of the picked entry."""
@@ -134,6 +142,22 @@ def _unmet_tooltip_key(sim: Any, entry: death_catalog.DeathEntry) -> Optional[in
     return death_conditions.unmet_tooltip_key(sim, entry.conditions)
 
 
+def _is_refused_by_game(sim: Any, entry: death_catalog.DeathEntry) -> bool:
+    """Check whether the game would refuse the death that picking the option would push now, logging why."""
+    try:
+        target_object = _usable_object(sim, entry)
+        interaction_id = death_variants.interaction_id_for(sim, entry, target_object)
+        reason = death_manager.game_refusal_reason(sim, interaction_id, target_object)
+    except Exception:
+        # The option stays enabled: the push still runs the game's tests.
+        log.log(traceback.format_exc())
+        return False
+    if reason is None:
+        return False
+    log.log("Death {!r} disabled, the game refuses it: {}".format(entry.death_id, reason))
+    return True
+
+
 def _disabled_result(tooltip_key: int) -> TestResult:
     """Build a failure that shows the option disabled, with the text of the key as its tooltip."""
     # The game calls the tooltip with the tokens of the interaction, which these texts do not use.
@@ -168,6 +192,7 @@ def _is_offered(target: Any, context: Any) -> bool:
             is_ghost=sim_info.is_ghost,
             is_dying=death_manager.is_dying(context.sim),
             is_death_disabled=sim_info.is_death_disabled(),
+            has_no_deaths_buff=death_manager.has_no_deaths_buff(context.sim),
         )
     except Exception:
         # The game would catch this too, but only reports it to a logger the player cannot read.

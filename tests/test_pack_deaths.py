@@ -12,6 +12,7 @@ CHILD_AND_OLDER = TEEN_AND_OLDER | {"CHILD"}
 ADULTS = frozenset(("YOUNGADULT", "ADULT", "ELDER"))
 NO_CONDITIONS = ()
 OUT_OF_WATER = (death_catalog.OUT_OF_WATER,)
+TEMPERATURE = (death_catalog.OUT_OF_WATER, death_catalog.NO_ADVENTURE_AWAITS)
 TEEN_OR_PRANKSTER = (death_catalog.TEEN_OR_PRANKSTER,)
 
 # Death id, name key, category, native interaction, ages, packs and conditions, as the TS4M-33 and TS4M-34 analyses define them.
@@ -19,8 +20,8 @@ PACK_DEATHS = (
     ("pufferfish", 0xE83BB944, menu_categories.CITY_LIVING, 132535, CHILD_AND_OLDER, ("EP03",), NO_CONDITIONS),
     ("lightning", 0x31754570, menu_categories.SEASONS, 186301, TEEN_AND_OLDER, ("EP05",), NO_CONDITIONS),
     ("death_flower", 0x43D223F5, menu_categories.SEASONS, 190745, ELDER_ONLY, ("EP05",), NO_CONDITIONS),
-    ("overheating", 0x782ABFEA, menu_categories.SEASONS, 183022, CHILD_AND_OLDER, ("EP05",), OUT_OF_WATER),
-    ("freezing", 0x70533E2E, menu_categories.SEASONS, 182162, CHILD_AND_OLDER, ("EP05",), OUT_OF_WATER),
+    ("overheating", 0x782ABFEA, menu_categories.SEASONS, 183022, CHILD_AND_OLDER, ("EP05",), TEMPERATURE),
+    ("freezing", 0x70533E2E, menu_categories.SEASONS, 182162, CHILD_AND_OLDER, ("EP05",), TEMPERATURE),
     ("flies", 0x797374D9, menu_categories.ECO_LIFESTYLE, 231091, TEEN_AND_OLDER, ("EP09",), NO_CONDITIONS),
     ("falling", 0x727E4D7B, menu_categories.SNOWY_ESCAPE, 250185, TEEN_AND_OLDER, ("EP10",), NO_CONDITIONS),
     ("killer_chicken", 0xD81DF260, menu_categories.COTTAGE_LIVING, 267938, TEEN_AND_OLDER, ("EP11",), NO_CONDITIONS),
@@ -40,7 +41,7 @@ PACK_DEATHS = (
     ("sun", 0x612FF60C, menu_categories.VAMPIRES, 151542, TEEN_AND_OLDER, ("GP04",), OUT_OF_WATER),
     ("spellcaster_overload", 0x8F24C2C6, menu_categories.REALM_OF_MAGIC, 216969, TEEN_AND_OLDER, ("GP08",), NO_CONDITIONS),
     ("emotional_starvation", 0x2478F413, menu_categories.ENCHANTED_BY_NATURE, 444409, TEEN_AND_OLDER, ("EP19",),
-     (death_catalog.OUT_OF_WATER, death_catalog.NO_MUNDANE_CALLING)),
+     (death_catalog.NOT_SWIMMING, death_catalog.NO_MUNDANE_CALLING)),
 )
 
 # The object each death with one happens on, as the TS4M-100 analysis defines them.

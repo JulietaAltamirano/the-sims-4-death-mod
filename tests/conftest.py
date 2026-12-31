@@ -101,6 +101,8 @@ def death_interaction(monkeypatch: pytest.MonkeyPatch) -> Iterator[ModuleType]:
     monkeypatch.setattr(module, "AffordanceObjectPair", Mock(name="AffordanceObjectPair"))
     # The default mock would report a death interaction, so every Sim would look like it is dying.
     monkeypatch.setattr(death_manager, "get_death_interaction", Mock(return_value=None))
+    # The fake Sims cannot run the game's tests, so the game accepts every death unless a test says otherwise.
+    monkeypatch.setattr(death_manager, "game_refusal_reason", Mock(return_value=None))
     yield module
     sys.modules.pop(INTERACTION_MODULE_NAME, None)
 

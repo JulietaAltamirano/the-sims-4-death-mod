@@ -1,23 +1,31 @@
 # Changelog
 
-## 0.8.0 - Unreleased
+## 0.8.0 - 2026-12-31
 
 ### Added
 
 - "Sun" option in Vampires, for vampires that are teens or older. It is disabled while the Sim swims.
 - "Spellcaster overload" option in Realm of Magic, for spellcasters that are teens or older.
 - "Emotional starvation" option in Enchanted by Nature, for fairies that are teens or older. It is disabled while the Sim
-  swims or has the Mundane Calling moodlet.
+  swims, is on a water scooter or has the Mundane Calling moodlet.
 
 ### Changed
 
 - The "Death..." menu is not offered on a Sim that the game does not allow to die, such as a werewolf with Immortal Wolf or a
   pregnant Sim, even before the pregnancy shows.
 - The "Death..." menu is not offered on a servo.
+- The "Death..." menu is not offered on a tenant or a property owner during an eviction.
 - Vampires, mermaids, werewolves, fairies, PlantSims and Sims that drank a Potion of Immortality are no longer offered the deaths
   that do not happen to them.
 - "Drowning" is disabled on a vampire unless it swims in the ocean.
+- "Drowning" is disabled on a Sim on a water scooter, a canoe or a float.
+- "Hunger" is disabled while the Sim swims or is on a water scooter.
 - "Anger", "Embarrassment" and "Laughter" are disabled on a Sim with the Mundane Calling moodlet.
+- "Laughter" is disabled on a Sim with the Cringe or Shady trait.
+- "Laughter" is disabled on a Sim with the Shocked Giggles moodlet, "Anger" on a Sim with Werebies, and "Freezing" and
+  "Overheating" on a Sim with the Adventure Awaits! moodlet.
+- "Anger" is disabled on a Sim with an Anger Bomb, and for a while after its moodlet is gone.
+- A death that the game refuses to the Sim at that moment is disabled, with a tooltip, instead of doing nothing when picked.
 
 ## 0.7.0 - 2026-12-29
 

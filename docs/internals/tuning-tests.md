@@ -24,6 +24,10 @@ Read on 2026-12-23 from the code of build `1.130.60.1030`. Each file cited has t
   (`simulation/event_testing/state_tests.py`).
 - A `swim_location` test applies to `Actor` and defaults to `swim_in_pool`, which passes only while the Sim is in a pool
   (`simulation/sims/swim_location_test.py`).
+- A posture test compares the `posture_type` of each of the subject's `posture_state.aspects` with the required and prohibited
+  postures (`PostureTest`, `simulation/event_testing/test_variants.py`, read on 2026-12-30 from the bytecode).
+- A statistic test with `must_have_stat` set to `False` compares 0 when the subject does not have the statistic
+  (`StatThresholdTest`, `simulation/event_testing/statistic_tests.py`, read on 2026-12-30).
 - In a `location` test, `is_outside` enabled with no value is `True`: the subject must have no roof over them.
   `is_on_active_lot` enabled with no value is also `True` (`simulation/world/world_tests.py`).
 - When a Sim's commodity reaches its `commodity_failure` threshold, the game tries its `failure_interactions` in order. It pushes each

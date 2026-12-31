@@ -49,6 +49,44 @@ with a `death_info`, without the four of the Reaper career, which have no such t
 - `death_Vampire_Sun`, `death_WitchOverload` and `death_EmotionalStarvation` do not require their occult: none of their tests looks at
   it. Only what causes them is limited to it.
 
+## States that refuse a death
+
+Read on 2026-12-30 from the combined tuning of the base game and of every pack, build `1.130.87.1020`. These refusals are tests of
+the death interactions, apart from the occult blacklists above.
+
+Some refuse almost every death:
+
+- `buff_Death_WontDoDeathInteractions` (`360603`) refuses all of them. The roles of an eviction give it, to the tenant
+  (`role_Eviction_Tenant`, `346017`) and to the landlord (`role_Eviction_Landlord`, `346018`).
+- `buff_Death_WontDoDeathSoloInteractions` (`117010`) refuses all but the deaths by cowplant, vending machine, killer rabbit, secret
+  passageway and Murphy bed. The role state of an arrested suspect at the police station,
+  `roleState_Detective_PoliceStationArrested` (`109133`, EP01), gives it.
+
+Others refuse particular deaths:
+
+| Death | Refused with |
+| --- | --- |
+| Laughter | The moodlet "Shocked Giggles" (`372275`, EP18) |
+| Anger | `buff_WerewolfCreation_Werebies1` (`288320`) or `2` (`288321`), GP12 |
+| Anger | `commodity_Fame_Quirk_EmotionBomb_Anger` (`200818`, EP06) other than 0 |
+| Anger | `buff_TemporaryStay_Hidden_GuestSpecial_Disaster` (`312747`, EP13) |
+| Overheating, freezing | `478659` (EP20), a moodlet the player sees as "Adventure Awaits!" |
+| Drowning, in a pool or the ocean | A posture other than `posture_Swim` |
+| Hunger, emotional starvation | `posture_Swim` or `posture_WaterScooter` |
+
+- `commodity_Fame_Quirk_EmotionBomb_Anger` starts at 180 and drops by 1 per Sim minute. The "Anger Bomb" moodlet shows only from 90
+  up, so anger is still refused for about 90 Sim minutes after the moodlet is gone.
+
+Confirmed in-game on 2026-12-30 in build `1.130.87.1020`, testing the push of each death:
+
+- With `360603`, every death is refused.
+- Laughter is refused with Cringe, with Shady and with "Shocked Giggles"; anger with Werebies and with the Anger Bomb commodity; and
+  overheating and freezing with "Adventure Awaits!".
+- On a water scooter, a canoe or a float, drowning is refused. Hunger is refused while swimming and on a water scooter. On a canoe or a
+  float it is accepted, and the Sim dies.
+
+A death can also be refused by checks that are not in its tuning, such as a buff that filters interactions.
+
 ## Occult traits
 
 Read on 2026-12-29 from the tuning of build `1.130.87.1020`. Not checked in-game.

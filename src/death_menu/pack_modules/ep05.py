@@ -41,7 +41,7 @@ ENTRIES: Tuple[DeathEntry, ...] = (
         required_packs=("EP05",),
         # death_Overheat requires the Sim not to be in swimmable water. It also requires it to be awake,
         # which needs no condition: the menu is not offered on a sleeping Sim.
-        conditions=(death_catalog.OUT_OF_WATER,),
+        conditions=(death_catalog.OUT_OF_WATER, death_catalog.NO_ADVENTURE_AWAITS),
     ),
     DeathEntry(
         death_id="freezing",
@@ -56,6 +56,6 @@ ENTRIES: Tuple[DeathEntry, ...] = (
         required_packs=("EP05",),
         # death_Frozen requires the Sim not to be in swimmable water. It also requires it to be awake,
         # which needs no condition: the menu is not offered on a sleeping Sim.
-        conditions=(death_catalog.OUT_OF_WATER,),
+        conditions=(death_catalog.OUT_OF_WATER, death_catalog.NO_ADVENTURE_AWAITS),
     ),
 )
