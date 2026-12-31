@@ -27,14 +27,14 @@ def test_table_keeps_every_text_by_its_key() -> None:
     """When a table with two texts is built, decoding it gives the same keys and texts."""
     strings = {0x8A1B2C3D: "Death...", 0x00000001: "Test option"}
 
-    resource = string_table.build_string_table(string_table.ENGLISH_LOCALE, 1, strings)
+    resource = string_table.build_string_table(string_table.LANGUAGE_BYTES["en-us"], 1, strings)
 
     assert read_strings(resource.data) == strings
 
 
 def test_header_counts_bytes_and_one_terminator_per_text() -> None:
     """When a text has a non-ASCII character, the header counts its bytes plus one terminator per text."""
-    resource = string_table.build_string_table(string_table.ENGLISH_LOCALE, 1, {1: "é", 2: "ab"})
+    resource = string_table.build_string_table(string_table.LANGUAGE_BYTES["en-us"], 1, {1: "é", 2: "ab"})
 
     assert struct.unpack_from(HEADER_FORMAT, resource.data) == (b"STBL", 5, 0, 2, 6)
     assert read_strings(resource.data) == {1: "é", 2: "ab"}
@@ -42,7 +42,7 @@ def test_header_counts_bytes_and_one_terminator_per_text() -> None:
 
 @pytest.mark.parametrize(
     "locale, instance_id",
-    [(string_table.ENGLISH_LOCALE, 0x0022334455667788), (0x13, 0x1322334455667788)],
+    [(string_table.LANGUAGE_BYTES["en-us"], 0x0022334455667788), (string_table.LANGUAGE_BYTES["es-es"], 0x1322334455667788)],
     ids=["english", "spanish"],
 )
 def test_resource_key_states_the_language_in_the_top_byte(locale: int, instance_id: int) -> None:
@@ -50,3 +50,9 @@ def test_resource_key_states_the_language_in_the_top_byte(locale: int, instance_
     resource = string_table.build_string_table(locale, 0xFF22334455667788, {})
 
     assert (resource.type_id, resource.group_id, resource.instance_id) == (0x220557DA, 0x80000000, instance_id)
+
+
+def test_each_language_of_the_game_has_its_own_byte() -> None:
+    """When the languages are listed, there are the game's 18, and no two share a byte."""
+    assert len(string_table.LANGUAGE_BYTES) == 18
+    assert len(set(string_table.LANGUAGE_BYTES.values())) == 18

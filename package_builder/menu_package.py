@@ -3,7 +3,7 @@
 import json
 import xml.etree.ElementTree as ElementTree
 from pathlib import Path
-from typing import List
+from typing import Dict, List, Set
 
 from package_builder import category_simdata
 from package_builder import string_table
@@ -15,6 +15,8 @@ _TUNING_GROUP = 0
 _CATEGORY_TUNABLES = {"_display_name", "_collapsible", "_display_priority", "_parent"}
 # FNV-1 64 of "ts4m_DeathMenu_Strings", without the top byte that holds the language.
 _STRING_TABLE_ID = 0xCBD7EBB197E06A
+# The translation the others are checked against.
+_REFERENCE_LANGUAGE = "en-us"
 
 
 def build_menu_resources(source_dir: Path) -> List[Resource]:
@@ -26,7 +28,7 @@ def build_menu_resources(source_dir: Path) -> List[Resource]:
     resources = []
     for tuning_path in tuning_paths:
         resources.extend(_tuning_resources(tuning_path))
-    resources.append(_english_strings(source_dir / "strings" / "en-us.json"))
+    resources.extend(_string_tables(source_dir / "strings"))
     return resources
 
 
@@ -59,8 +61,39 @@ def _read_category(root: ElementTree.Element) -> category_simdata.Category:
     )
 
 
-def _english_strings(strings_path: Path) -> Resource:
-    """Build the English string table from a JSON file of string keys and texts."""
+def _string_tables(strings_dir: Path) -> List[Resource]:
+    """Build one string table per translation file of strings_dir, each named after its language."""
+    translations = {path.stem: _read_strings(path) for path in sorted(strings_dir.glob("*.json"))}
+    _check_translations(translations)
+    return [
+        string_table.build_string_table(string_table.LANGUAGE_BYTES[language], _STRING_TABLE_ID, strings)
+        for language, strings in translations.items()
+    ]
+
+
+def _read_strings(strings_path: Path) -> Dict[int, str]:
+    """Read the texts of a translation file by string key."""
     texts = json.loads(strings_path.read_text(encoding="utf-8"))
-    strings = {int(key, 0): text for key, text in texts.items()}
-    return string_table.build_string_table(string_table.ENGLISH_LOCALE, _STRING_TABLE_ID, strings)
+    return {int(key, 0): text for key, text in texts.items()}
+
+
+def _check_translations(translations: Dict[str, Dict[int, str]]) -> None:
+    """Fail unless every translation is of a language of the game and has a text for exactly the English keys."""
+    unknown = sorted(set(translations) - set(string_table.LANGUAGE_BYTES))
+    if unknown:
+        raise RuntimeError("Translation files not named after a language of the game: {}.".format(", ".join(unknown)))
+    if _REFERENCE_LANGUAGE not in translations:
+        raise RuntimeError("The translation {}.json is missing.".format(_REFERENCE_LANGUAGE))
+
+    reference_keys = set(translations[_REFERENCE_LANGUAGE])
+    for language, strings in translations.items():
+        _check_keys(language, "lacks", reference_keys - set(strings))
+        _check_keys(language, "has extra", set(strings) - reference_keys)
+        _check_keys(language, "has blank texts in", {key for key, text in strings.items() if not text.strip()})
+
+
+def _check_keys(language: str, problem: str, keys: Set[int]) -> None:
+    """Fail, naming the keys, if a translation has any with the given problem."""
+    if keys:
+        names = ", ".join("0x{:08X}".format(key) for key in sorted(keys))
+        raise RuntimeError("The translation {}.json {} keys: {}.".format(language, problem, names))
