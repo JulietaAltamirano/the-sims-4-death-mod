@@ -6,7 +6,12 @@ from typing import Mapping
 from package_builder.package_writer import Resource
 
 
-ENGLISH_LOCALE = 0x00
+# The byte the game uses for each of its languages, by the name of the language's translation file.
+LANGUAGE_BYTES = {
+    "en-us": 0x00, "zh-cn": 0x01, "zh-tw": 0x02, "cs-cz": 0x03, "da-dk": 0x04, "nl-nl": 0x05,
+    "fi-fi": 0x06, "fr-fr": 0x07, "de-de": 0x08, "it-it": 0x0B, "ja-jp": 0x0C, "ko-kr": 0x0D,
+    "no-no": 0x0E, "pl-pl": 0x0F, "pt-br": 0x11, "ru-ru": 0x12, "es-es": 0x13, "sv-se": 0x15,
+}
 
 _STRING_TABLE_TYPE = 0x220557DA
 # The group that custom content uses for its string tables.
