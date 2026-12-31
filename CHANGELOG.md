@@ -6,6 +6,7 @@
 
 - Spanish texts for the menu, its categories, options and tooltips, shown with the game in Spanish. They use the game's
   own terms where it has them.
+- English texts with the game in any other language, where the menu showed without names.
 
 ## 0.8.0 - 2026-12-31
 

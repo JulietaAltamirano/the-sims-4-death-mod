@@ -43,10 +43,27 @@ resources compressed with zlib.
 | Pie menu category SimData | `0x545AC67A` | `0x00E9D967` | Id of its category tuning |
 | String table (STBL version 5) | `0x220557DA` | `0x80000000` | Language in the top byte |
 
-- The language byte of Spanish (Spain) is `0x13`. English is `0x00` by modding convention; it was not tried with the game in English.
+- The language byte of each table is in [Language bytes](#language-bytes).
 - The game's own string tables use group `0`.
 - Category names, parents and order are exported to the client (`ExportModes.All` in
   `simulation/interactions/pie_menu_category.py`), so a category needs a SimData next to its tuning.
 - SimData column hashes are the FNV-1 32-bit hash of the column name in lowercase.
 - The SimData and string table layouts were checked by rebuilding, byte for byte, a Spanish string table of the game and the 274
   pie menu categories that have no icons or other extras.
+
+## Language bytes
+
+Read on 2026-12-31 from the `Strings_*.package` files of build `1.130.87.1020`: the top byte of each table's instance is its
+language. These 18 are also the languages that the game's installer lists.
+
+| Language | Byte | Language | Byte | Language | Byte |
+| --- | --- | --- | --- | --- | --- |
+| `en_US` | `0x00` | `fi_FI` | `0x06` | `no_NO` | `0x0E` |
+| `zh_CN` | `0x01` | `fr_FR` | `0x07` | `pl_PL` | `0x0F` |
+| `zh_TW` | `0x02` | `de_DE` | `0x08` | `pt_BR` | `0x11` |
+| `cs_CZ` | `0x03` | `it_IT` | `0x0B` | `ru_RU` | `0x12` |
+| `da_DK` | `0x04` | `ja_JP` | `0x0C` | `es_ES` | `0x13` |
+| `nl_NL` | `0x05` | `ko_KR` | `0x0D` | `sv_SE` | `0x15` |
+
+A mod's table with the byte of `en_US`, `es_ES` or `it_IT` was confirmed in-game to be used with the game in that language. The
+other bytes were not tried in-game.

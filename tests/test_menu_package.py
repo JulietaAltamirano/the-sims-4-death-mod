@@ -10,6 +10,7 @@ from death_menu import interaction_registry
 from death_menu import menu_categories
 from package_builder import category_simdata
 from package_builder import menu_package
+from package_builder import string_table
 
 
 REPOSITORY = Path(__file__).resolve().parents[1]
@@ -73,7 +74,7 @@ def write_sources(source_dir: Path, category_tunables: str) -> None:
 
 
 def test_sources_give_every_resource_the_game_needs() -> None:
-    """When the mod's sources are built, they give the interaction, every category with its SimData, and the English and Spanish tables."""
+    """When the mod's sources are built, they give the interaction, every category with its SimData, and a table per language."""
     resources = menu_package.build_menu_resources(SOURCES)
 
     keys = {(resource.type_id, resource.instance_id) for resource in resources if resource.type_id != STRING_TABLE_TYPE}
@@ -81,7 +82,8 @@ def test_sources_give_every_resource_the_game_needs() -> None:
     assert keys == {(0xE882D22F, interaction_registry.INTERACTION_ID)} | {
         (resource_type, category_id) for category_id in category_ids for resource_type in (CATEGORY_TYPE, SIMDATA_TYPE)
     }
-    assert [resource.instance_id >> 56 for resource in resources if resource.type_id == STRING_TABLE_TYPE] == [0x00, 0x13]
+    locales = [resource.instance_id >> 56 for resource in resources if resource.type_id == STRING_TABLE_TYPE]
+    assert locales == list(string_table.LANGUAGE_BYTES.values())
 
 
 def test_interaction_tuning_uses_the_script_class_as_a_cheat() -> None:

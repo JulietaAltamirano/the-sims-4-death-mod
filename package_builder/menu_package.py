@@ -62,12 +62,14 @@ def _read_category(root: ElementTree.Element) -> category_simdata.Category:
 
 
 def _string_tables(strings_dir: Path) -> List[Resource]:
-    """Build one string table per translation file of strings_dir, each named after its language."""
+    """Build one string table per language of the game, with the English texts for those without a translation file."""
     translations = {path.stem: _read_strings(path) for path in sorted(strings_dir.glob("*.json"))}
     _check_translations(translations)
+    # The game has no fallback of its own: a language with no table shows blank texts.
+    english = translations[_REFERENCE_LANGUAGE]
     return [
-        string_table.build_string_table(string_table.LANGUAGE_BYTES[language], _STRING_TABLE_ID, strings)
-        for language, strings in translations.items()
+        string_table.build_string_table(locale, _STRING_TABLE_ID, translations.get(language, english))
+        for language, locale in string_table.LANGUAGE_BYTES.items()
     ]
 
 

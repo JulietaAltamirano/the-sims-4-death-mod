@@ -5,6 +5,7 @@ from typing import Dict
 import pytest
 
 from package_builder import menu_package
+from package_builder import string_table
 
 
 STRING_TABLE_TYPE = 0x220557DA
@@ -20,16 +21,28 @@ def write_sources(source_dir: Path, translations: Dict[str, Dict[str, str]]) -> 
         (source_dir / "strings" / (language + ".json")).write_text(json.dumps(texts), encoding="utf-8")
 
 
-def test_each_translation_file_gives_the_table_of_its_language(tmp_path: Path) -> None:
-    """When there are English and Spanish files, there is one table for each, with the same id and its language's byte."""
-    write_sources(tmp_path, {"en-us": ENGLISH, "es-es": {"0x00000001": "Prueba", "0x00000002": "Otra"}})
+def test_each_language_of_the_game_gets_one_table(tmp_path: Path) -> None:
+    """When the sources are built, there is one table per language of the game, all with the same id and no language repeated."""
+    write_sources(tmp_path, {"en-us": ENGLISH})
 
     resources = menu_package.build_menu_resources(tmp_path)
 
     tables = [resource for resource in resources if resource.type_id == STRING_TABLE_TYPE]
-    assert [table.instance_id >> 56 for table in tables] == [0x00, 0x13]
+    assert len({table.instance_id >> 56 for table in tables}) == len(tables) == 18
     assert len({table.instance_id & 0x00FFFFFFFFFFFFFF for table in tables}) == 1
-    assert b"Prueba" in tables[1].data
+
+
+def test_only_languages_without_a_file_get_the_english_texts(tmp_path: Path) -> None:
+    """When there are English and Spanish files, the Spanish table has its own texts and every other one has the English texts."""
+    write_sources(tmp_path, {"en-us": ENGLISH, "es-es": {"0x00000001": "Prueba", "0x00000002": "Otra"}})
+
+    resources = menu_package.build_menu_resources(tmp_path)
+
+    tables = {resource.instance_id >> 56: resource.data for resource in resources if resource.type_id == STRING_TABLE_TYPE}
+    spanish = tables.pop(string_table.LANGUAGE_BYTES["es-es"])
+    assert b"Prueba" in spanish and b"Test" not in spanish
+    assert set(tables.values()) == {tables[string_table.LANGUAGE_BYTES["en-us"]]}
+    assert b"Test" in tables[string_table.LANGUAGE_BYTES["en-us"]]
 
 
 @pytest.mark.parametrize(
