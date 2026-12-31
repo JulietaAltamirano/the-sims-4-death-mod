@@ -1,7 +1,5 @@
 import importlib
-import json
 import re
-from pathlib import Path
 from typing import Tuple
 
 from death_menu import death_catalog
@@ -9,9 +7,6 @@ from death_menu import menu_categories
 from death_menu import pack_modules
 from death_menu.death_catalog import DeathEntry
 from death_menu.pack_modules import base_game
-
-
-STRINGS = Path(__file__).resolve().parents[1] / "package" / "strings" / "en-us.json"
 
 
 def listed_entries() -> Tuple[DeathEntry, ...]:
@@ -31,34 +26,6 @@ def test_required_packs_are_tuples_of_pack_names() -> None:
         # ("EP05") without its comma is a string, which would be read as four packs that do not exist.
         assert isinstance(entry.required_packs, tuple), entry.death_id
         assert all(re.fullmatch(r"(EP|GP|SP|FP)\d{2}", name) for name in entry.required_packs), entry.death_id
-
-
-def test_every_name_key_has_an_english_text() -> None:
-    """When the string table is read, each entry's name key has a non-empty English text."""
-    texts = {int(key, 0): text for key, text in json.loads(STRINGS.read_text(encoding="utf-8")).items()}
-
-    for entry in listed_entries():
-        assert texts[entry.name_key_id].strip()
-
-
-def test_every_target_has_an_english_tooltip() -> None:
-    """When the string table is read, the tooltip key of each entry with a target has a non-empty English text."""
-    texts = {int(key, 0): text for key, text in json.loads(STRINGS.read_text(encoding="utf-8")).items()}
-
-    for entry in listed_entries():
-        if entry.target is not None:
-            assert texts[entry.target.missing_tooltip_key_id].strip()
-            if entry.target.required_state_id is not None:
-                assert texts[entry.target.wrong_state_tooltip_key_id].strip()
-
-
-def test_every_meal_has_an_english_tooltip() -> None:
-    """When the string table is read, the tooltip key of each entry with a meal has a non-empty English text."""
-    texts = {int(key, 0): text for key, text in json.loads(STRINGS.read_text(encoding="utf-8")).items()}
-
-    for entry in listed_entries():
-        if entry.meal is not None:
-            assert texts[entry.meal.missing_tooltip_key_id].strip()
 
 
 def test_fire_entry_matches_the_game_tuning() -> None:

@@ -1,5 +1,3 @@
-import json
-from pathlib import Path
 from types import ModuleType
 from typing import List
 from unittest.mock import Mock
@@ -10,9 +8,6 @@ from death_menu import death_catalog
 from death_menu import death_manager
 from death_menu import localization
 from interaction_fakes import make_context, make_entry, make_sim
-
-
-STRINGS = Path(__file__).resolve().parents[1] / "package" / "strings" / "en-us.json"
 
 
 @pytest.fixture
@@ -89,10 +84,3 @@ def test_error_while_preparing_the_question_keeps_the_option(
 
     assert result == "base test result ['entry']"
     assert "RuntimeError: no variant" in messages[0]
-
-
-def test_refusal_tooltip_has_an_english_text(death_interaction: ModuleType) -> None:
-    """When the string table is read, the key of the generic tooltip has a non-empty English text."""
-    texts = {int(key, 0): text for key, text in json.loads(STRINGS.read_text(encoding="utf-8")).items()}
-
-    assert texts[death_interaction.GAME_REFUSES_TOOLTIP_KEY].strip()

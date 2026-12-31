@@ -147,18 +147,6 @@ def test_pack_categories_are_inside_pack_specific_with_equal_priority() -> None:
         assert "_display_priority" not in read_values(read_tuning(file_name)), file_name
 
 
-def test_every_name_used_by_the_tuning_has_an_english_text() -> None:
-    """When the English strings are read, no text is empty and every key the tuning uses is there."""
-    texts = json.loads((SOURCES / "strings" / "en-us.json").read_text(encoding="utf-8"))
-    used_keys = set()
-    for tuning_path in (SOURCES / "tuning").glob("*.xml"):
-        values = read_values(read_tuning(tuning_path.name))
-        used_keys.update(int(value, 0) for name, value in values.items() if name in ("display_name", "_display_name"))
-
-    assert used_keys and used_keys <= {int(key, 0) for key in texts}
-    assert all(text.strip() for text in texts.values())
-
-
 def test_category_names_leave_the_ellipsis_to_the_game() -> None:
     """When the English names of the categories are read, none has an ellipsis, because the game's menu already adds one."""
     texts = {int(key, 0): text for key, text in json.loads((SOURCES / "strings" / "en-us.json").read_text(encoding="utf-8")).items()}

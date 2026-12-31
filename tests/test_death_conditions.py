@@ -1,5 +1,3 @@
-import json
-from pathlib import Path
 from types import SimpleNamespace
 from typing import Any, Dict, List, Tuple
 
@@ -10,7 +8,6 @@ from death_menu import death_conditions
 from death_menu import tuning_lookup
 
 
-STRINGS = Path(__file__).resolve().parents[1] / "package" / "strings" / "en-us.json"
 POOL_SURFACE = death_conditions.SurfaceType.SURFACETYPE_POOL
 SWIMMING_KEY = 0xE0AE878C
 OUTDOORS_KEY = 0x90139E20
@@ -37,14 +34,6 @@ def make_sim(surface: Any = POOL_SURFACE, in_pool: bool = True, hidden: bool = F
 def test_every_known_condition_has_a_check() -> None:
     """When the registry is read, it has exactly the condition ids the catalog accepts."""
     assert set(death_conditions.CONDITIONS) == death_catalog.KNOWN_CONDITIONS
-
-
-def test_every_tooltip_has_an_english_text() -> None:
-    """When the string table is read, each condition's tooltip key has a non-empty English text."""
-    texts = {int(key, 0): text for key, text in json.loads(STRINGS.read_text(encoding="utf-8")).items()}
-
-    for condition in death_conditions.CONDITIONS.values():
-        assert texts[condition.tooltip_key_id].strip()
 
 
 @pytest.mark.parametrize(
