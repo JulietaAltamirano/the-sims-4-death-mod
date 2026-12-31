@@ -31,7 +31,8 @@ python build.py
 The categories are Accidents, Emotional, Natural and Pack-specific. A category with no options is not shown.
 
 The menu needs both files. If `DeathMenu.package` is missing, the log says so.
-Its texts are in English only for now, so with the game in another language the entries show without a name.
+Its texts are in English and Spanish, following the language of the game. This document uses the English names. With the
+game in any other language, the entries show without a name for now.
 
 ## Deaths
 

@@ -2,6 +2,11 @@
 
 ## 0.9.0 - Unreleased
 
+### Added
+
+- Spanish texts for the menu, its categories, options and tooltips, shown with the game in Spanish. They use the game's
+  own terms where it has them.
+
 ## 0.8.0 - 2026-12-31
 
 ### Added
