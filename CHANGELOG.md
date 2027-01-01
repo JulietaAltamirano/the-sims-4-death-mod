@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 - Unreleased
+## 1.0.0 - 2027-01-01
 
 Tested with game build `1.130.87.1020`.
 
