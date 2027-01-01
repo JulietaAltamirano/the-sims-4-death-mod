@@ -3,6 +3,17 @@
 A mod for The Sims 4 that adds a "Death..." menu to Sims, to choose how they die.
 It offers deaths of the base game and of its packs; [Known limitations](#known-limitations) lists the ones it leaves out.
 
+## Contents
+
+- [Compatibility](#compatibility)
+- [Languages](#languages)
+- [Install](#install)
+- [Open the menu](#open-the-menu)
+- [Deaths](#deaths)
+- [Known limitations](#known-limitations)
+- [Version and log](#version-and-log)
+- [Development](#development)
+
 ## Compatibility
 
 Version 1.0.0 was tested with game build `1.130.87.1020`. A game update can break script mods, this one included.
