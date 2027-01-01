@@ -123,8 +123,6 @@ class DeathEntry:
     # Only Sims of this occult see the death; None for a death that does not depend on one.
     required_occult: Optional[str] = None
     conditions: Tuple[str, ...] = ()
-    # Whether the death's tuning has testSet_PregnantDisallow, which refuses it from the first trimester on.
-    blocked_by_pregnancy: bool = True
     # The first one whose situation holds replaces native_interaction_id.
     variants: Tuple[DeathVariant, ...] = ()
     # None for a death that happens without an object.

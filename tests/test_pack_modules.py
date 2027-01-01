@@ -145,11 +145,6 @@ def test_elder_exhaustion_entry_is_offered_to_elders_only() -> None:
     assert elder_exhaustion.ages == {"ELDER"}
 
 
-def test_every_base_game_death_is_blocked_by_pregnancy() -> None:
-    """When the entries are read, pregnancy blocks every base game death."""
-    assert all(entry.blocked_by_pregnancy for entry in base_game.ENTRIES)
-
-
 def test_cowplant_entry_needs_a_hungry_plant_and_a_drained_sim() -> None:
     """When the entries are read, the cowplant is an Accidents death for teens and older that requires a hungry plant."""
     cowplant = {entry.death_id: entry for entry in base_game.ENTRIES}["cowplant"]

@@ -52,6 +52,12 @@ SUBMENU_CATEGORIES[menu_categories.VAMPIRES] = ("death-menu-category-vampires.xm
 SUBMENU_CATEGORIES[menu_categories.REALM_OF_MAGIC] = ("death-menu-category-realm-of-magic.xml", PACK_SPECIFIC_ID)
 SUBMENU_CATEGORIES[menu_categories.ENCHANTED_BY_NATURE] = ("death-menu-category-enchanted-by-nature.xml", PACK_SPECIFIC_ID)
 
+# The root and the categories directly under it; every other one is the category of a pack.
+MAIN_CATEGORIES = (
+    menu_categories.ROOT, menu_categories.ACCIDENTS, menu_categories.EMOTIONAL, menu_categories.NATURAL,
+    menu_categories.PACK_SPECIFIC,
+)
+
 
 def read_tuning(file_name: str) -> ElementTree.Element:
     """Parse one of the mod's tuning files."""
@@ -142,7 +148,7 @@ def test_main_categories_are_ordered_as_designed_in_ts4m_7() -> None:
 
 def test_pack_categories_are_inside_pack_specific_with_equal_priority() -> None:
     """When the pack category tunings are read, each is inside Pack-specific and sets no priority of its own."""
-    for category in menu_categories.PACK_CATEGORIES:
+    for category in set(menu_categories.CATEGORY_IDS) - set(MAIN_CATEGORIES):
         file_name, parent_id = SUBMENU_CATEGORIES[category]
 
         assert parent_id == PACK_SPECIFIC_ID, file_name

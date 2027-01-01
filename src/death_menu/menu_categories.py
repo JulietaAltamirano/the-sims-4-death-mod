@@ -1,6 +1,6 @@
 """The pie menu categories of "Death...", identified by the tuning ids of DeathMenu.package."""
 
-from typing import Dict, Tuple
+from typing import Dict
 
 # Plain strings instead of an enum, because the game's own `enum` module differs from the one the tests use.
 ROOT = "root"
@@ -29,27 +29,6 @@ TINY_LIVING = "tiny_living"
 VAMPIRES = "vampires"
 REALM_OF_MAGIC = "realm_of_magic"
 ENCHANTED_BY_NATURE = "enchanted_by_nature"
-PACK_CATEGORIES: Tuple[str, ...] = (
-    CITY_LIVING,
-    SEASONS,
-    ECO_LIFESTYLE,
-    SNOWY_ESCAPE,
-    COTTAGE_LIVING,
-    FOR_RENT,
-    SPA_DAY,
-    JUNGLE_ADVENTURE,
-    MY_FIRST_PET,
-    HIGH_SCHOOL_YEARS,
-    LOVESTRUCK,
-    GET_FAMOUS,
-    LIFE_AND_DEATH,
-    ROYALTY_AND_LEGACY,
-    STRANGERVILLE,
-    TINY_LIVING,
-    VAMPIRES,
-    REALM_OF_MAGIC,
-    ENCHANTED_BY_NATURE,
-)
 
 # FNV-1 64 of the lowercase tuning name with the high bit set, as for the other ids of the mod.
 CATEGORY_IDS: Dict[str, int] = {
