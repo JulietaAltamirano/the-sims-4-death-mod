@@ -98,8 +98,6 @@ eat does not count.
 | Mother Plant | A "The Mother" plant (StrangerVille) that is alive, calm, not fighting or in use, and that the Sim can reach |
 | Murphy bed | A "Murphy Bed" (Tiny Living), with or without a love seat, that is closed and not in use, and that the Sim can reach |
 
-The Mother Plant death never has a Grim Reaper, even with the plant, because the game does not provide one.
-
 The object is chosen when the option is picked. If it stops being usable while the Sim walks to it, the Sim may live, and the option
 can be picked again.
 
@@ -167,6 +165,31 @@ Some deaths are offered to one occult only, and no other Sim sees them or their 
 | Vampire | Sun |
 | Spellcaster | Spellcaster overload |
 | Fairy | Emotional starvation |
+
+## Known limitations
+
+Every option runs one of the game's own death interactions. None of them is imitated, so where the game cannot run the full death,
+the mod does not fill in what is missing.
+
+These options do not always run the full death, with its animation, Grim Reaper and gravestone:
+
+| Death | When | What is missing | Why |
+| --- | --- | --- | --- |
+| Vending machine, Denizen pond, Crow, Secret passageway, Mother Plant, Murphy bed | Without a usable object | Animation, Grim Reaper and gravestone | The game's interaction is played on the object |
+| Mother Plant | Always | Grim Reaper | The game's death has none |
+| Pufferfish | The Sim is not eating a pufferfish dish | Animation | The animation uses the dish |
+| Killer chicken, Climbing fall | Always | The chicken or the climbing route: the animation plays on the ground | The game starts them from those, and the mod runs the death alone |
+| Killer rabbit | Always | The rabbit is not visible | Same, with the rabbit |
+
+These deaths of human Sims are not offered:
+
+| Death | Why |
+| --- | --- |
+| Death in sleep (Life & Death) | The game hides the mod's menu on a sleeping Sim, and this death needs one |
+| Research machine (Discover University) | The Sim dies on the nearest chair instead of the machine, with the cause of elder exhaustion |
+| The three deaths made for servos | Servos do not see the menu. Their secret passageway death never ended in tests, and by the game's data none leaves a ghost |
+
+The deaths of pets, horses and foxes, of ghosts that move on and of the Reaper career are out of scope too.
 
 ## Version and log
 

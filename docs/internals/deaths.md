@@ -177,6 +177,30 @@ Also in the base game tuning:
 - `debugDeathInteraction` (`276046`, class `DebugDeathInteraction`) lists 38 death interactions in `death_options`, including the
   16. It is tuned with `debug` set to `True`.
 
+## Objects of the vending machine and cowplant deaths
+
+Read on 2027-01-01 from the combined tuning of the base game and of every pack, build `1.130.87.1020`.
+
+These object tunings list the interaction that leads to the death in `_super_affordances`: `248742` for the vending machines, and
+`death_Cowplant` for the cowplants.
+
+| Object tuning | Id | Pack |
+| --- | --- | --- |
+| `object_VendingMachine_EF60` | `369615` | Base game |
+| `vendingMachine_HotFoodAndDrink` | `248484` | EP10 |
+| `vendingMachine_ColdDrinkAndSnack` | `248485` | EP10 |
+| `object_VendingMachine_Misc` | `248487` | EP10 |
+| `object_VendingMachine_Gachapon_Default` | `248488` | EP10 |
+| `object_VendingMachine_Gachapon_Light` | `248489` | EP10 |
+| `object_vendingMachine_Gachapon_Snow` | `248490` | EP10 |
+| `object_VendingMachine_Gachapon_Youth` | `248491` | EP10 |
+| `object_VendingMachine_HighSchool` | `286962` | EP12 |
+| `object_Cowplant` | `14847` | Base game |
+| `object_Cowplant_EP17World` | `392332` | EP17 |
+| `object_cowplant_EP17World_Reward` | `402638` | EP17 |
+
+`Brokenness_Broken` (`15076`) is the object state value of a broken object.
+
 ## Deaths and pregnancy
 
 Read on 2026-12-23 from the code of build `1.130.60.1030` and the combined tuning of build `1.130.87.1020`.

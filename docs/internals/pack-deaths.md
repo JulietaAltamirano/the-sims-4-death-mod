@@ -138,6 +138,20 @@ Death in sleep:
   death type is `Old Age`.
 - `get_death_interaction` is `None` until `death_Elder_DeathInSleep` is queued, so until then the Sim does not count as dying.
 
+## State values of the target objects
+
+Read on 2027-01-01 from the combined tuning of every pack, build `1.130.87.1020`. These object state values say that an object of a
+death is busy or cannot take part in it. The names come from the tuning; what each state blocks was not traced.
+
+| State value | Id | Pack | Object |
+| --- | --- | --- | --- |
+| `motherplant_Vitals_Values_Dead` | `204485` | GP07 | Mother Plant |
+| `motherplantEnrage_Values_Rage` | `204713` | GP07 | Mother Plant |
+| `motherplant_Fight_Values_FightInProgress` | `204718` | GP07 | Mother Plant |
+| `murphy_Bed_Values_Open` | `228113` | SP16 | Murphy bed |
+| `animalObjects_StateValues_PetCrow_Sleep` | `381843` | EP17 | Crow |
+| `secretPassageway_Death_Active` | `475157` | EP21 | Secret passageway |
+
 ## What causes them
 
 - A commodity whose `commodity_failure` lists the death: `commodity_Death_Temperature_Burning` (`182175`) and `_Freezing` (`182176`),

@@ -93,6 +93,8 @@ Read on 2026-12-29 from the tuning of build `1.130.87.1020`. Not checked in-game
 
 - Every full occult has its main trait at any age. From teen on it also has a second one, such as `trait_OccultVampire_Manifested`. A
   test that looks at the second one only matters for a death that starts at teen or later, so both give the same result there.
+- The main trait of a spellcaster is `trait_Occult_WitchOccult` (`213050`, GP08), and that of a fairy is
+  `trait_OccultFairy_AllAges` (`433287`, EP19). Their ids were read on 2027-01-01.
 - The beast form is a trait, `trait_OccultWerewolf_WereForm` (`276222`), that the Sim has only while it is in that form.
 
 ## Occult Sims and the deaths of other causes

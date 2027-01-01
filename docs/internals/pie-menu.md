@@ -31,6 +31,37 @@ Confirmed in-game on 2026-12-15 in build `1.130.84.1020`, in the menu opened wit
   (`simulation/server_commands/interaction_commands.py`, `simulation/objects/script_object.py`). Items are therefore computed
   again every time the menu opens, from the target's current state.
 
+## Interaction class methods
+
+Read on 2027-01-01 from the bytecode of build `1.130.87.1020`. Every file cited has the same bytecode in build `1.130.60.1030`.
+
+- `ImmediateSuperInteraction` (`simulation/interactions/base/immediate_interaction.py`) is a `SuperInteraction` whose `immediate`
+  property is `True`.
+- `SuperInteraction.potential_interactions(cls, target, context, **kwargs)` is a generator. Unless the interaction is only
+  available as a rally, it yields the `AffordanceObjectPair` of `cls.generate_aop(target, context, **kwargs)`, after any rally
+  items (`simulation/interactions/base/super_interaction.py`).
+- `Interaction.get_name`, `_get_name`, `get_pie_menu_category`, `get_display_tooltip` and `create_localized_string` are
+  flexmethods (`simulation/interactions/base/interaction.py`). A `sims4.utils.flexmethod` receives the class and then the
+  instance, which is `None` when it is called on the class (`core/sims4/utils.py`).
+- `get_name` calls `_get_name(target=..., context=..., **interaction_parameters)` and then applies the name modifiers, such as
+  the cost of the interaction. The base `_get_name` returns a localized string that `create_localized_string` built from
+  `display_name`, so an override returns a localized string too.
+- The base `get_pie_menu_category` returns the `category` tunable.
+- The base `get_display_tooltip` returns the `display_tooltip` tunable as a localized string, or `None`.
+- `singletons.DEFAULT` marks an argument that was not given, and it is falsy (`core/singletons.py`).
+- `Interaction._test(cls, target, context, **interaction_parameters)` returns `TestResult.TRUE`, and `SuperInteraction._test`
+  adds its own checks. An override that calls `super()._test` keeps them.
+- `TestResult(False, reason, tooltip=...)` is falsy and keeps the reason as `result.reason`
+  (`simulation/event_testing/results.py`).
+- `SuperInteraction._run_interaction_gen(self, timeline)` is a generator, so an override delegates to it with `yield from`.
+
+## Localized strings
+
+Read on 2027-01-01 from `core/sims4/localization/__init__.py` in build `1.130.87.1020`, with the same bytecode in `1.130.60.1030`.
+
+- `sims4.localization._create_localized_string(string_id, *tokens)` returns the `LocalizedString` of a string table key.
+- `TunableLocalizedStringFactory`, the type of the game's tuned texts, calls that function with the tuned key.
+
 ## Disabled menu items
 
 Read on 2026-12-25 from the code of build `1.130.60.1030`. Each file cited has the same bytecode in build `1.130.87.1020`.

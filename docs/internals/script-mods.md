@@ -17,6 +17,15 @@ Its code is the same in build `1.130.84.1020`.
   registered as `CommandType.DebugOnly` (`simulation/server_commands/sim_commands.py`, `loot_commands.py`; read from the code of build
   `1.130.60.1030`, the first one also tried in-game on 2026-12-27 in build `1.130.87.1020`).
 
+## Interaction context
+
+Read on 2027-01-01 from the code of build `1.130.87.1020`, with the same bytecode in build `1.130.60.1030`.
+
+- `InteractionContext(sim, source, priority)` takes those three arguments first. `context.sim` is the Sim that acts, and
+  `context.source` is what asked for the interaction, such as `InteractionContext.SOURCE_PIE_MENU`, `SOURCE_AUTONOMY` or
+  `SOURCE_SCRIPT` (`simulation/interactions/context.py`).
+- `Priority` has its levels in `simulation/interactions/priority.py`.
+
 ## Script mod loading
 
 The first three points were confirmed in-game on 2026-12-12 in build `1.130.84.1020`. The rest come from
@@ -28,6 +37,19 @@ The first three points were confirmed in-game on 2026-12-12 in build `1.130.84.1
 - The module name comes from the path inside the archive: `package/module.pyc` is `package.module`, and `__init__.pyc` is the package.
 - Modules are imported with `builtins.__import__`, so a module that is already loaded is not executed again.
 - An exception raised during an import is caught and sent to the game's logger, and the remaining modules are still imported.
+
+## Loading tuning from a script
+
+Read on 2027-01-01 from the code of build `1.130.87.1020`. Every file cited has the same bytecode in build `1.130.60.1030`.
+
+- `services.get_instance_manager(resource_type)` returns the instance manager of a tuning type. It is the item access of the
+  game's `InstanceTuningManagers` (`simulation/services/__init__.py`).
+- `manager.add_on_load_complete(callback)` calls `callback(manager)` once the manager has loaded all its tuning, or at once when
+  it already has. `manager.TYPE` is its resource type (`core/sims4/tuning/instance_manager.py`).
+- `sims4.resources.get_resource_key(instance_id, resource_type)` returns `Key(resource_type, instance_id)` for an integer. For
+  text that is not a number, it hashes the name of the file (`core/sims4/resources.py`).
+- The super affordances of an object tuning are its `_super_affordances` list, which `ScriptObject.super_affordances` reads
+  every time it is called (`simulation/objects/script_object.py`).
 
 ## Tuning and instance managers
 
