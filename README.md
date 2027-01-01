@@ -1,27 +1,44 @@
 # Death Menu
 
 A mod for The Sims 4 that adds a "Death..." menu to Sims, to choose how they die.
-It is in early development: it offers some of the deaths of the base game and of its packs.
+It offers deaths of the base game and of its packs; [Known limitations](#known-limitations) lists the ones it leaves out.
 
-It works with the base game alone and with any expansion, game and stuff packs. A death that needs packs is offered only when all of
-them are available, and adding, removing or turning off a pack is picked up when the game restarts, with nothing to configure.
+## Contents
 
-## Build
+- [Compatibility](#compatibility)
+- [Languages](#languages)
+- [Install](#install)
+- [Open the menu](#open-the-menu)
+- [Deaths](#deaths)
+- [Known limitations](#known-limitations)
+- [Version and log](#version-and-log)
+- [Development](#development)
 
-Building requires Python 3.7.x because the game cannot load bytecode compiled with other versions.
+## Compatibility
 
-Run this command from the repository root to create `dist/DeathMenu.ts4script` and `dist/DeathMenu.package`:
+Version 1.0.0 was tested with game build `1.130.87.1020`. A game update can break script mods, this one included.
 
-```
-python build.py
-```
+The same download works with the base game alone and with any expansion, game and stuff packs. A death that needs packs is offered
+only when all of them are available, and adding, removing or turning off a pack is picked up when the game restarts, with nothing to
+configure.
+
+## Languages
+
+The menu's texts are in English and Spanish, following the language of the game, and in English with the game in any other language.
+This document uses the English names.
 
 ## Install
 
-1. Copy `DeathMenu.ts4script` and `DeathMenu.package` to `Documents/Electronic Arts/The Sims 4/Mods`, either directly or one
-   folder deep.
-2. In the game, open **Game Options > Other** and enable **Enable Custom Content and Mods** and **Script Mods Allowed**.
-3. Restart the game.
+The download is a zip with `DeathMenu.ts4script`, `DeathMenu.package` and this document. Nothing else needs to be installed.
+
+1. Extract the zip.
+2. Copy `DeathMenu.ts4script` and `DeathMenu.package` to `Documents/Electronic Arts/The Sims 4/Mods`, either directly or one
+   folder deep. The game translates the name of its folder in some languages: in Spanish it is `Los Sims 4`.
+3. In the game, open **Game Options > Other** and enable **Enable Custom Content and Mods** and **Script Mods Allowed**.
+4. Restart the game.
+
+To update the mod, close the game and replace both files with the new ones. To uninstall it, close the game and delete both files,
+and `DeathMenu.log` if it is there.
 
 ## Open the menu
 
@@ -30,9 +47,14 @@ python build.py
 
 The categories are Accidents, Emotional, Natural and Pack-specific. A category with no options is not shown.
 
-The menu needs both files. If `DeathMenu.package` is missing, the log says so.
-Its texts are in English and Spanish, following the language of the game, and in English with the game in any other language.
-This document uses the English names.
+If **Death...** does not show, check that:
+
+- Both files are in the `Mods` folder, and `DeathMenu.ts4script` is no more than one folder deep.
+- Both options of **Game Options > Other** are still enabled, above all after a game update, and the game was restarted since.
+- `testingcheats true` was run since the game was loaded.
+- The Sim is one that gets the menu (see [Deaths](#deaths)): babies, infants, toddlers and sleeping Sims do not, for example.
+
+The mod records errors, such as a missing `DeathMenu.package`, in `DeathMenu.log` (see [Version and log](#version-and-log)).
 
 ## Deaths
 
@@ -196,3 +218,13 @@ The deaths of pets, horses and foxes, of ghosts that move on and of the Reaper c
 Open the in-game console and run `deathmenu.version` to display the installed mod version.
 The mod writes `DeathMenu.log` beside `DeathMenu.ts4script`, even when the archive is one folder deep.
 If that folder cannot be written, it falls back to the user's home folder. The log starts fresh on each game launch.
+
+## Development
+
+Building requires Python 3.7.x because the game cannot load bytecode compiled with other versions.
+
+Run this command from the repository root to create `dist/DeathMenu.ts4script` and `dist/DeathMenu.package`:
+
+```
+python build.py
+```
