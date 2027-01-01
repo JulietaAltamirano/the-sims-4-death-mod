@@ -36,16 +36,8 @@ GAME_PACKAGES = {
     "services",
     "interactions",
     "routing",
-    "sims",
-    "objects",
     "event_testing",
     "singletons",
-    "ui",
-    "distributor",
-    "zone",
-    "date_and_time",
-    "element_utils",
-    "elements",
 }
 
 
