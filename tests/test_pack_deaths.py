@@ -74,7 +74,6 @@ def test_pack_death_matches_the_game_tuning(
 
     assert (entry.name_key_id, entry.category, entry.native_interaction_id) == (name_key_id, category, interaction_id)
     assert (entry.ages, entry.required_packs, entry.conditions) == (ages, required_packs, conditions)
-    assert entry.blocked_by_pregnancy
 
 
 def test_pack_deaths_with_an_object_have_their_target() -> None:

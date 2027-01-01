@@ -30,16 +30,6 @@ def test_one_menu_item_is_offered_per_entry_the_age_allows(
     assert all(call[1]["extra"] == "value" for call in calls)
 
 
-def test_no_menu_item_is_offered_to_a_sim_that_pregnancy_blocks(
-    death_interaction: ModuleType, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    """When pregnancy blocks deaths on an adult Sim, no menu item is offered for entries it blocks."""
-    monkeypatch.setattr(death_catalog, "_active_catalog", (make_entry(),))
-    monkeypatch.setattr(death_interaction.pregnancy_restrictions, "pregnancy_blocks_death", lambda _: True)
-
-    assert list(death_interaction.DeathMenuInteraction.potential_interactions(make_sim(), "context")) == []
-
-
 def test_no_menu_item_is_offered_to_a_servo(death_interaction: ModuleType, monkeypatch: pytest.MonkeyPatch) -> None:
     """When the Sim is a servo, no menu item is offered, so "Death..." is not shown."""
     monkeypatch.setattr(death_catalog, "_active_catalog", (make_entry(),))
