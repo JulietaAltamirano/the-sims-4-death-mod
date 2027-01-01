@@ -4,6 +4,10 @@
 
 Tested with game build `1.130.87.1020`.
 
+### Added
+
+- MIT license.
+
 ## 0.9.0 - 2027-01-01
 
 ### Added
