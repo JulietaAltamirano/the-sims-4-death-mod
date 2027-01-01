@@ -20,6 +20,7 @@ The user data folder name is localized (for example, `Los Sims 4` on a Spanish i
 - [Script mods](internals/script-mods.md): Console commands, how script mods load, and the tuning and instance managers.
 - [Pie menu](internals/pie-menu.md): The pie menu, its categories and its strings.
 - [Sim ages and tuning tests](internals/tuning-tests.md): The `Age` enum and how tuning tests behave.
+- [Sim and object state](internals/sim-and-objects.md): Objects on the lot, where a Sim is, its posture, buffs and statistics.
 - [Deaths](internals/deaths.md): How death interactions work and the deaths of the base game.
 - [Pack deaths](internals/pack-deaths.md): The deaths each pack adds, their tests and what causes them.
 - [Death exceptions](internals/death-exceptions.md): Which Sims cannot die, what occults are refused and what saves a Sim.
