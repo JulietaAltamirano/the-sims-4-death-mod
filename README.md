@@ -1,10 +1,20 @@
 # Death Menu
 
 A mod for The Sims 4 that adds a "Death..." menu to Sims, to choose how they die.
-It is in early development: it offers some of the deaths of the base game and of its packs.
+It offers deaths of the base game and of its packs; [Known limitations](#known-limitations) lists the ones it leaves out.
 
-It works with the base game alone and with any expansion, game and stuff packs. A death that needs packs is offered only when all of
-them are available, and adding, removing or turning off a pack is picked up when the game restarts, with nothing to configure.
+## Compatibility
+
+Version 1.0.0 was tested with game build `1.130.87.1020`. A game update can break script mods, this one included.
+
+The same download works with the base game alone and with any expansion, game and stuff packs. A death that needs packs is offered
+only when all of them are available, and adding, removing or turning off a pack is picked up when the game restarts, with nothing to
+configure.
+
+## Languages
+
+The menu's texts are in English and Spanish, following the language of the game, and in English with the game in any other language.
+This document uses the English names.
 
 ## Install
 
@@ -34,9 +44,6 @@ If **Death...** does not show, check that:
 - The Sim is one that gets the menu (see [Deaths](#deaths)): babies, infants, toddlers and sleeping Sims do not, for example.
 
 The mod records errors, such as a missing `DeathMenu.package`, in `DeathMenu.log` (see [Version and log](#version-and-log)).
-
-The menu's texts are in English and Spanish, following the language of the game, and in English with the game in any other language.
-This document uses the English names.
 
 ## Deaths
 
