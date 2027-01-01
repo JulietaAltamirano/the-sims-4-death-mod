@@ -1,4 +1,4 @@
-"""Build DeathMenu.ts4script from src/ and DeathMenu.package from package/."""
+"""Build DeathMenu.ts4script from src/, DeathMenu.package from package/, and the download zip with both."""
 
 import contextlib
 import os
@@ -16,6 +16,8 @@ from package_builder import package_writer
 
 ARCHIVE_NAME = "DeathMenu.ts4script"
 PACKAGE_NAME = "DeathMenu.package"
+DOWNLOAD_NAME = "DeathMenu.zip"
+DOCUMENT_NAMES = ("README.md", "LICENSE")
 # Fixed to what the game loads (docs/internals.md), not taken from the interpreter running the build.
 GAME_BYTECODE_MAGIC = bytes.fromhex("420d0d0a")
 
@@ -99,6 +101,13 @@ def replacing_file(output_path: Path) -> Generator[Path, None, None]:
             temporary_path.unlink()
 
 
+def check_documents(document_paths: Sequence[Path]) -> None:
+    """Fail unless all the documents of the download exist."""
+    for document_path in document_paths:
+        if not document_path.is_file():
+            raise RuntimeError("{} is missing, and the download needs it.".format(document_path))
+
+
 def create_archive(build_dir: Path, archive_path: Path) -> None:
     """Package the compiled files into the archive at archive_path."""
     bytecode_files = sorted(build_dir.rglob("*.pyc"))
@@ -119,6 +128,17 @@ def create_package(resources: Sequence[package_writer.Resource], package_path: P
         package_writer.write_package(temporary_path, resources)
 
 
+def create_download(file_paths: Sequence[Path], download_path: Path) -> None:
+    """Write the files to the zip at download_path, all at its root."""
+    with replacing_file(download_path) as temporary_path:
+        with zipfile.ZipFile(
+            str(temporary_path), "w", compression=zipfile.ZIP_DEFLATED
+        ) as download:
+            for file_path in file_paths:
+                # No folder: extracting already adds one, and the game loads scripts at most one folder deep.
+                download.write(str(file_path), arcname=file_path.name)
+
+
 def main(project_root: Optional[Path] = None) -> None:
     """Build the mod in project_root, by default this script's folder."""
     if project_root is None:
@@ -128,19 +148,23 @@ def main(project_root: Optional[Path] = None) -> None:
 
     archive_path = project_root / "dist" / ARCHIVE_NAME
     package_path = project_root / "dist" / PACKAGE_NAME
-    remove_output(archive_path)
-    remove_output(package_path)
+    download_path = project_root / "dist" / DOWNLOAD_NAME
+    for output_path in (archive_path, package_path, download_path):
+        remove_output(output_path)
     check_python_version()
 
     build_dir = project_root / "build"
     clean_build(build_dir)
     compile_sources(project_root / "src", build_dir)
     verify_bytecode(build_dir)
-    # Read before writing anything, so a mistake in the package sources leaves neither file.
+    # Read and checked before writing anything, so a mistake in the package sources or a missing document leaves no file.
     resources = menu_package.build_menu_resources(project_root / "package")
+    document_paths = [project_root / name for name in DOCUMENT_NAMES]
+    check_documents(document_paths)
     create_archive(build_dir, archive_path)
     create_package(resources, package_path)
-    print("Built dist/{} and dist/{}.".format(ARCHIVE_NAME, PACKAGE_NAME))
+    create_download([archive_path, package_path] + document_paths, download_path)
+    print("Built dist/{}, dist/{} and dist/{}.".format(ARCHIVE_NAME, PACKAGE_NAME, DOWNLOAD_NAME))
 
 
 if __name__ == "__main__":

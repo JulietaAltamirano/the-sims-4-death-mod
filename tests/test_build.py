@@ -30,6 +30,19 @@ def copy_package_sources(project_root: Path) -> None:
     shutil.copytree(str(BUILD_SCRIPT.parent / "package"), str(project_root / "package"))
 
 
+def write_documents(project_root: Path) -> None:
+    """Write the documents of the download into a project under test."""
+    for name in build.DOCUMENT_NAMES:
+        (project_root / name).write_text("Contents of {}\n".format(name), encoding="utf-8")
+
+
+def write_old_outputs(project_root: Path) -> None:
+    """Write the three outputs of an earlier build into a project under test."""
+    (project_root / "dist").mkdir()
+    for name in (build.ARCHIVE_NAME, build.PACKAGE_NAME, build.DOWNLOAD_NAME):
+        (project_root / "dist" / name).write_bytes(b"old output")
+
+
 def test_archive_contains_only_relative_pyc_files_with_expected_magic(tmp_path: Path) -> None:
     """When a package with a subfolder is built, the archive holds only compressed, relative .pyc files with the game's magic."""
     source_dir = tmp_path / "src"
@@ -53,18 +66,15 @@ def test_archive_contains_only_relative_pyc_files_with_expected_magic(tmp_path: 
         assert code.co_filename == "death_menu/core/logic.py"
 
 
-def test_main_rejects_other_python_versions_and_removes_old_archive(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    """When the build runs on Python 3.8 with old outputs present, it exits with an error and removes both."""
-    old_outputs = [tmp_path / "dist" / name for name in (build.ARCHIVE_NAME, build.PACKAGE_NAME)]
-    (tmp_path / "dist").mkdir()
-    for output_path in old_outputs:
-        output_path.write_bytes(b"old output")
+def test_main_rejects_other_python_versions_and_removes_old_outputs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """When the build runs on Python 3.8 with old outputs present, it exits with an error and removes them all."""
+    write_old_outputs(tmp_path)
     monkeypatch.setattr(build.sys, "version_info", (3, 8, 0))
 
     with pytest.raises(SystemExit, match="Python 3.7.x is required"):
         build.main(tmp_path)
 
-    assert not any(output_path.exists() for output_path in old_outputs)
+    assert list((tmp_path / "dist").iterdir()) == []
 
 
 def test_main_does_not_leave_archive_when_source_fails_to_compile(tmp_path: Path) -> None:
@@ -95,6 +105,7 @@ def test_main_drops_removed_modules_from_next_archive(tmp_path: Path) -> None:
     write_source(source_dir, "death_menu/__init__.py", 'MOD_VERSION = "0.1.0"\n')
     removed_source = write_source(source_dir, "death_menu/removed.py", "VALUE = 1\n")
     copy_package_sources(tmp_path)
+    write_documents(tmp_path)
 
     build.main(tmp_path)
     removed_source.unlink()
@@ -104,17 +115,49 @@ def test_main_drops_removed_modules_from_next_archive(tmp_path: Path) -> None:
         assert archive.namelist() == ["death_menu/__init__.pyc"]
 
 
-def test_main_builds_the_package_next_to_the_archive(tmp_path: Path) -> None:
-    """When the mod is built, dist holds the archive and a package with the resources of the sources, and no temporary file."""
+def test_main_builds_the_package_and_the_download_next_to_the_archive(tmp_path: Path) -> None:
+    """When the mod is built, dist holds the archive, a package with the resources of the sources, the download, and no temporary file."""
     write_source(tmp_path / "src", "death_menu/__init__.py", 'MOD_VERSION = "0.1.0"\n')
     copy_package_sources(tmp_path)
+    write_documents(tmp_path)
     expected_path = tmp_path / "expected.package"
     package_writer.write_package(expected_path, menu_package.build_menu_resources(tmp_path / "package"))
 
     build.main(tmp_path)
 
-    assert sorted(path.name for path in (tmp_path / "dist").iterdir()) == [build.PACKAGE_NAME, build.ARCHIVE_NAME]
+    output_names = sorted(path.name for path in (tmp_path / "dist").iterdir())
+    assert output_names == [build.PACKAGE_NAME, build.ARCHIVE_NAME, build.DOWNLOAD_NAME]
     assert (tmp_path / "dist" / build.PACKAGE_NAME).read_bytes() == expected_path.read_bytes()
+
+
+def test_download_holds_the_built_files_and_the_documents_at_its_root(tmp_path: Path) -> None:
+    """When the mod is built, the download has only the two mod files and the two documents, with no folder and the same bytes."""
+    write_source(tmp_path / "src", "death_menu/__init__.py", 'MOD_VERSION = "0.1.0"\n')
+    copy_package_sources(tmp_path)
+    write_documents(tmp_path)
+
+    build.main(tmp_path)
+
+    expected_contents = {name: (tmp_path / "dist" / name).read_bytes() for name in (build.ARCHIVE_NAME, build.PACKAGE_NAME)}
+    expected_contents.update({name: (tmp_path / name).read_bytes() for name in ("README.md", "LICENSE")})
+    with zipfile.ZipFile(str(tmp_path / "dist" / build.DOWNLOAD_NAME)) as download:
+        assert sorted(download.namelist()) == sorted(expected_contents)
+        assert {name: download.read(name) for name in download.namelist()} == expected_contents
+
+
+@pytest.mark.parametrize("missing_name", ["README.md", "LICENSE"])
+def test_main_leaves_no_output_when_a_document_is_missing(tmp_path: Path, missing_name: str) -> None:
+    """When a document of the download is missing and there are old outputs, the build fails naming it and leaves no output."""
+    write_source(tmp_path / "src", "death_menu/__init__.py", 'MOD_VERSION = "0.1.0"\n')
+    copy_package_sources(tmp_path)
+    write_documents(tmp_path)
+    (tmp_path / missing_name).unlink()
+    write_old_outputs(tmp_path)
+
+    with pytest.raises(RuntimeError, match="{} is missing".format(missing_name)):
+        build.main(tmp_path)
+
+    assert list((tmp_path / "dist").iterdir()) == []
 
 
 def test_main_writes_no_output_when_the_package_sources_are_missing(tmp_path: Path) -> None:
