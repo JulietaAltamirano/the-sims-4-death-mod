@@ -13,6 +13,7 @@ It offers deaths of the base game and of its packs; [Known limitations](#known-l
 - [Known limitations](#known-limitations)
 - [Version and log](#version-and-log)
 - [Development](#development)
+- [License](#license)
 
 ## Compatibility
 
@@ -29,7 +30,8 @@ This document uses the English names.
 
 ## Install
 
-The download is a zip with `DeathMenu.ts4script`, `DeathMenu.package` and this document. Nothing else needs to be installed.
+The download is a zip with `DeathMenu.ts4script`, `DeathMenu.package`, `LICENSE` and this document. Nothing else needs to be
+installed.
 
 1. Extract the zip.
 2. Copy `DeathMenu.ts4script` and `DeathMenu.package` to `Documents/Electronic Arts/The Sims 4/Mods`, either directly or one
@@ -228,3 +230,7 @@ Run this command from the repository root to create `dist/DeathMenu.ts4script` a
 ```
 python build.py
 ```
+
+## License
+
+Death Menu is released under the [MIT License](LICENSE).
