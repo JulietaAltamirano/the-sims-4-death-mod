@@ -6,6 +6,12 @@ from death_menu import menu_categories
 from death_menu import pack_modules
 
 
+# The root and the categories directly under it; every other one is the category of a pack.
+MAIN_CATEGORIES = (
+    menu_categories.ROOT, menu_categories.ACCIDENTS, menu_categories.EMOTIONAL, menu_categories.NATURAL,
+    menu_categories.PACK_SPECIFIC,
+)
+
 TEEN_AND_OLDER = frozenset(("TEEN", "YOUNGADULT", "ADULT", "ELDER"))
 ELDER_ONLY = frozenset(("ELDER",))
 CHILD_AND_OLDER = TEEN_AND_OLDER | {"CHILD"}
@@ -105,7 +111,7 @@ def test_no_pack_death_is_missing_from_the_expected_ones() -> None:
 def test_only_pack_deaths_are_in_pack_categories() -> None:
     """When the entries are read, one is in a pack category if and only if it needs a pack."""
     for entry in pack_modules.load_entries():
-        assert bool(entry.required_packs) == (entry.category in menu_categories.PACK_CATEGORIES), entry.death_id
+        assert bool(entry.required_packs) == (entry.category not in MAIN_CATEGORIES), entry.death_id
 
 
 @pytest.mark.parametrize(
