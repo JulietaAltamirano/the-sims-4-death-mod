@@ -23,6 +23,15 @@ Use this skill when the user asks to create or write a Git commit.
    that position, do not guess. Ask the user for the Jira key before creating
    the commit.
 
+## Check the author email
+
+Commits use the GitHub `noreply` address of the user, so that their personal email is not published:
+`119724741+JulietaAltamirano@users.noreply.github.com`.
+
+Before committing, run `git config user.email`. If it returns another address, set the `noreply` one for this
+repository only, with `git config --local user.email <address>`. Do not change the global configuration or the
+signing key: the commits stay signed.
+
 ## Prepare and create the commit
 
 1. Inspect the worktree and staged changes. Review the diff to understand what

@@ -30,10 +30,11 @@ This document uses the English names.
 
 ## Install
 
-The download is a zip with `DeathMenu.ts4script`, `DeathMenu.package`, `LICENSE` and this document. Nothing else needs to be
-installed.
+The download is `DeathMenu.zip`, with `DeathMenu.ts4script`, `DeathMenu.package`, `LICENSE` and this document. Nothing else needs
+to be installed.
 
-1. Extract the zip.
+1. Download `DeathMenu.zip` from the [latest release](https://github.com/JulietaAltamirano/the-sims-4-death-mod/releases/latest),
+   not the "Source code" files that GitHub adds to every release, and extract it.
 2. Copy `DeathMenu.ts4script` and `DeathMenu.package` to `Documents/Electronic Arts/The Sims 4/Mods`, either directly or one
    folder deep. The game translates the name of its folder in some languages: in Spanish it is `Los Sims 4`.
 3. In the game, open **Game Options > Other** and enable **Enable Custom Content and Mods** and **Script Mods Allowed**.
@@ -225,7 +226,8 @@ If that folder cannot be written, it falls back to the user's home folder. The l
 
 Building requires Python 3.7.x because the game cannot load bytecode compiled with other versions.
 
-Run this command from the repository root to create `dist/DeathMenu.ts4script` and `dist/DeathMenu.package`:
+Run this command from the repository root to create `dist/DeathMenu.ts4script`, `dist/DeathMenu.package` and the download with both,
+`dist/DeathMenu.zip`:
 
 ```
 python build.py
